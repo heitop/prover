@@ -249,6 +249,67 @@ p{margin:0}
 .misslist{text-align:left;width:100%;display:flex;flex-direction:column;gap:6px}
 .misslist div{background:var(--card2);border-radius:12px;padding:8px 12px}
 
+/* lese opp */
+.les{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.95rem;min-height:40px}
+.les.on{background:var(--gold-soft);color:var(--gold-ink);border-color:var(--gold)}
+.qtools{display:flex;justify-content:flex-end;margin-bottom:-8px}
+#lesautoBtn[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold)}
+a.mode{color:inherit;text-decoration:none}
+
+/* lynkurs */
+.lynhero{background:linear-gradient(135deg,var(--gold-soft),var(--card) 70%);border:2px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.lyngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.lynb>span:last-child{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.lynb{display:flex;align-items:center;gap:10px;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 12px;font-weight:700;text-align:left;min-height:58px;line-height:1.2}
+.lynb:hover{border-color:var(--pri)}
+.lynb .ic{font-size:1.5rem;flex:none}
+.lynb small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.lynb.ok{border-color:var(--ok);background:var(--ok-soft)}
+.boble{min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:28px 20px;cursor:pointer}
+.boble .em{font-size:4.2rem;line-height:1}
+.boble .tx{font-size:1.45rem;font-weight:700;line-height:1.35;max-width:30ch;text-wrap:balance}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--lv0)}
+.dots i.on{background:var(--pri)}
+.lnav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lnav .btn{min-width:70px}
+
+/* hvem er jeg */
+.hints{display:flex;flex-direction:column;gap:8px}
+.hint{background:var(--card2);border-radius:14px;padding:10px 14px;font-weight:700;display:flex;gap:10px;align-items:baseline}
+
+/* tidslinjeøvinga fra skolen */
+.stl{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.slots,.bank{display:flex;flex-direction:column;gap:8px}
+.slot,.bk{display:flex;align-items:center;gap:10px;border-radius:14px;padding:10px 12px;min-height:64px;background:var(--card);text-align:left;width:100%;font-weight:700;line-height:1.25}
+.slot{border:2px dashed var(--line)}
+.slot .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--pri);color:var(--pri);font-weight:700}
+.slot.fylt{border-style:solid}
+.slot.neste{border-color:var(--gold);background:var(--gold-soft)}
+.slot.ok{border:2px solid var(--ok);background:var(--ok-soft)} .slot.ok .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.slot.bad{border:2px solid var(--coral);background:var(--coral-soft)}
+.slot[disabled]{cursor:default}
+.slot small,.bk small{display:block;color:var(--muted);font-weight:400;font-size:.85rem;line-height:1.3;margin-top:2px}
+.slot .tag{margin-left:auto;flex:none;font-size:.7rem;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 6px}
+.bk{border:2px solid var(--line)}
+.bk:hover{border-color:var(--pri)}
+.slot .ic,.bk .ic{font-size:1.4rem;flex:none}
+
+/* sannheter før og etter */
+.srows{display:flex;flex-direction:column;gap:10px}
+.srow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:14px}
+.srow .stema{grid-column:1/-1;font-family:var(--fd);font-weight:700;font-size:1.1rem}
+.sc{background:var(--card2);border-radius:12px;padding:8px 10px;font-size:.98rem;display:flex;flex-direction:column;gap:2px}
+.sc .sl{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.sc.etter{background:var(--pri-soft)} .sc.naa{background:var(--ok-soft)}
+.skjul{border:2px dashed var(--line);background:transparent;border-radius:10px;padding:6px;font-weight:700;color:var(--muted);width:100%}
+
+@media (max-width:520px){
+  .stl{grid-template-columns:1fr}
+  .srow{grid-template-columns:1fr}
+  .boble .tx{font-size:1.25rem}
+  .boble .em{font-size:3.4rem}
+}
 @media (max-width:520px){
   h1{font-size:1.65rem}
   .qbig{font-size:1.65rem} .qbig.sent{font-size:1.2rem}
@@ -269,6 +330,7 @@ p{margin:0}
   <button class="logo" data-act="home"><span class="tri"><i></i><i></i><i></i></span>1789</button>
   <div class="stats">
     <span class="pill" id="pillKan" title="Omgrep du kan">⭐ 0/0</span>
+    <button class="iconbtn" data-act="lesauto" id="lesautoBtn" aria-pressed="false" aria-label="Les opp spørsmålene automatisk" title="Les opp spørsmålene automatisk" hidden>🔈</button>
     <button class="iconbtn" data-act="theme" id="themeBtn" aria-label="Bytt lys/mørk">☾</button>
   </div>
 </div></header>
@@ -293,6 +355,24 @@ function lev(a, b) {
   }
   return prev[n];
 }
+const G = (f, ...a) => window.Gull && Gull[f] && Gull[f](...a);
+
+/* ---------- lese opp (Web Speech) ---------- */
+const TALE = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+let stemme = null;
+function finnStemme() { const v = speechSynthesis.getVoices(); stemme = v.find(x => /^nb/i.test(x.lang)) || v.find(x => /^(no|nn)/i.test(x.lang)) || null; }
+if (TALE) { finnStemme(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", finnStemme); }
+const renTale = t => String(t).replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}️‍]/gu, "").replace(/[«»]/g, "").replace(/\s+/g, " ").trim();
+function les(t, ferdig) {
+  if (!TALE) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(renTale(t));
+  u.lang = stemme ? stemme.lang : "nb-NO"; if (stemme) u.voice = stemme; u.rate = .95;
+  if (ferdig) u.onend = ferdig;
+  speechSynthesis.speak(u);
+}
+const tie = () => { if (TALE) speechSynthesis.cancel(); };
+const lesBtn = (txt, tekst) => TALE ? `<button class="les" data-act="les" data-t="${esc(txt)}">🔊 ${tekst || "Les opp"}</button>` : "";
 
 /* ---------- lagring ---------- */
 const KEY = "revolusjon-v1";
@@ -323,17 +403,18 @@ function updTop() {
   const l = omgrep();
   $("#pillKan").textContent = `⭐ ${l.filter(g => lv(g) >= 3).length}/${l.length}`;
   $("#themeBtn").textContent = erMork() ? "☀" : "☾";
+  const lb = $("#lesautoBtn"); lb.hidden = !TALE; lb.textContent = S.lesauto ? "🔊" : "🔈"; lb.setAttribute("aria-pressed", String(!!S.lesauto));
 }
 
 /* ---------- visning ---------- */
 const app = $("#app");
 let kTimer = null, autoTimer = null;
-function show(html) { clearInterval(kTimer); clearTimeout(autoTimer); app.innerHTML = html; window.scrollTo(0, 0); updTop(); }
+function show(html) { clearInterval(kTimer); clearTimeout(autoTimer); tie(); app.innerHTML = html; window.scrollTo(0, 0); updTop(); }
 const backBtn = `<button class="back" data-act="home">← Til menyen</button>`;
 
 /* ---------- forside ---------- */
 function home() {
-  Q = null; K = null; O = null;
+  Q = null; K = null; O = null; L = null; H = null; T = null;
   const b = S.best, l = omgrep(), kan = l.filter(g => lv(g) >= 3).length;
   const mode = (act, ic, t, d, rec) => `<button class="mode" data-act="${act}"><span class="ic">${ic}</span><span><b>${t}</b><small>${d}</small>${rec ? `<span class="rec">${rec}</span>` : ""}</span></button>`;
   const pst = k => b[k] != null ? `Beste: ${b[k]} %` : "";
@@ -346,6 +427,12 @@ function home() {
   </section>
 
   <button class="mal" data-act="maalark"><span class="ic">📋</span><span><b>Målarket – dette må du kunne</b><span class="small">${esc(R.MAALARK.tittel)} · ${malKan()} av ${R.MAALARK.tema.length} temaer krysset av</span></span></button>
+
+  <section class="lynhero">
+    <div class="progtop"><h3>⚡ Lynkurs – boka i bobler</h3><span class="small">${lynKan()} av ${R.LYNKURS.length} klare</span></div>
+    <p class="small">Ikke lyst til å lese boka? Ta ett tema om gangen: korte setninger, ett bilde, og ${TALE ? "trykk «Les alt for meg» så leses alt opp" : "trykk deg videre"}. Til slutt noen raske sant/usant.</p>
+    <div class="lyngrid">${R.LYNKURS.map(k => { const ok = (S.lyn || {})[k.id]; return `<button class="lynb${ok ? " ok" : ""}" data-act="lyn:${k.id}"><span class="ic">${ok ? "✅" : k.ikon}</span><span>${esc(k.t)}<small>Boka s. ${esc(k.sider)}</small></span></button>`; }).join("")}</div>
+  </section>
 
   <a class="adv" href="tidsreisen.html"><span class="ic">🦉</span><span><b>Tidsreisen – eventyret</b><span class="small">Reis tilbake til 1789 og redd idékortene fra Grev Glemsel</span></span></a>
 
@@ -389,6 +476,8 @@ function home() {
       ${mode("rekke", "📅", "Sett i rekkefølge", "Hva skjedde først?", b["rekke-" + S.del] != null ? `Rekord: ${b["rekke-" + S.del]} feil` : "")}
       ${mode("forEtter", "⏳", "Før eller etter?", "Før 1789 eller etter revolusjonen?", pst("foretter"))}
       ${mode("daNaa", "🔗", "Da og nå", "Fra 1700-tallets ideer til Norge i dag")}
+      ${mode("skoleTl", "🧷", "Tidslinjeøvinga", "Samme øvelse som på skolen – plasser ti hendelser", b.skoletl != null ? `Beste: ${b.skoletl} %` : "")}
+      ${mode("sannheter", "📊", "Før – etter – nå", "Tabellen på side 90")}
     </div>
   </section>
 
@@ -396,7 +485,10 @@ function home() {
     <div class="stephead"><span class="num">4</span><h2>Prøv deg</h2></div>
     <div class="modes">
       ${mode("faktaQ", "❓", "Faktaquiz", `${fakta().length} spørsmål om ${esc(delNavn().toLowerCase())}`, pst("fakta-" + S.del))}
+      ${mode("santUsant", "⚡", "Sant eller usant?", "Lynrunde – bare trykk", pst("su"))}
+      ${mode("hvem", "🕵️", "Hvem er jeg?", "Gjett personen med færrest mulig hint", pst("hvem"))}
       ${mode("prove", "🏁", "Prøveprøve", "20 blandede oppgaver – uten hjelp", pst("prove-" + S.del))}
+      <a class="mode" href="revolusjon-prover.html"><span class="ic">🖨️</span><span><b>Prøver til utskrift</b><small>Jukseark på ett ark og to prøver med fasit</small></span></a>
     </div>
   </section>
 
@@ -500,6 +592,7 @@ function aarsaker() {
   show(`${backBtn}
   <h2>Hvorfor kom revolusjonen?</h2>
   <p class="muted">Det var ikke én grunn – det var mange som kom samtidig, som tørr ved og en gnist.</p>
+  <div class="row">${lesBtn(R.AARSAKER.map(a => a.t + ". " + a.d).join(" "), "Les alt for meg")}</div>
   <div class="ars">${R.AARSAKER.map(a => `<div class="ar"><span class="ic">${a.ikon}</span><b>${esc(a.t)}</b><span class="small">${esc(a.d)}</span></div>`).join("")}</div>`);
 }
 
@@ -508,6 +601,7 @@ function religion() {
   show(`${backBtn}
   <h2>Nye tanker om religion</h2>
   <p class="muted">Opplysningstiden forandret ikke bare politikken – folk begynte også å tenke nytt om Gud, kirken og tro.</p>
+  <div class="row">${lesBtn(R.RELIGION.map(a => a.t + ". " + a.d).join(" "), "Les alt for meg")}</div>
   <div class="ars">${R.RELIGION.map(a => `<div class="ar"><span class="ic">${a.ikon}</span><b>${esc(a.t)}</b><span class="small">${esc(a.d)}</span></div>`).join("")}</div>
   <div class="row"><button class="btn pri big" data-act="religionQ">Øv: Quiz om religion →</button></div>`);
 }
@@ -517,6 +611,7 @@ function etter() {
   show(`${backBtn}
   <h2>Hvordan ble samfunnet etter revolusjonen?</h2>
   <p class="muted">Mye ble helt nytt – men ikke alt, og ikke for alle.</p>
+  <div class="row">${lesBtn(R.ETTER.map(a => a.t + ". " + a.d).join(" "), "Les alt for meg")}</div>
   <div class="ars">${R.ETTER.map(a => `<div class="ar"><span class="ic">${a.ikon}</span><b>${esc(a.t)}</b><span class="small">${esc(a.d)}</span></div>`).join("")}</div>
   <div class="row"><button class="btn pri big" data-act="forEtter">Øv: Før eller etter? →</button><button class="btn big" data-act="etterQ">Quiz →</button></div>`);
 }
@@ -640,6 +735,7 @@ function qRender() {
     <span class="qcount" id="qcount">${Q.done}/${Q.total}</span></div>
   <div class="qtitle">${esc(Q.title)}</div>
   <div class="card qcard pop" id="qcard">
+    <div class="qtools">${lesBtn(lesTekst(it))}</div>
     <div class="qlabel">${esc(it.label)}</div>
     <div class="qbig${it.sent ? " sent" : ""}">${esc(it.big)}</div>
     ${it.sub ? `<div class="qsub">${esc(it.sub)}</div>` : ""}
@@ -647,7 +743,9 @@ function qRender() {
     <div class="fb" id="fb" aria-live="polite"></div>
   </div>`);
   if (it.kind === "write") setTimeout(() => $("#win") && $("#win").focus(), 60);
+  if (S.lesauto) les(lesTekst(it));
 }
+function lesTekst(it) { return it.big + (it.kind === "choice" && !it.su ? ". " + it.options.join(". ") : ""); }
 function qAnswer(r, given) {
   const it = Q.queue[0]; Q.answered = true;
   const ok = ["ok", "typo"].includes(r.st);
@@ -709,6 +807,7 @@ function sjekkMerke() {
 function qEnd() {
   const right = Object.values(Q.first).filter(Boolean).length;
   const items = Q.items.filter(it => Q.first[it.id] === false);
+  if (Q.ferdig) Q.ferdig(right, Q.total);
   resultat({ right, total: Q.total, bestKey: Q.bestKey, again: Q.again,
     missTitle: Q.requeue ? "Disse måtte du ta flere ganger" : "Disse bør du øve mer på",
     missHtml: items.map(it => `<div>${esc(it.line)}</div>`).join("") });
@@ -726,6 +825,16 @@ const MODES = {
     const og = R.OMGREP.filter(g => ["Deisme", "Toleranse", "Fornuft", "Opplysningstiden"].includes(g.o));
     startQuiz({ title: "Nye tanker om religion", again: "religionQ", bestKey: "religion", items: shuffle([...temaFakta("religion").map(itFakta), ...og.map(g => Math.random() < .5 ? itDef(g) : itOmg(g))]) });
   },
+  santUsant() { startQuiz({ title: "Sant eller usant? · lynrunde", again: "santUsant", bestKey: "su", items: shuffle(suPool(true)).slice(0, 15) }); },
+  sannQ() {
+    const rader = R.SANNHETER, items = [];
+    rader.forEach(x => {
+      const andre = shuffle(rader.filter(y => y !== x));
+      items.push(itFakta({ del: "revolusjon", q: `${x.tema}: Hva mente mange ETTER opplysningstiden og revolusjonen?`, a: x.etter, feil: andre.slice(0, 3).map(y => y.etter), f: `Før: ${x.for}. Etter: ${x.etter}. (s. 90)` }));
+      items.push(itFakta({ del: "revolusjon", q: `${x.tema}: Hva mente folk FØR opplysningstiden og revolusjonen?`, a: x.for, feil: andre.slice(0, 3).map(y => y.for), f: `Før: ${x.for}. Etter: ${x.etter}. (s. 90)` }));
+    });
+    startQuiz({ title: "Før og etter (s. 90)", again: "sannQ", bestKey: "sann", items: shuffle(items) });
+  },
   etterQ() { startQuiz({ title: "Etter revolusjonen", again: "etterQ", bestKey: "etter", items: shuffle([...temaFakta("etter").map(itFakta), ...spre(R.FOR_ETTER.slice(), 4).map(([t, n]) => itFE(t, n))]) }); },
   makt() { startQuiz({ title: "Maktfordeling", again: "makt", bestKey: "makt", items: spre(allMakt(), 10).map(([t, m]) => itMakt(t, m)) }); },
   prove() {
@@ -737,6 +846,8 @@ const MODES = {
       ...fk.slice(0, opp ? 6 : 9).map(itFakta),
       ...hd.slice(0, 3).map(itAar),
       ...(opp ? [...spre(allMente(), 2).map(([t, f]) => itMente(t, f)), ...spre(allStand(), 1).map(([t, s]) => itStand(t, s))] : []),
+      ...shuffle(suPool()).slice(0, 3),
+      ...(S.del !== "napoleon" ? [itHvemQ(pick(R.PERSONER))] : []),
     ];
     startQuiz({ title: `Prøveprøve · ${delNavn()}`, again: "prove", requeue: false, bestKey: "prove-" + S.del, items: shuffle(items).slice(0, 20) });
   },
@@ -870,9 +981,215 @@ function oNext() {
   O = null;
 }
 
+/* ---------- sant eller usant ---------- */
+const LYN_DEL = { stand: "opplysning", opplysning: "opplysning", folk: "opplysning", makt: "opplysning", ytring: "opplysning", revolusjon: "revolusjon", etter: "revolusjon" };
+function itSU([p, sant, f], k) {
+  const a = sant ? "✅ Sant" : "❌ Usant";
+  return { kind: "choice", su: true, label: "Sant eller usant?", big: p, sent: true, fixed: true, options: ["✅ Sant", "❌ Usant"], answer: a,
+    line: `${p} → ${sant ? "sant" : "usant"}`, info: f,
+    fk: fk("su:" + p, `Sant eller usant? «${p}»`, sant ? "Sant" : "Usant", [sant ? "Usant" : "Sant"], { forkl: f, emne: "Sant eller usant: " + k.t }) };
+}
+const suPool = alle => R.LYNKURS.filter(k => alle || S.del === "alle" || LYN_DEL[k.id] === S.del).flatMap(k => k.sjekk.map(s => itSU(s, k)));
+function itHvemQ(p) {
+  const andre = shuffle(R.PERSONER.filter(x => x !== p)).slice(0, 3);
+  const options = [p, ...andre].map(x => `${x.ikon} ${x.navn}`);
+  return { kind: "choice", label: "Hvem er jeg?", big: p.hint.join(" "), sent: true, options, answer: `${p.ikon} ${p.navn}`, line: `Hvem er jeg? → ${p.navn}`,
+    fk: fk("hvem:" + p.navn, "Hvem er jeg? " + p.hint.join(" "), p.navn, andre.map(x => x.navn), { emne: "Personene" }) };
+}
+
+/* ---------- lynkurs: boka i bobler ---------- */
+let L = null;
+const lynKan = () => R.LYNKURS.filter(k => (S.lyn || {})[k.id]).length;
+function lyn(id) { const k = R.LYNKURS.find(x => x.id === id) || R.LYNKURS[0]; L = { k, i: 0, auto: false }; lRender(); }
+function lRender() {
+  const { k, i } = L, slutt = i >= k.bobler.length;
+  const [em, tx] = slutt ? ["✅", `Ferdig! Nå sjekker vi om det sitter: ${k.sjekk.length} påstander. Er de sanne eller usanne?`] : k.bobler[i];
+  show(`${backBtn}
+  <div class="progtop"><h2>⚡ ${esc(k.t)}</h2><span class="muted small">Lynkurs · boka s. ${esc(k.sider)}</span></div>
+  <div class="card boble pop" data-act="${slutt ? "lynq:" + k.id : "lnext"}" role="button" tabindex="0" aria-label="Neste">
+    <div class="em">${em}</div><div class="tx">${esc(tx)}</div>
+  </div>
+  <div class="dots" aria-label="Boble ${Math.min(i + 1, k.bobler.length)} av ${k.bobler.length}">${k.bobler.map((_, j) => `<i class="${j <= i ? "on" : ""}"></i>`).join("")}</div>
+  <div class="lnav">
+    <button class="btn" data-act="lprev" aria-label="Forrige" ${i === 0 ? "disabled" : ""}>←</button>
+    ${TALE ? `<button class="les${L.auto ? " on" : ""}" data-act="lauto">${L.auto ? "⏸ Stopp opplesningen" : "▶ Les alt for meg"}</button>` : ""}
+    ${slutt ? `<button class="btn pri" data-act="lynq:${k.id}">Sjekk deg selv →</button>` : `<button class="btn pri" data-act="lnext" aria-label="Neste">→</button>`}
+  </div>
+  ${!slutt ? `<div class="row" style="justify-content:center">${lesBtn(tx, "Les denne")}</div>` : ""}
+  <p class="small muted" style="text-align:center">Trykk på boblen eller → for neste. ${(S.lyn || {})[k.id] ? "✓ Dette lynkurset har du klart." : "Alt riktig på sjekken = lynkurset er klart."}</p>`);
+  if (L.auto) {
+    if (slutt) { L.auto = false; les(tx); }
+    else les(tx, () => { if (L && L.auto && L.k === k && L.i === i) { L.i++; lRender(); } });
+  }
+}
+function lynq(id) {
+  const k = R.LYNKURS.find(x => x.id === id);
+  startQuiz({ title: `Lynkurs: ${k.t} – sant eller usant?`, again: "lynq:" + id, bestKey: "lyn-" + id, items: shuffle(k.sjekk.map(s => itSU(s, k))),
+    ferdig: (right, total) => { if (right === total) { S.lyn = S.lyn || {}; S.lyn[id] = true; save(); sjekkLyn(); } } });
+}
+function sjekkLyn() { if (R.LYNKURS.every(k => (S.lyn || {})[k.id])) G("merke", "lynkurs"); }
+
+/* ---------- hvem er jeg? ---------- */
+let H = null;
+function hvem() {
+  H = { list: shuffle(R.PERSONER.slice()).slice(0, 8), i: 0, poeng: 0, riktige: 0, miss: [] };
+  hStart();
+}
+function hStart() {
+  const p = H.list[H.i];
+  Object.assign(H, { vist: 1, feil: 0, ferdig: false, bad: new Set(), msg: null,
+    opts: shuffle([p, ...shuffle(R.PERSONER.filter(x => x !== p)).slice(0, 3)]) });
+  hRender();
+}
+function hRender() {
+  const p = H.list[H.i], vis = p.hint.slice(0, H.vist);
+  show(`
+  <div class="qhead"><button class="iconbtn x" data-act="home" aria-label="Avslutt">✕</button>
+    <div class="bar"><i style="width:${H.i / H.list.length * 100}%"></i></div>
+    <span class="qcount">${H.i + 1}/${H.list.length}</span></div>
+  <div class="qtitle">Hvem er jeg? · ${H.poeng} poeng</div>
+  <div class="card qcard${H.msg ? "" : " pop"}" id="qcard">
+    <div class="qtools">${lesBtn(vis.join(" "))}</div>
+    <div class="qlabel">${H.ferdig ? "Alle hintene" : `Hint ${H.vist} av 3 · færre hint = flere poeng`}</div>
+    <div class="hints">${vis.map((h, j) => `<div class="hint${j === H.vist - 1 && !H.ferdig ? " pop" : ""}"><span>🔎</span><span>${esc(h)}</span></div>`).join("")}</div>
+    <div class="opts">${H.opts.map((x, j) => `<button class="opt${H.bad.has(j) ? " bad" : ""}${H.ferdig && x === p ? " good" : ""}" data-act="hgjett:${j}" ${H.ferdig || H.bad.has(j) ? "disabled" : ""}><kbd>${j + 1}</kbd>${x.ikon} ${esc(x.navn)}</button>`).join("")}</div>
+    ${!H.ferdig && H.vist < 3 ? `<button class="link" data-act="hhint" style="align-self:flex-start">💡 Vis et hint til</button>` : ""}
+    <div class="fb${H.msg ? " pop " + H.msg.cls : ""}" id="fb">${H.msg ? H.msg.html : ""}</div>
+  </div>`);
+  if (H.ferdig) $("#nextBtn") && $("#nextBtn").focus({ preventScroll: true });
+  else if (S.lesauto) les(p.hint[H.vist - 1]);
+}
+function hGjett(j) {
+  if (!H || H.ferdig) return;
+  const p = H.list[H.i], x = H.opts[j], key = "rev:hvem:" + p.navn;
+  if (x === p) {
+    const v = H.vist, pts = Math.max(0, 4 - v - H.feil);
+    H.poeng += pts; H.ferdig = true; H.vist = 3;
+    if (!H.feil) { H.riktige++; G("tjen", v === 1 ? 2 : 1); G("riktig", key); } else H.miss.push(p.navn);
+    H.msg = { cls: "ok", html: `<div class="head">✓ Riktig – ${esc(p.navn)}!</div><div class="extra">${pts ? `+${pts} poeng` : "Ingen poeng denne gangen, men nå vet du det!"}</div><button class="btn pri" data-act="hneste" id="nextBtn">Neste →</button>` };
+  } else {
+    if (!H.feil) G("feil", key, { q: "Hvem er jeg? " + p.hint.join(" "), a: p.navn, alt: H.opts.filter(o => o !== p).map(o => o.navn), emne: "Personene" });
+    H.feil++; H.bad.add(j); if (H.vist < 3) H.vist++;
+    H.msg = { cls: "wrong", html: `<div class="head">Ikke ${esc(x.navn)}</div><div class="extra">${H.vist <= 3 ? "Her er et hint til." : ""}</div>` };
+  }
+  hRender();
+}
+function hNeste() {
+  if (++H.i < H.list.length) return hStart();
+  resultat({ right: H.riktige, total: H.list.length, bestKey: "hvem", again: "hvem", missTitle: "Disse må du øve mer på",
+    missHtml: H.miss.map(n => { const p = R.PERSONER.find(x => x.navn === n); return `<div><b>${esc(n)}</b>: ${esc(p.hint[2])}</div>`; }).join("") });
+  H = null;
+}
+
+/* ---------- tidslinjeøvinga fra skolen ---------- */
+let T = null;
+function skoleTl(arg) {
+  const pool = shuffle(R.SKOLE_TIDSLINJE.slice());
+  T = { rounds: arg === "alle" ? [pool] : [pool.slice(0, 5), pool.slice(5, 10)], r: 0, perfekt: 0, alle: arg === "alle" };
+  tStart();
+}
+function tStart() {
+  const rd = T.rounds[T.r];
+  Object.assign(T, { bank: shuffle(rd.slice()), slots: Array(rd.length).fill(null), las: Array(rd.length).fill(false), bad: new Set(), sjekk: 0, fasit: false, ferdig: false, msg: null });
+  tRender();
+}
+function tRender() {
+  const n = T.slots.length, neste = T.slots.indexOf(null);
+  const slot = (e, j) => `<button class="slot${e ? " fylt" : ""}${j === neste ? " neste" : ""}${T.las[j] ? " ok" : ""}${T.bad.has(j) ? " bad" : ""}" data-act="tslot:${j}" ${T.las[j] || T.ferdig || !e ? "disabled" : ""}>
+      <span class="n">${j + 1}</span>
+      ${e ? `<span class="ic">${e.ikon}</span><span>${esc(e.t)}${T.las[j] ? `<small>${esc(e.tid)}</small>` : ""}</span>`
+          : `<span class="${j === neste ? "" : "muted"}">${j === neste ? "👉 Trykk en hendelse i banken" : "Tom plass"}</span>`}
+      ${j === 0 ? `<span class="tag">ELDST</span>` : j === n - 1 ? `<span class="tag">NYEST</span>` : ""}</button>`;
+  show(`
+  <div class="qhead"><button class="iconbtn x" data-act="home" aria-label="Avslutt">✕</button>
+    <div class="bar"><i style="width:${T.r / T.rounds.length * 100}%"></i></div>
+    <span class="qcount">Runde ${T.r + 1}/${T.rounds.length}</span></div>
+  <div class="qtitle">Tidslinjeøvinga · samme øvelse som på skolen</div>
+  <p class="muted small">Trykk på en hendelse i banken – den havner på neste ledige plass. Øverst er eldst. Trykk på en plassert hendelse for å ta den tilbake.</p>
+  <div class="stl">
+    <div class="slots">${T.slots.map(slot).join("")}</div>
+    <div class="bank">${T.bank.length ? T.bank.map((e, j) => `<button class="bk" data-act="tbank:${j}"><span class="ic">${e.ikon}</span><span>${esc(e.t)}<small>${esc(e.d)}</small></span></button>`).join("")
+      : `<p class="muted small">${T.ferdig ? "" : "Banken er tom – sjekk tidslinja!"}</p>`}</div>
+  </div>
+  <div class="row">
+    <button class="btn pri" data-act="tsjekk" ${T.slots.includes(null) || T.ferdig ? "disabled" : ""}>✓ Sjekk tidslinja</button>
+    <button class="btn" data-act="tfasit" ${T.ferdig ? "disabled" : ""}>👁 Vis fasit</button>
+    <button class="btn" data-act="tnull" ${T.ferdig ? "disabled" : ""}>↺ Nullstill</button>
+  </div>
+  <div class="fb${T.msg ? " pop " + T.msg.cls : ""}" id="fb">${T.msg ? T.msg.html : ""}</div>`);
+  if (T.ferdig) { const b = $("#nextBtn"); if (b) { b.focus({ preventScroll: true }); b.scrollIntoView({ block: "nearest" }); } }
+}
+const tSortert = () => T.rounds[T.r].slice().sort((a, b) => a.k - b.k);
+function tBank(j) { if (T.ferdig) return; const i = T.slots.indexOf(null); if (i < 0) return; T.slots[i] = T.bank.splice(j, 1)[0]; T.bad.clear(); T.msg = null; tRender(); }
+function tSlot(j) { if (T.ferdig || T.las[j] || !T.slots[j]) return; T.bank.push(T.slots[j]); T.slots[j] = null; T.bad.clear(); T.msg = null; tRender(); }
+const tNesteKnapp = () => `<button class="btn pri" data-act="tneste" id="nextBtn">${T.r + 1 < T.rounds.length ? "Neste runde →" : "Ferdig →"}</button>`;
+function tSjekk() {
+  if (T.ferdig || T.slots.includes(null)) return;
+  T.sjekk++; const fasit = tSortert(); T.bad.clear();
+  T.slots.forEach((e, j) => { if (e === fasit[j]) T.las[j] = true; else T.bad.add(j); });
+  if (!T.bad.size) {
+    T.ferdig = true;
+    if (T.sjekk === 1) { T.perfekt++; G("tjen", 2); }
+    T.msg = { cls: "ok", html: `<div class="head">✓ ${T.sjekk === 1 ? "Perfekt – riktig på første forsøk!" : "Riktig tidslinje!"}</div>${tNesteKnapp()}` };
+  } else {
+    T.msg = { cls: "wrong", html: `<div class="head">${T.bad.size} står på feil plass</div><div class="extra">De grønne står riktig og er låst. Trykk på de røde for å ta dem tilbake, og prøv igjen.</div>` };
+  }
+  tRender();
+}
+function tFasit() {
+  T.slots = tSortert(); T.las = T.slots.map(() => true); T.bank = []; T.bad.clear(); T.ferdig = true; T.fasit = true;
+  T.msg = { cls: "almost", html: `<div class="head">Her er fasiten</div><div class="extra">Se på årstallene, og ta runden igjen etterpå.</div>${tNesteKnapp()}` };
+  tRender();
+}
+function tNeste() {
+  if (++T.r < T.rounds.length) return tStart();
+  const n = T.rounds.length, b = S.best, k = T.alle ? "skoletl-alle" : "skoletl", pct = Math.round(T.perfekt / n * 100);
+  const rek = b[k] == null || pct > b[k]; if (rek) { b[k] = pct; save(); }
+  G("bonus", T.perfekt === n ? 5 : T.perfekt ? 3 : 1, "Runde ferdig!");
+  show(`
+  <div class="card res pop">
+    <div class="big">${T.perfekt === n ? "🌟" : "🧷"}</div>
+    <h2>${T.perfekt === n ? "Magnifique! Hele tidslinja satt!" : "Tidslinja er ferdig!"}</h2>
+    <div class="score">${T.perfekt} av ${n}</div>
+    <p class="muted">runder riktig på første forsøk</p>
+    <div class="tl" style="text-align:left;width:100%">${R.SKOLE_TIDSLINJE.map(e => `<div class="ti"><span class="y">${esc(e.tid)}</span><span>${e.ikon} ${esc(e.t)}</span></div>`).join("")}</div>
+    <div class="row" style="width:100%">
+      <button class="btn pri big" data-act="skoleTl">Én gang til</button>
+      <button class="btn big" data-act="skoleTl:alle">Alle ti på én gang</button>
+      <button class="btn big" data-act="home">Til menyen</button>
+    </div>
+  </div>`);
+  T = null;
+}
+
+/* ---------- sannheter før og etter (s. 90) ---------- */
+let SV = {};
+function sannheter() {
+  const celle = (i, felt, navn, x) => `<div class="sc ${felt}"><span class="sl">${navn}</span>${SV[i + felt] ? esc(x[felt]) : `<button class="skjul" data-act="svis:${i}${felt}">? Trykk for å se</button>`}</div>`;
+  show(`${backBtn}
+  <h2>Før – etter – nå</h2>
+  <p class="muted">Tabellen fra side 90: Hva trodde folk før opplysningstiden og revolusjonen – og etterpå? Gjett først, så trykker du. «Nå» er spørsmålet i boka: Hva står det i kolonnen i dag?</p>
+  <div class="row">${lesBtn(R.SANNHETER.map(x => `${x.tema}. Før: ${x.for}. Etter: ${x.etter}.`).join(" "), "Les tabellen")}
+    <button class="chip" data-act="svis:alle">Vis alt</button><button class="chip" data-act="svis:ingen">Skjul igjen</button></div>
+  <div class="srows">${R.SANNHETER.map((x, i) => `<div class="card srow">
+    <div class="stema">${x.ikon} ${esc(x.tema)}</div>
+    <div class="sc"><span class="sl">Før</span>${esc(x.for)}</div>
+    ${celle(i, "etter", "Etter", x)}${celle(i, "naa", "Nå (forslag)", x)}</div>`).join("")}</div>
+  <div class="row"><button class="btn pri big" data-act="sannQ">Øv: Før eller etter? →</button></div>`);
+}
+
 /* ---------- handlinger ---------- */
 const ACT = {
-  home, kort, pyramide, filosofer, tidslinje, aarsaker, rekke, religion, etter, maalark,
+  home, kort, pyramide, filosofer, tidslinje, aarsaker, rekke, religion, etter, maalark, lyn, lynq, hvem, skoleTl, sannheter,
+  santUsant: () => MODES.santUsant(), sannQ: () => MODES.sannQ(),
+  les(_, b) { les(b.dataset.t); },
+  lesauto() { S.lesauto = !S.lesauto; save(); updTop(); if (S.lesauto) les("Opplesning er på. Spørsmålene leses opp."); else tie(); },
+  lnext() { L.auto = false; L.i = Math.min(L.i + 1, L.k.bobler.length); lRender(); },
+  lprev() { L.auto = false; L.i = Math.max(0, L.i - 1); lRender(); },
+  lauto() { L.auto = !L.auto; if (L.auto && L.i >= L.k.bobler.length) L.i = 0; lRender(); },
+  hgjett(j) { hGjett(+j); }, hhint() { if (H && !H.ferdig && H.vist < 3) { H.vist++; H.msg = null; hRender(); } }, hneste() { hNeste(); },
+  tbank(j) { tBank(+j); }, tslot(j) { tSlot(+j); }, tsjekk() { tSjekk(); }, tfasit() { tFasit(); }, tnull() { tStart(); }, tneste() { tNeste(); },
+  svis(a) { if (a === "alle") R.SANNHETER.forEach((_, i) => { SV[i + "etter"] = SV[i + "naa"] = true; }); else if (a === "ingen") SV = {}; else SV[a] = true; const y = window.scrollY; sannheter(); window.scrollTo(0, y); },
   forEtter: () => MODES.forEtter(), religionQ: () => MODES.religionQ(), etterQ: () => MODES.etterQ(),
   maldel(arg) { const [d, a] = arg.split("|"), [act, x] = a.split(/:(.*)/s); S.del = d; save(); ACT[act](x); },
   malkan(id) { S.mal = S.mal || {}; S.mal[id] = !S.mal[id]; save(); const y = window.scrollY; maalark(); window.scrollTo(0, y); },
@@ -917,6 +1234,16 @@ document.addEventListener("submit", e => {
 });
 document.addEventListener("keydown", e => {
   if (e.target.tagName === "INPUT") return;
+  if (L && $(".boble")) {
+    if (e.key === "ArrowRight" || ((e.key === " " || e.key === "Enter") && e.target.classList.contains("boble"))) { e.preventDefault(); if (L.i >= L.k.bobler.length) ACT.lynq(L.k.id); else ACT.lnext(); }
+    else if (e.key === "ArrowLeft") ACT.lprev();
+    return;
+  }
+  if (H && $(".hints")) {
+    if (!H.ferdig && /^[1-4]$/.test(e.key)) hGjett(+e.key - 1);
+    else if (H.ferdig && e.key === "Enter" && e.target.id !== "nextBtn") { e.preventDefault(); hNeste(); }
+    return;
+  }
   if ($("#flip")) {
     if (e.key === " " || e.key === "Enter") { e.preventDefault(); ACT.flip(); }
     else if (e.key === "ArrowRight") ACT.fnext();
@@ -933,6 +1260,7 @@ document.addEventListener("keydown", e => {
 applyTheme();
 home();
 sjekkMerke();
+sjekkLyn();
 </script>
 </body>
 </html>

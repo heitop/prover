@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kamp for rettigheter – prøver</title>
+<meta name="description" content="Jukseark på ett ark og to øveprøver med fasit om opplysningstiden og den franske revolusjonen (Relevans 8, kap. 3)">
+<meta name="theme-color" content="#1f3d7a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23fffdf8'/><rect x='10' y='14' width='27' height='72' rx='6' fill='%231f3d7a'/><rect x='63' y='14' width='27' height='72' rx='6' fill='%23c0392b'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="felles/brok-ark.css">
+<!-- Alt fagstoff og all fasit kommer fra felles/revolusjon-data.js -->
+<script src="felles/revolusjon-data.js"></script>
+<style>
+/* Fransk blått i stedet for brøk-oransje */
+:root{--pri:#1f3d7a;--pri-bg:#e1e8f5;--rod:#c0392b;--rod-bg:#fbe3d8;--gull:#b48a1e;--gull-bg:#f8ecc8}
+@media (prefers-color-scheme:dark){:root{--pri:#8fb0ec;--pri-bg:#1d2c47;--rod:#f07b6e;--rod-bg:#3d261d;--gull:#e3bd55;--gull-bg:#3a3016}}
+@media print{:root{--pri:#1f3d7a;--pri-bg:#e1e8f5;--rod:#c0392b;--rod-bg:#fbe3d8;--gull:#b48a1e;--gull-bg:#f8ecc8}}
+.velg{display:flex;gap:8px;flex-wrap:wrap}
+.to-kol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 18px}
+.liste-n{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;list-style:none}
+.liste-n li{display:flex;gap:8px;align-items:baseline}
+.liste-n .nr{font-weight:700;min-width:1.6em;color:var(--pri)}
+.strek{display:inline-block;min-width:2.4em;border-bottom:1.5px solid var(--blekk);height:1.1em}
+.alt{display:flex;flex-direction:column;gap:2px;padding-left:1.6em}
+.alt span{display:flex;gap:6px}
+.alt b{min-width:1.2em}
+.sutab{border-collapse:collapse;width:100%}
+.sutab td,.sutab th{border-top:1px solid var(--linje);padding:4px 6px;vertical-align:middle;text-align:left}
+.sutab th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--demp)}
+.sutab .rute{width:3.2em;text-align:center}
+.rute i{display:inline-block;width:1em;height:1em;border:1.5px solid var(--blekk);border-radius:3px}
+.ftab{border-collapse:collapse;width:100%}
+.ftab td,.ftab th{border:1.5px solid var(--linje);padding:6px 8px;text-align:left;vertical-align:top}
+.ftab th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--demp)}
+.ftab .tom{height:12mm}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:4px}
+.pyr div{border:1.5px solid var(--blekk);border-radius:6px;padding:5px 8px;text-align:center;font-size:.92em;background:var(--flate)}
+.pyr .l1{width:34%} .pyr .l2{width:54%} .pyr .l3{width:74%} .pyr .l4{width:100%}
+.pyr .f{display:block;border-bottom:1px dashed var(--demp);height:1.3em;margin-top:3px}
+.linjer{display:flex;flex-direction:column}
+.linjer i{display:block;border-bottom:1px solid var(--linje);height:8mm}
+.hvem{display:flex;flex-direction:column;gap:6px}
+.hvem div{display:flex;gap:8px}
+/* juksearket */
+.jk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.jk .boks{gap:5px}
+.jk .boks h2{font-size:1.05rem;color:var(--pri)}
+.jk .boks h2 .s{margin-left:auto;font-family:var(--fb);font-size:.75rem;color:var(--demp);font-weight:700}
+.jk ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:2px}
+.jk .bred{grid-column:1/-1}
+.mini-pyr{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.88em}
+.mini-pyr span{border-radius:5px;padding:2px 6px;text-align:center;background:var(--pri-bg)}
+.makt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;text-align:center;font-size:.88em}
+.makt3 span{background:var(--pri-bg);border-radius:6px;padding:3px}
+.tlinje{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 8px;font-size:.86em}
+.tlinje div{border-left:3px solid var(--pri);padding-left:5px}
+.tlinje b{display:block;color:var(--pri)}
+.ftab.liten td,.ftab.liten th{padding:3px 5px;font-size:.88em}
+@media screen and (max-width:820px){.jk{grid-template-columns:minmax(0,1fr)}.tlinje{grid-template-columns:repeat(2,minmax(0,1fr))}.to-kol{grid-template-columns:minmax(0,1fr)}}
+@media print{
+  .jk{gap:2mm}.jk .boks{padding:1.6mm 2.2mm;break-inside:avoid}
+  .a4 body{font-size:8.4pt}
+  .a4 .jk ul{gap:0}
+  .ftab .tom{height:11mm}
+  .linjer i{height:7.5mm}
+}
+</style>
+</head>
+<body>
+<main class="ark">
+  <header class="hode verktoy-hode">
+    <div><h1>Kamp for rettigheter</h1><p>Relevans 8, kap. 3 · jukseark og to øveprøver med fasit</p></div>
+    <div class="verktoy"><a href="revolusjon.html">Til øvingsspillet</a></div>
+  </header>
+  <div class="verktoy" role="group" aria-label="Velg ark og skriv ut">
+    <button type="button" data-velg="jukse" aria-pressed="true">📜 Jukseark</button>
+    <button type="button" data-velg="1" aria-pressed="false">Prøve 1</button>
+    <button type="button" data-velg="2" aria-pressed="false">Prøve 2</button>
+    <span style="flex:1"></span>
+    <button type="button" class="pri" id="ut-ark">Skriv ut</button>
+    <button type="button" id="ut-fasit">Skriv ut fasiten</button>
+    <button type="button" id="vis-fasit" aria-pressed="false">Vis fasit</button>
+  </div>
+  <div id="ark" data-del="ark" style="display:flex;flex-direction:column;gap:12px"></div>
+  <div id="fasit" data-del="fasit" class="fasit ny-side" style="flex-direction:column;gap:10px"></div>
+</main>
+<script>
+const R = window.REV;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const BOK = 'abcdefghij', STOR = 'ABCDEFGHIJ';
+const MANGLER = t => `<b style="color:var(--rod)">[MANGLER I DATA: ${esc(t)}]</b>`;
+
+/* Fast blanding: samme prøve ser lik ut hver gang (frø per prøve og oppgave). */
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function bland(a, seed) { const r = rng(seed), b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+
+/* Oppslag i fagstoffet */
+const omg = o => R.OMGREP.find(g => g.o === o);
+const fakta = q => R.FAKTA.find(f => f.q.startsWith(q));
+const su = p => { for (const k of R.LYNKURS) for (const s of k.sjekk) if (s[0] === p) return s; };
+const hend = t => R.SKOLE_TIDSLINJE.find(e => e.t === t);
+const person = n => R.PERSONER.find(p => p.navn === n);
+const sann = t => R.SANNHETER.find(x => x.tema === t);
+const MAKTGJOR = { lov: 'Lager lovene', ut: 'Styrer landet etter lovene', dom: 'Tolker lovene og dømmer' };
+
+/* ---------- oppgavetypene: vis(oppgave, frø) og fasit(oppgave, frø) ---------- */
+const TYPER = {
+  koble: {
+    vis(o, s) {
+      const g = o.omgrep.map(omg), d = bland(g, s);
+      return `<p class="inst">Skriv riktig bokstav ved hvert omgrep.</p><div class="to-kol">
+        <ul class="liste-n">${g.map((x, i) => `<li><span class="nr">${i + 1}</span><span>${x ? `<b>${esc(x.o)}</b>` : MANGLER(o.omgrep[i])}</span><span class="strek" style="margin-left:auto"></span></li>`).join('')}</ul>
+        <ul class="liste-n">${d.map((x, i) => `<li><span class="nr">${STOR[i]}</span><span>${x ? esc(x.d) : ''}</span></li>`).join('')}</ul></div>`;
+    },
+    fasit(o, s) { const g = o.omgrep.map(omg), d = bland(g, s); return g.map((x, i) => `<div class="linje"><span class="bok">${i + 1}</span><b>${STOR[d.indexOf(x)]}</b>&nbsp;– ${esc(x ? x.o : '?')}</div>`); },
+    poeng: o => o.omgrep.length,
+  },
+  pyramide: {
+    vis() {
+      return `<p class="inst">Skriv hvem som hørte til hvert lag i standssamfunnet, og omtrent hvor stor del av folket de var. Kryss av for hvem som betalte mest skatt.</p>
+      <div class="pyr">${['l1', 'l2', 'l3', 'l4'].map(l => `<div class="${l}">Hvem: <span class="f"></span>Del av folket: <span class="f"></span>${l !== 'l1' ? `Betalte mest skatt: <span class="rute"><i></i></span>` : ''}</div>`).join('')}</div>`;
+    },
+    fasit() { return R.STENDER.map((x, i) => `<div class="linje"><span class="bok">${i + 1}.</span><b>${esc(x.navn)}</b>&nbsp;– ${esc(x.andel)}${x.id === 'tredje' ? ' – betalte mest skatt ✔' : ''}<span class="m">${esc(x.om)}</span></div>`); },
+    poeng: () => 4,
+  },
+  flervalg: {
+    vis(o, s) {
+      return `<p class="inst">Sett ring rundt det riktige svaret.</p><div class="to-kol">${o.qs.map((q, i) => {
+        const f = fakta(q); if (!f) return `<div>${MANGLER(q)}</div>`;
+        const alt = bland([f.a, ...f.feil], s + i);
+        return `<div class="deloppg"><div class="q"><span class="bok">${BOK[i]})</span><span class="tekst">${esc(f.q)}</span></div><div class="alt">${alt.map((x, j) => `<span><b>${STOR[j]}</b>${esc(x)}</span>`).join('')}</div></div>`;
+      }).join('')}</div>`;
+    },
+    fasit(o, s) { return o.qs.map((q, i) => { const f = fakta(q); if (!f) return MANGLER(q); const alt = bland([f.a, ...f.feil], s + i); return `<div class="linje"><span class="bok">${BOK[i]})</span><b>${STOR[alt.indexOf(f.a)]}</b>&nbsp;– ${esc(f.a)}<span class="m">${esc(f.f)}</span></div>`; }); },
+    poeng: o => o.qs.length,
+  },
+  su: {
+    vis(o) {
+      return `<p class="inst">Kryss av for sant eller usant.</p><table class="sutab"><tr><th></th><th>Påstand</th><th class="rute">Sant</th><th class="rute">Usant</th></tr>
+      ${o.ps.map((p, i) => `<tr><td><b>${BOK[i]})</b></td><td>${su(p) ? esc(p) : MANGLER(p)}</td><td class="rute"><i></i></td><td class="rute"><i></i></td></tr>`).join('')}</table>`;
+    },
+    fasit(o) { return o.ps.map((p, i) => { const x = su(p); return x ? `<div class="linje"><span class="bok">${BOK[i]})</span><b>${x[1] ? 'Sant' : 'Usant'}</b>&nbsp;– ${esc(p)}<span class="m">${esc(x[2])}</span></div>` : MANGLER(p); }); },
+    poeng: o => o.ps.length,
+  },
+  rekke: {
+    vis(o, s) {
+      const e = bland(o.ev.map(hend), s);
+      return `<p class="inst">Skriv 1 ved det som skjedde først, 2 ved det neste, og så videre.</p>
+      <ul class="liste-n">${e.map((x, i) => `<li><span class="strek"></span><span>${x ? `${x.ikon} <b>${esc(x.t)}</b> <span class="demp">– ${esc(x.d)}</span>` : MANGLER(o.ev[i])}</span></li>`).join('')}</ul>`;
+    },
+    fasit(o, s) {
+      const e = bland(o.ev.map(hend), s), sortert = e.slice().sort((a, b) => a.k - b.k);
+      return e.map(x => `<div class="linje"><span class="bok">${sortert.indexOf(x) + 1}</span>${esc(x.t)} <span class="demp">(${esc(x.tid)})</span></div>`);
+    },
+    poeng: o => o.ev.length,
+  },
+  makt: {
+    vis() {
+      return `<p class="inst">Montesquieu ville dele makta i tre. Fyll ut tabellen for Norge i dag.</p>
+      <table class="ftab"><tr><th>Statsmakt</th><th>Hvem har den i Norge?</th><th>Hva gjør de?</th></tr>
+      ${R.MAKT.map(m => `<tr><td><b>${esc(m.navn)}</b></td><td class="tom"></td><td class="tom"></td></tr>`).join('')}</table>`;
+    },
+    fasit() { return R.MAKT.map(m => `<div class="linje"><b>${esc(m.navn)}</b>: ${esc(m.hvem)} – ${esc(MAKTGJOR[m.id])}</div>`).concat([`<div class="linje"><span class="m" style="padding-left:0">Ekstra: Pressa kalles den fjerde statsmakt.</span></div>`]); },
+    poeng: () => 6,
+  },
+  forklar: {
+    vis(o) { return `<p class="inst">Forklar omgrepene med dine egne ord. Gi gjerne et eksempel.</p>${o.omgrep.map((x, i) => `<div class="deloppg"><div class="q"><span class="bok">${BOK[i]})</span><b>${omg(x) ? esc(x) : MANGLER(x)}</b></div><div class="linjer"><i></i><i></i></div></div>`).join('')}`; },
+    fasit(o) { return o.omgrep.map((x, i) => { const g = omg(x); return g ? `<div class="linje"><span class="bok">${BOK[i]})</span><b>${esc(g.o)}</b>: ${esc(g.d)}<span class="m">${esc(g.ex || '')}</span></div>` : MANGLER(x); }); },
+    poeng: o => o.omgrep.length * 2,
+  },
+  kort: {
+    vis(o) { return o.qs.map((q, i) => { const f = fakta(q); return `<div class="deloppg"><div class="q"><span class="bok">${BOK[i]})</span><span class="tekst">${f ? esc(f.q) : MANGLER(q)}</span></div><div class="linjer"><i></i><i></i></div></div>`; }).join(''); },
+    fasit(o) { return o.qs.map((q, i) => { const f = fakta(q); return f ? `<div class="linje"><span class="bok">${BOK[i]})</span>${esc(f.a)}<span class="m">${esc(f.f)}</span></div>` : MANGLER(q); }); },
+    poeng: o => o.qs.length * 2,
+  },
+  hvem: {
+    vis(o) { return `<p class="inst">Hvem er jeg? Skriv navnet.</p><div class="hvem">${o.navn.map((n, i) => { const p = person(n); return `<div><b>${BOK[i]})</b><span>${p ? esc(p.hint.join(' ')) : MANGLER(n)}</span><span class="strek" style="min-width:9em;margin-left:auto;flex:none"></span></div>`; }).join('')}</div>`; },
+    fasit(o) { return o.navn.map((n, i) => `<div class="linje"><span class="bok">${BOK[i]})</span><b>${esc(n)}</b></div>`); },
+    poeng: o => o.navn.length,
+  },
+  sannhet: {
+    vis(o) {
+      return `<p class="inst">Tabellen på side 90: Hva trodde folk etter opplysningstiden og revolusjonen? Fyll ut «Etter».</p>
+      <table class="ftab"><tr><th>Tema</th><th>Før</th><th>Etter</th></tr>${o.rader.map(t => { const x = sann(t); return x ? `<tr><td><b>${esc(x.tema)}</b></td><td>${esc(x.for)}</td><td class="tom"></td></tr>` : `<tr><td colspan="3">${MANGLER(t)}</td></tr>`; }).join('')}</table>`;
+    },
+    fasit(o) { return o.rader.map(t => { const x = sann(t); return x ? `<div class="linje"><b>${esc(x.tema)}</b>: ${esc(x.etter)}<span class="m">Nå: ${esc(x.naa)}</span></div>` : MANGLER(t); }); },
+    poeng: o => o.rader.length,
+  },
+  drofting: {
+    vis(o) { return `<p class="tekst" style="font-size:1.05em">${esc(o.q)}</p><div class="linjer">${'<i></i>'.repeat(o.linjer || 6)}</div>`; },
+    fasit(o) { return [`<div class="linje">Dette bør være med (${o.p} poeng):</div>`, ...o.stikk.map(x => `<div class="linje">• ${esc(x)}</div>`)]; },
+    poeng: o => o.p,
+  },
+};
+
+/* ---------- prøvene ---------- */
+const PROVER = {
+  1: [
+    { t: 'Omgrep', type: 'koble', omgrep: ['Standssamfunn', 'Folkesuverenitet', 'Maktfordeling', 'Sensur', 'Naturlov', 'Privilegium'] },
+    { t: 'Standssamfunnet (s. 70–71)', type: 'pyramide' },
+    { t: 'Flervalg', type: 'flervalg', qs: ['Hva sa kirken at sykdom', 'Hvem fikk mindre makt på grunn av vitenskapsrevolusjonen', 'Hvorfor ville adelen ha en stenderforsamling', 'Hva regner mange som starten', 'Når tok Norge i bruk metersystemet'] },
+    { t: 'Sant eller usant?', type: 'su', ps: ['Adelen betalte mest skatt', 'Isaac Newton var en av de viktigste i vitenskapsrevolusjonen', 'Folkesuverenitet betyr at kongen har all makt', 'Pressa kalles den fjerde statsmakt', 'Sensur var vanlig i Europa på 1700-tallet', 'Kongen klarte å flykte til utlandet i 1791'] },
+    { t: 'Tidslinja', type: 'rekke', ev: ['Napoleon tar makta – og metersystemet kommer', 'Stormingen av Bastillen', 'Vitenskapsrevolusjonen og opplysningstiden', 'Kong Ludvig 16. blir henrettet', 'Opprøret og hendelsene i USA'] },
+    { t: 'Maktfordeling (s. 75)', type: 'makt' },
+    { t: 'Forklar med egne ord', type: 'forklar', omgrep: ['Ytringsfrihet', 'Vitenskapsrevolusjonen', 'Revolusjon'] },
+    { t: 'Kortsvar', type: 'kort', qs: ['Hvilke tre følger fikk den franske revolusjonen', 'Hva kunne ikke kvinner gjøre på 1700-tallet'] },
+    { t: 'Skriv litt mer', type: 'drofting', p: 4, linjer: 7,
+      q: 'Hvorfor ble det revolusjon i Frankrike i 1789? Nevn minst tre årsaker, og forklar én av dem grundig.',
+      stikk: ['Tom statskasse: kriger (blant annet hjelpen til amerikanerne) og luksus ved hoffet', 'Uår og sult – dyrt brød i 1780-årene', 'Urettferdig standssamfunn: tredjestanden betalte skatten, adelen og kirken hadde privilegier', 'Nye ideer fra opplysningsfilosofene – kongen lettet på sensuren', 'Eksempelet fra USA', 'Misnøye blant både adel og borgerskap', 'Full pott: tre årsaker + én forklart med et eksempel'] },
+  ],
+  2: [
+    { t: 'Omgrep', type: 'koble', omgrep: ['Enevelde', 'Republikk', 'Vitenskapsrevolusjonen', 'Ytringsfrihet', 'Grunnleggende rettigheter', 'Statsoverhode'] },
+    { t: 'Hvem er jeg?', type: 'hvem', navn: ['Montesquieu', 'Olympe de Gouges', 'Robespierre', 'Mary Wollstonecraft'] },
+    { t: 'Flervalg', type: 'flervalg', qs: ['Hva er et eksempel på maktmisbruk', 'Hva kalles pressa', 'Hvor mange representanter stilte tredjestanden', 'Hvorfor ble kongen kanskje gjenkjent', 'Hva skjedde med kirken etter revolusjonen'] },
+    { t: 'Sant eller usant?', type: 'su', ps: ['Tredjestanden var ca. 95 % av folket', 'En naturlov er en lov som kongen bestemmer', 'Hvis statsoverhodet bryter avtalen, kan folket velge en annen', 'Stortinget dømmer i rettssaker', 'Det første leksikonet ble forbudt, men gitt ut i smug', 'Kirken ble sterkere etter revolusjonen'] },
+    { t: 'Tidslinja', type: 'rekke', ev: ['Skrekkveldet i Frankrike', 'Det første moderne leksikonet kommer ut', 'Napoleon taper ved Waterloo', 'Stenderforsamlingen og Ballhuseden', 'Menneskerettighetserklæringen blir vedtatt', 'Opprøret og hendelsene i USA'] },
+    { t: 'Før og etter (s. 90)', type: 'sannhet', rader: ['Statsstyring', 'Synet på kunnskap', 'Rettighetene til menn', 'Rettighetene til kvinner'] },
+    { t: 'Forklar med egne ord', type: 'forklar', omgrep: ['Folkesuverenitet', 'Maktfordeling', 'Sensur'] },
+    { t: 'Kortsvar', type: 'kort', qs: ['Hva skjer ifølge folkesuverenitetsprinsippet', 'Hvorfor er ytringsfrihet viktig'] },
+    { t: 'Skriv litt mer', type: 'drofting', p: 4, linjer: 7,
+      q: 'Ble samfunnet bedre for alle etter revolusjonen? Skriv om noe som ble bedre, og noe som ikke ble bedre.',
+      stikk: ['Bedre: standssamfunnet og privilegiene ble avskaffet – menn ble like for loven', 'Bedre: menneskerettighetserklæringen, ytringsfrihet og religionsfrihet', 'Bedre: kirken mistet makt, Napoleons lov ga like lover og metersystemet', 'Ikke bedre: skrekkveldet – tusenvis ble henrettet', 'Ikke bedre: kvinner (og slaver) fikk ikke de samme rettighetene', 'Ikke bedre: Napoleon ble enehersker, og det ble krig i Europa til 1815', 'Full pott: minst ett «bedre» og ett «ikke bedre», forklart'] },
+  ],
+};
+
+/* ---------- juksearket ---------- */
+function jukseark() {
+  const L = id => R.LYNKURS.find(k => k.id === id);
+  // vis = hvilke huske-linjer som tas med (figuren dekker resten)
+  const boks = (id, ekstra = '', vis) => { const k = L(id), h = vis ? vis.map(i => k.huske[i]) : k.huske; return `<section class="boks"><h2>${k.ikon} ${esc(k.t)}<span class="s">s. ${esc(k.sider)}</span></h2>${ekstra}<ul>${h.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>`; };
+  const pyr = `<div class="mini-pyr">${R.STENDER.map((s, i) => `<span style="width:${40 + i * 20}%">${s.ikon} ${esc(s.navn)} · ${esc(s.andel)}</span>`).join('')}</div>`;
+  const makt = `<div class="makt3">${R.MAKT.map(m => `<span>${m.ikon} <b>${esc(m.hvem)}</b><br>${esc(MAKTGJOR[m.id].toLowerCase())}</span>`).join('')}</div>`;
+  return `
+  <header class="del-hode" style="margin-top:4px"><div><h1>Kamp for rettigheter – hele kapitlet på ett ark</h1><p>Relevans 8, s. 70–92 · Les én boks om gangen, si den høyt, snu arket og forklar den for noen.</p></div></header>
+  <div class="jk">
+    ${boks('stand', pyr, [0, 3])}
+    ${boks('opplysning')}
+    ${boks('folk')}
+    ${boks('makt', makt, [0, 4])}
+    ${boks('ytring')}
+    <section class="boks"><h2>🧑‍🏫 Filosofene</h2><ul>${R.FILOSOFER.map(f => `<li><b>${esc(f.kort)}</b>: ${esc(f.mente[0])}</li>`).join('')}</ul></section>
+    ${boks('revolusjon')}
+    ${boks('etter')}
+    <section class="boks"><h2>👥 Personer</h2><ul>${['Olympe de Gouges', 'Mary Wollstonecraft', 'Madame Roland', 'Robespierre', 'Charlotte Corday'].map(n => { const p = person(n); return `<li><b>${esc(n)}</b>: ${esc(p.hint[2])}</li>`; }).join('')}</ul></section>
+    <section class="boks bred"><h2>📅 Tidslinja fra skolen</h2><div class="tlinje">${R.SKOLE_TIDSLINJE.map(e => `<div><b>${esc(e.tid)}</b>${e.ikon} ${esc(e.t)}</div>`).join('')}</div></section>
+    <section class="boks bred"><h2>📊 Før og etter (s. 90)</h2><table class="ftab liten"><tr><th></th><th>Før</th><th>Etter</th></tr>${R.SANNHETER.map(x => `<tr><td><b>${esc(x.tema)}</b></td><td>${esc(x.for)}</td><td>${esc(x.etter)}</td></tr>`).join('')}</table></section>
+  </div>`;
+}
+
+/* ---------- tegning ---------- */
+let valgt = 'jukse';
+const poengSum = pr => pr.reduce((s, o) => s + TYPER[o.type].poeng(o), 0);
+function tegn() {
+  const ark = document.getElementById('ark'), fas = document.getElementById('fasit');
+  document.querySelectorAll('[data-velg]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.velg === valgt)));
+  document.getElementById('ut-fasit').hidden = document.getElementById('vis-fasit').hidden = valgt === 'jukse';
+  if (valgt === 'jukse') { ark.innerHTML = jukseark(); fas.innerHTML = ''; return; }
+  const pr = PROVER[valgt], sum = poengSum(pr), seed = n => +valgt * 1000 + n * 17;
+  ark.innerHTML = `
+    <header class="del-hode" style="margin-top:4px">
+      <div><h1>Øveprøve ${valgt}: Kamp for rettigheter</h1><p>8. trinn · Relevans 8, kap. 3 (s. 70–92) · Uten hjelpemidler</p></div>
+      <p style="font-weight:700">Poeng: ______ av ${sum}</p>
+    </header>
+    <div class="navnelinje"><label>Navn: <span></span></label><label>Dato: <span style="min-width:7em"></span></label></div>
+    ${pr.map((o, i) => `<section class="opg"><h2><span class="nr">${i + 1}</span>${esc(o.t)}<span class="p">${TYPER[o.type].poeng(o)} p</span></h2>${TYPER[o.type].vis(o, seed(i))}</section>`).join('')}`;
+  fas.innerHTML = `
+    <header class="del-hode"><div><h1>Fasit til øveprøve ${valgt}</h1><p>${sum} poeng. Skriveoppgavene: gi poeng når hovedtanken er riktig, selv om ordene er andre.</p></div></header>
+    ${pr.map((o, i) => `<section class="opg"><h2><span class="nr">${i + 1}</span>${esc(o.t)}<span class="p">${TYPER[o.type].poeng(o)} p</span></h2><div class="liste">${TYPER[o.type].fasit(o, seed(i)).join('')}</div></section>`).join('')}
+    <section class="opg"><h2>Vurdering</h2><p>${Math.round(sum * .9)}–${sum} poeng: Svært godt. ${Math.round(sum * .7)}–${Math.round(sum * .9) - 1}: Godt. ${Math.round(sum * .5)}–${Math.round(sum * .7) - 1}: På vei. Under ${Math.round(sum * .5)}: Ta lynkursene i øvingsspillet for de temaene det ble feil i.</p></section>`;
+}
+document.querySelectorAll('[data-velg]').forEach(b => b.onclick = () => { valgt = b.dataset.velg; tegn(); });
+document.getElementById('vis-fasit').onclick = e => { const på = document.documentElement.classList.toggle('vis-fasit'); e.currentTarget.setAttribute('aria-pressed', String(på)); if (på) document.getElementById('fasit').scrollIntoView({ behavior: 'smooth' }); };
+
+const rot = document.documentElement;
+function rydd() { rot.classList.remove('a4'); document.querySelectorAll('[data-del]').forEach(e => e.classList.remove('ikke-ut', 'ut')); }
+function skrivUt(del) {
+  rydd(); if (valgt === 'jukse') rot.classList.add('a4');
+  document.querySelectorAll('[data-del]').forEach(e => { e.classList.toggle('ikke-ut', e.dataset.del !== del); e.classList.toggle('ut', e.dataset.del === del); });
+  window.print();
+}
+document.getElementById('ut-ark').onclick = () => skrivUt('ark');
+document.getElementById('ut-fasit').onclick = () => skrivUt('fasit');
+// Ctrl+P uten knapp: bare arket, aldri fasiten
+window.addEventListener('beforeprint', () => { if (!document.querySelector('.ut')) { document.getElementById('fasit').classList.add('ikke-ut'); if (valgt === 'jukse') rot.classList.add('a4'); } });
+window.addEventListener('afterprint', rydd);
+const fra = location.hash.slice(1); if (['jukse', '1', '2'].includes(fra)) valgt = fra;
+tegn();
+</script>
+</body>
+</html>

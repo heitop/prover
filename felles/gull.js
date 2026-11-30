@@ -516,6 +516,7 @@
       `<path d="M81 64C81 34 100 30 120 30V64Z" fill="#d32f2f"/><path d="M120 30C140 30 159 34 159 64H120Z" fill="#fbc02d"/><path d="M79 60Q120 51 161 60L162 70Q120 61 78 70Z" fill="#7b1fa2"/>` +
       `<circle cx="50" cy="34" r="5.5" fill="#f2c230" stroke="#b8860b"/><circle cx="190" cy="34" r="5.5" fill="#f2c230" stroke="#b8860b"/>`,
     floss: () => `<rect x="93" y="6" width="54" height="48" rx="4" fill="#212121"/><rect x="93" y="40" width="54" height="8" fill="#c62828"/><ellipse cx="120" cy="54" rx="46" ry="7" fill="#212121"/><path d="M98 11V37" stroke="#555" stroke-width="2"/>`,
+    frihetslue: () => `<path d="M66 60Q62 24 108 14Q150 6 170 26Q182 40 172 54Q166 42 152 40Q166 50 174 60Z" fill="#c62828" stroke="#8e1b1b" stroke-width="2.5" stroke-linejoin="round"/><rect x="64" y="52" width="112" height="10" rx="5" fill="#a31515"/><circle cx="86" cy="46" r="9" fill="#1f3f99"/><circle cx="86" cy="46" r="6" fill="#fff"/><circle cx="86" cy="46" r="3" fill="#d32f2f"/>`,
     napoleon: () => `<path d="M62 60Q120 4 178 60Q120 46 62 60Z" fill="#1c1c1c" stroke="#c9a227" stroke-width="2.5" stroke-linejoin="round"/><circle cx="120" cy="40" r="9" fill="#1f3f99"/><circle cx="120" cy="40" r="6" fill="#fff"/><circle cx="120" cy="40" r="3" fill="#d32f2f"/>`,
     regnbuecaps: (it, c) => `<defs><linearGradient id="${c.id}rc" x1="0" x2="1"><stop offset="0" stop-color="#e53935"/><stop offset=".2" stop-color="#fb8c00"/><stop offset=".4" stop-color="#fdd835"/><stop offset=".6" stop-color="#43a047"/><stop offset=".8" stop-color="#1e88e5"/><stop offset="1" stop-color="#8e24aa"/></linearGradient></defs>` +
       `<path d="M80 64C80 28 160 28 160 64Z" fill="url(#${c.id}rc)"/><path d="M76 64Q120 52 164 64L166 71Q120 61 74 71Z" fill="#37474f"/><circle cx="120" cy="34" r="3" fill="#fff"/>`,
@@ -832,6 +833,7 @@
     ["bg-solnedgang", "Spansk solnedgang", "bakgrunn", 0, "solnedgang", { merke: "spansk-verb" }],
     ["flosshatt", "Flosshatt", "hode", 0, "floss", { merke: "engelsk-gloser" }],
     ["napoleonshatt", "Napoleonshatt", "hode", 0, "napoleon", { merke: "revolusjon" }],
+    ["frihetslue", "Frihetslua", "hode", 0, "frihetslue", { merke: "lynkurs" }],
     ["bg-tidsportal", "Tidsportalen", "bakgrunn", 0, "portal", { merke: "tidsreisen" }],
     ["stjernekappe", "Stjernekappe", "rygg", 0, "kappe", { f: "#1a237e", m: "stjerner", merke: "fortellingsreisen" }],
     ["gullplate", "Gullplate", "hand", 0, "gullplate", { merke: "platereisen" }],
@@ -854,6 +856,7 @@
     ["spansk-verb", "Verbmester", "🗣️", ["spansk-ar-verb"], "Minst 90 % på prøveprøven, eller få alle verbene og alle endingene til å sitte", "bg-solnedgang"],
     ["engelsk-gloser", "Glosemester på engelsk", "🌍", ["engelsk-gloser"], "Minst 90 % på prøveprøven, eller få alle glosene i én gloseprøve til å sitte", "flosshatt"],
     ["revolusjon", "Revolusjonsekspert", "⚖️", ["revolusjon"], "Minst 90 % på prøveprøven, enten i «Alt sammen» eller i hver av de tre delene", "napoleonshatt"],
+    ["lynkurs", "Lynkursmester", "⚡", ["revolusjon"], "Klar alle sju lynkursene i Kampen for rettigheter (alle sant/usant riktig på første forsøk)", "frihetslue"],
     ["tidsreisen", "Tidsreisende", "🦉", ["tidsreisen"], "Fullfør alle kapitlene i Tidsreisen", "bg-tidsportal"],
     ["fortellingsreisen", "Fortellingsvokter", "📖", ["fortellingsreisen"], "Fullfør alle fem fortellingene og epilogen, eller samle alle symbolkortene", "stjernekappe"],
     ["platereisen", "Platesamler", "💿", ["platereisen"], "Fullfør alle seks platene og epilogen i Platereisen, eller samle alle platekortene", "gullplate"],
