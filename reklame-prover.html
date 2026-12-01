@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reklame – prøver</title>
+<meta name="description" content="To øveprøver med fasit om reklame: omgrep, AIDA, virkemidler, etos/patos/logos, skjult reklame og analyse av en reklameplakat">
+<meta name="theme-color" content="#5b2a9e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%235b2a9e'/><text x='50' y='68' font-size='54' text-anchor='middle'>📝</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&family=Anton&family=Caveat:wght@700&family=Playfair+Display:wght@700&family=Bangers&family=Nunito:wght@600;800&display=swap">
+<link rel="stylesheet" href="felles/brok-ark.css">
+<!-- Alt fagstoff og all fasit kommer fra felles/reklame-data.js -->
+<script src="felles/reklame-data.js"></script>
+<script src="felles/reklame-plakat.js"></script>
+<style>
+:root{--pri:#5b2a9e;--pri-bg:#ece3f8;--rod:#c0392b;--rod-bg:#fbe3d8;--gull:#c98a00;--gull-bg:#fdf0c9}
+@media (prefers-color-scheme:dark){:root{--pri:#c3a4f5;--pri-bg:#2d2244;--rod:#f07b6e;--rod-bg:#3d261d;--gull:#f0c457;--gull-bg:#3b3016}}
+@media print{:root{--pri:#5b2a9e;--pri-bg:#ece3f8;--rod:#c0392b;--rod-bg:#fbe3d8;--gull:#c98a00;--gull-bg:#fdf0c9}}
+.to-kol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 18px}
+.liste-n{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;list-style:none}
+.liste-n li{display:flex;gap:8px;align-items:baseline}
+.liste-n .nr{font-weight:700;min-width:1.6em;color:var(--pri)}
+.strek{display:inline-block;min-width:2.4em;border-bottom:1.5px solid var(--blekk);height:1.1em;flex:none}
+.alt{display:flex;flex-direction:column;gap:2px;padding-left:1.6em}
+.alt span{display:flex;gap:6px}
+.alt b{min-width:1.2em}
+.sutab{border-collapse:collapse;width:100%}
+.sutab td,.sutab th{border-top:1px solid var(--linje);padding:4px 6px;vertical-align:middle;text-align:left}
+.sutab th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--demp)}
+.sutab th.rute{font-size:.68rem;letter-spacing:.02em}
+.sutab .rute{width:4.2em;text-align:center}
+.rute i{display:inline-block;width:1em;height:1em;border:1.5px solid var(--blekk);border-radius:3px}
+.linjer{display:flex;flex-direction:column}
+.linjer i{display:block;border-bottom:1px solid var(--linje);height:8mm}
+.anal{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start}
+.anal .rp{max-width:200px;margin:0}
+.eksempel{font-style:italic}
+@media screen and (max-width:820px){.to-kol{grid-template-columns:minmax(0,1fr)}.anal{grid-template-columns:minmax(0,1fr)}}
+@media print{
+  .linjer i{height:7.5mm}
+  .anal{grid-template-columns:52mm minmax(0,1fr);gap:5mm}
+  .anal .rp{max-width:52mm}
+  .opg{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main class="ark">
+  <header class="hode verktoy-hode">
+    <div><h1>Reklame – øveprøver</h1><p>Norsk 8. trinn · to prøver med fasit</p></div>
+    <div class="verktoy"><a href="reklame.html">Til øvingsspillet</a> <a href="reklame.html#jukseark">Juksearket</a></div>
+  </header>
+  <div class="verktoy" role="group" aria-label="Velg prøve og skriv ut">
+    <button type="button" data-velg="1" aria-pressed="true">Prøve 1</button>
+    <button type="button" data-velg="2" aria-pressed="false">Prøve 2</button>
+    <span style="flex:1"></span>
+    <button type="button" class="pri" id="ut-ark">Skriv ut prøven</button>
+    <button type="button" id="ut-fasit">Skriv ut fasiten</button>
+    <button type="button" id="vis-fasit" aria-pressed="false">Vis fasit</button>
+  </div>
+  <div id="ark" data-del="ark" style="display:flex;flex-direction:column;gap:12px"></div>
+  <div id="fasit" data-del="fasit" class="fasit ny-side" style="flex-direction:column;gap:10px"></div>
+</main>
+<script>
+const R = window.REK, PL = window.PLAKAT;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const BOK = 'abcdefghij', STOR = 'ABCDEFGHIJ';
+const MANGLER = t => `<b style="color:var(--rod)">[MANGLER I DATA: ${esc(t)}]</b>`;
+
+/* Fast blanding: samme prøve ser lik ut hver gang (frø per prøve og oppgave). */
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function bland(a, seed) { const r = rng(seed), b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+
+/* Oppslag i fagstoffet (oppgavene peker på data med starten av teksten) */
+const omg = o => R.OMGREP.find(g => g.o === o);
+const fakta = q => R.FAKTA.concat(R.PASSER).find(f => f.q.startsWith(q));
+const su = p => { for (const k of R.LYNKURS) for (const s of k.sjekk) if (s[0].startsWith(p)) return s; };
+const vir = t => R.EKS_VIRK.find(x => x[0].startsWith(t));
+const app = t => R.EKS_APPELL.find(x => x[0].startsWith(t));
+const skj = t => R.SKJULT.find(x => x[0].startsWith(t));
+const VM = id => R.VIRKEMIDLER.find(v => v.id === id);
+const AP = id => R.APPELL.find(a => a.id === id);
+const TYPENAVN = { skjult: 'Skjult reklame', produkt: 'Produktplassering', vanlig: 'Tydelig reklame', ikke: 'Ikke reklame' };
+
+/* ---------- oppgavetypene: vis(oppgave, frø), fasit(oppgave, frø), poeng(oppgave) ---------- */
+const TYPER = {
+  koble: {
+    vis(o, s) {
+      const g = o.omgrep.map(omg), d = bland(g, s);
+      return `<p class="inst">Skriv riktig bokstav ved hvert omgrep.</p><div class="to-kol">
+        <ul class="liste-n">${g.map((x, i) => `<li><span class="nr">${i + 1}</span><span>${x ? `<b>${esc(x.o)}</b>` : MANGLER(o.omgrep[i])}</span><span class="strek" style="margin-left:auto"></span></li>`).join('')}</ul>
+        <ul class="liste-n">${d.map((x, i) => `<li><span class="nr">${STOR[i]}</span><span>${x ? esc(x.d) : ''}</span></li>`).join('')}</ul></div>`;
+    },
+    fasit(o, s) { const g = o.omgrep.map(omg), d = bland(g, s); return g.map((x, i) => `<div class="linje"><span class="bok">${i + 1}</span><b>${STOR[d.indexOf(x)]}</b>&nbsp;– ${esc(x ? x.o + ': ' + x.d : '?')}</div>`); },
+    poeng: o => o.omgrep.length,
+  },
+  aida: {
+    vis(o, s) {
+      const ad = R.AIDA_REKLAMER.find(a => a.navn === o.reklame); if (!ad) return MANGLER(o.reklame);
+      const d = bland(ad.deler.map((t, i) => ({ t, i })), s);
+      return `<p class="inst">Dette er en reklame for ${esc(ad.navn.toLowerCase())} ${ad.ikon}, men delene er blandet. Skriv hvilken del av AIDA hver linje er: <b>Attention</b>, <b>Interest</b>, <b>Desire</b> eller <b>Action</b>.</p>
+      <ul class="liste-n">${d.map((x, i) => `<li><span class="nr">${BOK[i]})</span><span>${esc(x.t)}</span><span class="strek" style="margin-left:auto;min-width:7em"></span></li>`).join('')}</ul>`;
+    },
+    fasit(o, s) {
+      const ad = R.AIDA_REKLAMER.find(a => a.navn === o.reklame); if (!ad) return [MANGLER(o.reklame)];
+      return bland(ad.deler.map((t, i) => ({ t, i })), s).map((x, i) => { const a = R.AIDA[x.i]; return `<div class="linje"><span class="bok">${BOK[i]})</span><b>${esc(a.navn)}</b>&nbsp;– ${esc(x.t)}<span class="m">${esc(a.hva)}</span></div>`; });
+    },
+    poeng: () => 4,
+  },
+  virk: {
+    vis(o) {
+      return `<p class="inst">Hvilket virkemiddel bruker reklamen? Skriv virkemiddelet og hvilken effekt det har på oss.</p>
+      ${o.eks.map((t, i) => { const x = vir(t); return `<div class="deloppg"><div class="q"><span class="bok">${BOK[i]})</span><span class="tekst eksempel">${x ? esc(x[0]) : MANGLER(t)}</span></div>
+        <div class="liste-n" style="gap:2px"><div style="display:flex;gap:6px;align-items:baseline">Virkemiddel: <span class="strek" style="min-width:11em"></span>&nbsp; Effekt: <span class="strek" style="flex:1"></span></div></div></div>`; }).join('')}`;
+    },
+    fasit(o) { return o.eks.map((t, i) => { const x = vir(t); if (!x) return MANGLER(t); const v = VM(x[1]); return `<div class="linje"><span class="bok">${BOK[i]})</span><b>${esc(v.navn)}</b>&nbsp;– ${esc(v.effekt)}${x[2] ? `<span class="m">${esc(x[2])}</span>` : ''}</div>`; }); },
+    poeng: o => o.eks.length * 2,
+  },
+  appell: {
+    vis(o) {
+      return `<p class="inst">Hvilken appellform brukes mest? Kryss av for etos, patos eller logos.</p><table class="sutab"><tr><th></th><th>Reklamen</th><th class="rute">Etos</th><th class="rute">Patos</th><th class="rute">Logos</th></tr>
+      ${o.eks.map((t, i) => { const x = app(t); return `<tr><td><b>${BOK[i]})</b></td><td>${x ? esc(x[0]) : MANGLER(t)}</td><td class="rute"><i></i></td><td class="rute"><i></i></td><td class="rute"><i></i></td></tr>`; }).join('')}</table>`;
+    },
+    fasit(o) { return o.eks.map((t, i) => { const x = app(t); if (!x) return MANGLER(t); const a = AP(x[1]); return `<div class="linje"><span class="bok">${BOK[i]})</span><b>${esc(a.navn)}</b> (${esc(a.kort.toLowerCase())})&nbsp;– ${esc(x[0])}<span class="m">${esc(x[2])}</span></div>`; }); },
+    poeng: o => o.eks.length,
+  },
+  skjult: {
+    vis(o) {
+      return `<p class="inst">Hva slags reklame er dette? Kryss av.</p><table class="sutab"><tr><th></th><th>Situasjon</th>${R.SKJULT_TYPER.map(t => `<th class="rute">${esc(TYPENAVN[t.id])}</th>`).join('')}</tr>
+      ${o.eks.map((t, i) => { const x = skj(t); return `<tr><td><b>${BOK[i]})</b></td><td>${x ? esc(x[0]) : MANGLER(t)}</td>${R.SKJULT_TYPER.map(() => `<td class="rute"><i></i></td>`).join('')}</tr>`; }).join('')}</table>`;
+    },
+    fasit(o) { return o.eks.map((t, i) => { const x = skj(t); return x ? `<div class="linje"><span class="bok">${BOK[i]})</span><b>${esc(TYPENAVN[x[1]])}</b>&nbsp;– ${esc(x[0])}<span class="m">${esc(x[2])}</span></div>` : MANGLER(t); }); },
+    poeng: o => o.eks.length,
+  },
+  flervalg: {
+    vis(o, s) {
+      return `<p class="inst">Sett ring rundt det riktige svaret.</p><div class="to-kol">${o.qs.map((q, i) => {
+        const f = fakta(q); if (!f) return `<div>${MANGLER(q)}</div>`;
+        const alt = bland([f.a, ...f.feil], s + i);
+        return `<div class="deloppg"><div class="q"><span class="bok">${BOK[i]})</span><span class="tekst">${esc(f.q)}</span></div><div class="alt">${alt.map((x, j) => `<span><b>${STOR[j]}</b>${esc(x)}</span>`).join('')}</div></div>`;
+      }).join('')}</div>`;
+    },
+    fasit(o, s) { return o.qs.map((q, i) => { const f = fakta(q); if (!f) return MANGLER(q); const alt = bland([f.a, ...f.feil], s + i); return `<div class="linje"><span class="bok">${BOK[i]})</span><b>${STOR[alt.indexOf(f.a)]}</b>&nbsp;– ${esc(f.a)}${f.f ? `<span class="m">${esc(f.f)}</span>` : ''}</div>`; }); },
+    poeng: o => o.qs.length,
+  },
+  su: {
+    vis(o) {
+      return `<p class="inst">Kryss av for sant eller usant.</p><table class="sutab"><tr><th></th><th>Påstand</th><th class="rute">Sant</th><th class="rute">Usant</th></tr>
+      ${o.ps.map((p, i) => { const x = su(p); return `<tr><td><b>${BOK[i]})</b></td><td>${x ? esc(x[0]) : MANGLER(p)}</td><td class="rute"><i></i></td><td class="rute"><i></i></td></tr>`; }).join('')}</table>`;
+    },
+    fasit(o) { return o.ps.map((p, i) => { const x = su(p); return x ? `<div class="linje"><span class="bok">${BOK[i]})</span><b>${x[1] ? 'Sant' : 'Usant'}</b>&nbsp;– ${esc(x[0])}<span class="m">${esc(x[2])}</span></div>` : MANGLER(p); }); },
+    poeng: o => o.ps.length,
+  },
+  analyse: {
+    vis(o) {
+      const ad = R.ANALYSE.find(a => a.id === o.id); if (!ad) return MANGLER(o.id);
+      return `<p class="inst">Se på reklameplakaten og svar med hele setninger.</p><div class="anal"><div>${PL.html(ad.plakat)}</div><div>
+        ${o.sp.map((n, i) => { const q = ad.sp[n]; return `<div class="deloppg"><div class="q"><span class="bok">${BOK[i]})</span><span class="tekst">${q ? esc(q.q) : MANGLER(ad.id + ' sp ' + n)}</span></div><div class="linjer"><i></i><i></i></div></div>`; }).join('')}</div></div>`;
+    },
+    fasit(o) {
+      const ad = R.ANALYSE.find(a => a.id === o.id); if (!ad) return [MANGLER(o.id)];
+      return o.sp.map((n, i) => { const q = ad.sp[n]; return q ? `<div class="linje"><span class="bok">${BOK[i]})</span>${esc(q.a)}${q.f ? `<span class="m">${esc(q.f)}</span>` : ''}</div>` : MANGLER(n); });
+    },
+    poeng: o => o.sp.length * 2,
+  },
+  forklar: {
+    vis(o) { return `<p class="inst">Forklar omgrepene med dine egne ord. Gi gjerne et eksempel.</p>${o.omgrep.map((x, i) => `<div class="deloppg"><div class="q"><span class="bok">${BOK[i]})</span><b>${omg(x) ? esc(x) : MANGLER(x)}</b></div><div class="linjer"><i></i><i></i></div></div>`).join('')}`; },
+    fasit(o) { return o.omgrep.map((x, i) => { const g = omg(x); return g ? `<div class="linje"><span class="bok">${BOK[i]})</span><b>${esc(g.o)}</b>: ${esc(g.d)}<span class="m">${esc(g.ex || '')}</span></div>` : MANGLER(x); }); },
+    poeng: o => o.omgrep.length * 2,
+  },
+  drofting: {
+    vis(o) { return `<p class="tekst" style="font-size:1.05em">${esc(o.q)}</p><div class="linjer">${'<i></i>'.repeat(o.linjer || 6)}</div>`; },
+    fasit(o) { const stikk = o.lyn ? R.LYNKURS.find(k => k.id === o.lyn).bobler.slice(1).map(b => b[1]) : []; return [`<div class="linje">Dette bør være med (${o.p} poeng):</div>`, ...stikk.concat(o.stikk || []).map(x => `<div class="linje">• ${esc(x)}</div>`)]; },
+    poeng: o => o.p,
+  },
+};
+
+/* ---------- prøvene ---------- */
+const PROVER = {
+  1: [
+    { t: 'Omgrep', type: 'koble', omgrep: ['Avsender', 'Mottaker', 'Målgruppe', 'Samspill', 'Skjult reklame', 'Produktplassering'] },
+    { t: 'AIDA-prinsippet', type: 'aida', reklame: 'Hodetelefoner' },
+    { t: 'Virkemidler og effekten', type: 'virk', eks: ['En hund prøver å stjele', '«Dårlig ånde?', 'En klokke i gull', 'Venner på hyttetur', 'En kjent fotballspiller drikker'] },
+    { t: 'Etos, patos eller logos?', type: 'appell', eks: ['En tannlege i hvit frakk', '«Bilen bruker bare', 'En liten jente gråter', '«Vi har laget sko siden', '«Nå 30 % billigere', 'Et par danser i regnet'] },
+    { t: 'Flervalg', type: 'flervalg', qs: ['Hva står AIDA for', 'Hva er en sammensatt', 'Hvorfor bruker banker og sykehus', 'Hva må en influencer gjøre', 'Hva er det forbudt å reklamere for'] },
+    { t: 'Skjult reklame?', type: 'skjult', eks: ['En TikToker viser', 'Helten i en film', 'En plakat på bussholdeplassen', 'Skolens nettside'] },
+    { t: 'Sant eller usant?', type: 'su', ps: ['Reklame kan bare handle om', 'Avsenderen er den som ser', 'Samspill betyr at', 'Status handler om', 'Influencere må merke', 'Uttrykksformene bærer virkemidlene'] },
+    { t: 'Analyser reklamen', type: 'analyse', id: 'mobil', sp: [0, 1, 2, 3] },
+    { t: 'Forklar med egne ord', type: 'forklar', omgrep: ['Etos', 'Patos', 'Logos'] },
+    { t: 'Skriv litt mer', type: 'drofting', p: 4, linjer: 7, lyn: 'sammen',
+      q: 'Forklar kort hvordan uttrykksformer, virkemidler og retorikk henger sammen. Bruk et eksempel fra en reklame du kjenner.',
+      stikk: ['Full pott: alle tre lagene er forklart, og eksempelet viser hvordan de henger sammen'] },
+  ],
+  2: [
+    { t: 'Omgrep', type: 'koble', omgrep: ['Uttrykksform', 'Budskap', 'Slagord', 'Influencer', 'Markedsføringsloven', 'Propaganda'] },
+    { t: 'AIDA-prinsippet', type: 'aida', reklame: 'El-sykkel' },
+    { t: 'Virkemidler og effekten', type: 'virk', eks: ['Bestefar og barnebarnet', '«Kjøp – klikk – kos!»', 'En klønete gutt', '«Bli den første i klassen', 'Røykvarsleren piper'] },
+    { t: 'Etos, patos eller logos?', type: 'appell', eks: ['Norges mest kjente kokk', '«Batteriet varer i 3 døgn', '«Tenk på alle minnene', '«Godkjent av Mattilsynet', '«Sparer du 50 kroner', '«Hun har ventet på et hjem'] },
+    { t: 'Flervalg', type: 'flervalg', qs: ['Hvilke to hovedgrupper', 'Hvorfor er reklame på sosiale medier', 'Hvorfor har firmaer en logo', 'Et lite bakeri vil ha en koselig', 'Hva er direkte tiltale'] },
+    { t: 'Skjult reklame?', type: 'skjult', eks: ['En youtuber får betalt', 'Alle deltakerne i et TV-program', 'En influencer skriver «Reklame', 'Bilene i et dataspill', 'Venninnen din anbefaler'] },
+    { t: 'Sant eller usant?', type: 'su', ps: ['Ordet reklame betyr', 'Målgruppa er gruppen', 'Svart og gull gir', 'Logos handler om hvem', 'Det er lov å reklamere for alkohol', 'Retorikk og uttrykksformer'] },
+    { t: 'Analyser reklamen', type: 'analyse', id: 'hjelm', sp: [0, 1, 2, 3] },
+    { t: 'Forklar med egne ord', type: 'forklar', omgrep: ['AIDA', 'Målgruppe', 'Virkemiddel'] },
+    { t: 'Skriv litt mer', type: 'drofting', p: 5, linjer: 8,
+      q: 'Lag en kort reklameidé for et produkt du velger. Skriv hvem som er avsender og målgruppe, én linje for hver del av AIDA, hvilket virkemiddel du bruker, og om du spiller på etos, patos eller logos – og hvorfor.',
+      stikk: ['Avsender og målgruppe passer til produktet (1 p)', 'Attention, Interest, Desire og Action – hver linje gjør jobben sin (2 p)', 'Et virkemiddel er nevnt og brukt i reklamen, f.eks. humor eller status (1 p)', 'Appellform med begrunnelse, f.eks. «patos, fordi bildet av valpen gir følelser» (1 p)'] },
+  ],
+};
+
+/* ---------- tegning ---------- */
+let valgt = '1';
+const poengSum = pr => pr.reduce((s, o) => s + TYPER[o.type].poeng(o), 0);
+function tegn() {
+  const ark = document.getElementById('ark'), fas = document.getElementById('fasit');
+  document.querySelectorAll('[data-velg]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.velg === valgt)));
+  const pr = PROVER[valgt], sum = poengSum(pr), seed = n => +valgt * 1000 + n * 17;
+  ark.innerHTML = `
+    <header class="del-hode" style="margin-top:4px">
+      <div><h1>Øveprøve ${valgt}: Reklame</h1><p>Norsk 8. trinn · Uten hjelpemidler</p></div>
+      <p style="font-weight:700">Poeng: ______ av ${sum}</p>
+    </header>
+    <div class="navnelinje"><label>Navn: <span></span></label><label>Dato: <span style="min-width:7em"></span></label></div>
+    ${pr.map((o, i) => `<section class="opg"><h2><span class="nr">${i + 1}</span>${esc(o.t)}<span class="p">${TYPER[o.type].poeng(o)} p</span></h2>${TYPER[o.type].vis(o, seed(i))}</section>`).join('')}`;
+  fas.innerHTML = `
+    <header class="del-hode"><div><h1>Fasit til øveprøve ${valgt}</h1><p>${sum} poeng. Virkemidler: 1 poeng for virkemiddelet og 1 for effekten. Skriveoppgavene: gi poeng når hovedtanken er riktig, selv om ordene er andre.</p></div></header>
+    ${pr.map((o, i) => `<section class="opg"><h2><span class="nr">${i + 1}</span>${esc(o.t)}<span class="p">${TYPER[o.type].poeng(o)} p</span></h2><div class="liste">${TYPER[o.type].fasit(o, seed(i)).join('')}</div></section>`).join('')}
+    <section class="opg"><h2>Vurdering</h2><p>${Math.round(sum * .9)}–${sum} poeng: Svært godt. ${Math.round(sum * .7)}–${Math.round(sum * .9) - 1}: Godt. ${Math.round(sum * .5)}–${Math.round(sum * .7) - 1}: På vei. Under ${Math.round(sum * .5)}: Ta lynkursene i øvingsspillet for de temaene det ble feil i.</p></section>`;
+}
+document.querySelectorAll('[data-velg]').forEach(b => b.onclick = () => { valgt = b.dataset.velg; tegn(); });
+document.getElementById('vis-fasit').onclick = e => { const på = document.documentElement.classList.toggle('vis-fasit'); e.currentTarget.setAttribute('aria-pressed', String(på)); if (på) document.getElementById('fasit').scrollIntoView({ behavior: 'smooth' }); };
+
+function rydd() { document.querySelectorAll('[data-del]').forEach(e => e.classList.remove('ikke-ut', 'ut')); }
+function skrivUt(del) {
+  rydd();
+  document.querySelectorAll('[data-del]').forEach(e => { e.classList.toggle('ikke-ut', e.dataset.del !== del); e.classList.toggle('ut', e.dataset.del === del); });
+  window.print();
+}
+document.getElementById('ut-ark').onclick = () => skrivUt('ark');
+document.getElementById('ut-fasit').onclick = () => skrivUt('fasit');
+// Ctrl+P uten knapp: bare prøven, aldri fasiten
+window.addEventListener('beforeprint', () => { if (!document.querySelector('.ut')) document.getElementById('fasit').classList.add('ikke-ut'); });
+window.addEventListener('afterprint', rydd);
+const fra = location.hash.slice(1); if (['1', '2'].includes(fra)) valgt = fra;
+tegn();
+</script>
+</body>
+</html>

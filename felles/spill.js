@@ -43,6 +43,8 @@ window.SPILL = [
   { fag: "Norsk",  ikon: "📢", tittel: "Reklame", fil: "reklame.html", trinn: [8], lagt: "2026-12-01",
     prover: [{ dato: "2026-12-09", navn: "Norskprøve: reklame" }],
     beskrivelse: "Uttrykksformer, virkemidler, etos/patos/logos, AIDA, skjult reklame og produktplassering: lynkurs med opplesing, analyser plakater, prøveprøve og jukseark" },
+  { fag: "Norsk",  ikon: "📝", tittel: "Reklame – prøver", fil: "reklame-prover.html", trinn: [8], lagt: "2026-12-01", gull: false,
+    beskrivelse: "To øveprøver med fasit til utskrift: omgrep, AIDA, virkemidler, etos/patos/logos, skjult reklame og analyse av en reklameplakat" },
   { fag: "Norsk",  ikon: "🎬", tittel: "Reklamebyrået", fil: "reklamebyraa.html", trinn: [8], lagt: "2026-12-01",
     prover: [{ dato: "2026-12-09", navn: "Norskprøve: reklame" }],
     beskrivelse: "Lag reklame for seks kresne kunder: målgruppe, kanal, farger, skrift, musikk, AIDA, slagord og lovsjekk – og forklar valgene. Pluss din egen reklame til skoleoppgaven" },
