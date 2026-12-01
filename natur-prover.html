@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Naturen og mennesket – til utskrift</title>
+<meta name="description" content="Jukseark på ett ark og to øveprøver med fasit: Den levande naturen (kap. 1) og Mennesket og naturen">
+<meta name="theme-color" content="#2d6a4f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23f3f7f1'/><circle cx='50' cy='50' r='34' fill='%232f7fb0'/><path d='M30 34q14-6 18 6t14 4q8 2 6 14-14 4-20-4t-14 2q-8-8-4-22z' fill='%232d6a4f'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="felles/brok-ark.css">
+<!-- Alt fagstoff og all fasit kommer fra felles/natur-data.js -->
+<script src="felles/natur-data.js"></script>
+<style>
+/* Skoggrønt i stedet for brøk-oransje */
+:root{--pri:#2d6a4f;--pri-bg:#dcefe3;--rod:#b9532e;--rod-bg:#fbe3d8;--gull:#a87512;--gull-bg:#f7ebcb}
+@media (prefers-color-scheme:dark){:root{--pri:#86d0a8;--pri-bg:#1b3326;--rod:#f0a07f;--rod-bg:#3d261d;--gull:#e2bb55;--gull-bg:#3a3016}}
+@media print{:root{--pri:#2d6a4f;--pri-bg:#dcefe3;--rod:#b9532e;--rod-bg:#fbe3d8;--gull:#a87512;--gull-bg:#f7ebcb}}
+.to-kol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 18px}
+.liste-n{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;list-style:none}
+.liste-n li{display:flex;gap:8px;align-items:baseline}
+.liste-n .nr{font-weight:700;min-width:1.6em;color:var(--pri)}
+.strek{display:inline-block;min-width:2.4em;border-bottom:1.5px solid var(--blekk);height:1.1em}
+.alt{display:flex;flex-direction:column;gap:2px;padding-left:1.6em}
+.alt span{display:flex;gap:6px}
+.alt b{min-width:1.2em}
+.sutab{border-collapse:collapse;width:100%}
+.sutab td,.sutab th{border-top:1px solid var(--linje);padding:4px 6px;vertical-align:middle;text-align:left}
+.sutab th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--demp)}
+.sutab .rute{width:3.2em;text-align:center}
+.rute i{display:inline-block;width:1em;height:1em;border:1.5px solid var(--blekk);border-radius:3px}
+.linjer{display:flex;flex-direction:column}
+.linjer i{display:block;border-bottom:1px solid var(--linje);height:8mm}
+.hvem{display:flex;flex-direction:column;gap:6px}
+.hvem div{display:flex;gap:8px}
+.kjede{display:grid;gap:8px;align-items:end}
+.kjede .k{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.kjede .k b{font-size:1.05em}
+.kjede .k .em{font-size:1.6em;line-height:1}
+.kjede .k .f{display:block;border-bottom:1.5px solid var(--blekk);width:90%;height:1.4em}
+.kat{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:6px}
+.kat span{background:var(--pri-bg);border-radius:6px;padding:2px 8px}
+/* juksearket */
+.jk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.jk .boks{gap:5px}
+.jk .boks h2{font-size:1.02rem;color:var(--pri)}
+.jk ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:2px}
+.jk .bred{grid-column:1/-1}
+.jk h3.gr{grid-column:1/-1;margin:2px 0 -4px;font-size:1.05rem;color:var(--pri);border-bottom:2px solid var(--pri);padding-bottom:2px}
+.mkjede{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:center;font-size:.9em}
+.mkjede span{background:var(--pri-bg);border-radius:5px;padding:1px 5px}
+.mkjede small{display:block;font-size:.75em;color:var(--demp)}
+@media screen and (max-width:820px){.jk{grid-template-columns:minmax(0,1fr)}.to-kol{grid-template-columns:minmax(0,1fr)}}
+@media print{
+  .jk{gap:1.6mm}.jk .boks{padding:1.4mm 2mm;break-inside:avoid}
+  .a4 body{font-size:7.9pt}
+  .a4 .jk ul{gap:0}
+  .linjer i{height:7.5mm}
+}
+</style>
+</head>
+<body>
+<main class="ark">
+  <header class="hode verktoy-hode">
+    <div><h1>Naturen og mennesket</h1><p>Naturfag 8. trinn · jukseark og to øveprøver med fasit</p></div>
+    <div class="verktoy"><a href="natur.html">Til øvingsspillet</a></div>
+  </header>
+  <div class="verktoy" role="group" aria-label="Velg ark og skriv ut">
+    <button type="button" data-velg="jukse" aria-pressed="true">📜 Jukseark</button>
+    <button type="button" data-velg="1" aria-pressed="false">Prøve 1</button>
+    <button type="button" data-velg="2" aria-pressed="false">Prøve 2</button>
+    <span style="flex:1"></span>
+    <button type="button" class="pri" id="ut-ark">Skriv ut</button>
+    <button type="button" id="ut-fasit">Skriv ut fasiten</button>
+    <button type="button" id="vis-fasit" aria-pressed="false">Vis fasit</button>
+  </div>
+  <div id="ark" data-del="ark" style="display:flex;flex-direction:column;gap:12px"></div>
+  <div id="fasit" data-del="fasit" class="fasit ny-side" style="flex-direction:column;gap:10px"></div>
+</main>
+<script>
+const R = window.NAT;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const BOK = 'abcdefghij', STOR = 'ABCDEFGHIJ';
+const MANGLER = t => `<b style="color:var(--rod)">[MANGLER I DATA: ${esc(t)}]</b>`;
+const ROLLE = ['Produsent', 'Førsteforbruker', 'Andreforbruker', 'Tredjeforbruker', 'Fjerdeforbruker'];
+
+/* Fast blanding: samme prøve ser lik ut hver gang (frø per prøve og oppgave). */
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function bland(a, seed) { const r = rng(seed), b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+
+/* Oppslag i fagstoffet */
+const omg = o => R.OMGREP.find(g => g.o === o);
+const fakta = q => R.FAKTA.find(f => f.q.startsWith(q));
+const su = p => { for (const k of R.LYNKURS) for (const s of k.sjekk) if (s[0] === p) return s; };
+const art = n => R.ARTER.find(p => p.navn === n);
+const kjede = n => R.KJEDER.find(k => k.navn === n);
+const forkl = q => R.FORKLAR.find(f => f.q.startsWith(q));
+
+/* ---------- oppgavetypene: vis(oppgave, frø) og fasit(oppgave, frø) ---------- */
+const TYPER = {
+  koble: {
+    vis(o, s) {
+      const g = o.omgrep.map(omg), d = bland(g, s);
+      return `<p class="inst">Skriv riktig bokstav ved hvert omgrep.</p><div class="to-kol">
+        <ul class="liste-n">${g.map((x, i) => `<li><span class="nr">${i + 1}</span><span>${x ? `<b>${esc(x.o)}</b>` : MANGLER(o.omgrep[i])}</span><span class="strek" style="margin-left:auto"></span></li>`).join('')}</ul>
+        <ul class="liste-n">${d.map((x, i) => `<li><span class="nr">${STOR[i]}</span><span>${x ? esc(x.d) : ''}</span></li>`).join('')}</ul></div>`;
+    },
+    fasit(o, s) { const g = o.omgrep.map(omg), d = bland(g, s); return g.map((x, i) => `<div class="linje"><span class="bok">${i + 1}</span><b>${STOR[d.indexOf(x)]}</b>&nbsp;– ${esc(x ? x.o : '?')}</div>`); },
+    poeng: o => o.omgrep.length,
+  },
+  kjede: {
+    vis(o) {
+      const k = kjede(o.navn); if (!k) return MANGLER(o.navn);
+      return `<p class="inst">Dette er en næringskjede. Skriv rollen under hvert ledd (produsent, førsteforbruker …). Sett så ring rundt det leddet som får mest miljøgift.</p>
+      <div class="kjede" style="grid-template-columns:repeat(${k.ledd.length},minmax(0,1fr))">${k.ledd.map((x, i) => `<div class="k"><span class="em">${x[0]}</span><b>${esc(x[1])}${i < k.ledd.length - 1 ? ' →' : ''}</b><span class="f"></span></div>`).join('')}</div>`;
+    },
+    fasit(o) { const k = kjede(o.navn); return k ? [...k.ledd.map((x, i) => `<div class="linje"><b>${esc(x[1])}</b>: ${ROLLE[i]}</div>`), `<div class="linje"><span class="m" style="padding-left:0">Mest miljøgift: ${esc(k.ledd[k.ledd.length - 1][1])} (øverst – giftene akkumuleres).</span></div>`] : [MANGLER(o.navn)]; },
+    poeng: o => { const k = kjede(o.navn); return k ? k.ledd.length + 1 : 0; },
+  },
+  flervalg: {
+    vis(o, s) {
+      return `<p class="inst">Sett ring rundt det riktige svaret.</p><div class="to-kol">${o.qs.map((q, i) => {
+        const f = fakta(q); if (!f) return `<div>${MANGLER(q)}</div>`;
+        const alt = bland([f.a, ...f.feil], s + i);
+        return `<div class="deloppg"><div class="q"><span class="bok">${BOK[i]})</span><span class="tekst">${esc(f.q)}</span></div><div class="alt">${alt.map((x, j) => `<span><b>${STOR[j]}</b>${esc(x)}</span>`).join('')}</div></div>`;
+      }).join('')}</div>`;
+    },
+    fasit(o, s) { return o.qs.map((q, i) => { const f = fakta(q); if (!f) return MANGLER(q); const alt = bland([f.a, ...f.feil], s + i); return `<div class="linje"><span class="bok">${BOK[i]})</span><b>${STOR[alt.indexOf(f.a)]}</b>&nbsp;– ${esc(f.a)}<span class="m">${esc(f.f)}</span></div>`; }); },
+    poeng: o => o.qs.length,
+  },
+  su: {
+    vis(o) {
+      return `<p class="inst">Kryss av for sant eller usant.</p><table class="sutab"><tr><th></th><th>Påstand</th><th class="rute">Sant</th><th class="rute">Usant</th></tr>
+      ${o.ps.map((p, i) => `<tr><td><b>${BOK[i]})</b></td><td>${su(p) ? esc(p) : MANGLER(p)}</td><td class="rute"><i></i></td><td class="rute"><i></i></td></tr>`).join('')}</table>`;
+    },
+    fasit(o) { return o.ps.map((p, i) => { const x = su(p); return x ? `<div class="linje"><span class="bok">${BOK[i]})</span><b>${x[1] ? 'Sant' : 'Usant'}</b>&nbsp;– ${esc(p)}<span class="m">${esc(x[2])}</span></div>` : MANGLER(p); }); },
+    poeng: o => o.ps.length,
+  },
+  sorter: {
+    vis(o, s) {
+      const kat = R[o.liste], ting = bland(kat.flatMap(k => k.ting.map(t => [t, k])), s).slice(0, o.n);
+      return `<p class="inst">${esc(o.inst)} Skriv riktig bokstav.</p><div class="kat">${kat.map((k, i) => `<span><b>${STOR[i]}</b> ${k.ikon} ${esc(k.navn)}</span>`).join('')}</div>
+      <div class="to-kol"><ul class="liste-n">${ting.map(([t], i) => `<li><span class="nr">${BOK[i]})</span><span>${esc(t)}</span><span class="strek" style="margin-left:auto"></span></li>`).join('')}</ul></div>`;
+    },
+    fasit(o, s) { const kat = R[o.liste], ting = bland(kat.flatMap(k => k.ting.map(t => [t, k])), s).slice(0, o.n); return ting.map(([t, k], i) => `<div class="linje"><span class="bok">${BOK[i]})</span><b>${STOR[kat.indexOf(k)]}</b>&nbsp;– ${esc(k.navn)}: ${esc(t)}</div>`); },
+    poeng: o => o.n,
+  },
+  forklar: {
+    vis(o) { return `<p class="inst">Forklar omgrepene med dine egne ord. Gi gjerne et eksempel.</p>${o.omgrep.map((x, i) => `<div class="deloppg"><div class="q"><span class="bok">${BOK[i]})</span><b>${omg(x) ? esc(x) : MANGLER(x)}</b></div><div class="linjer"><i></i><i></i></div></div>`).join('')}`; },
+    fasit(o) { return o.omgrep.map((x, i) => { const g = omg(x); return g ? `<div class="linje"><span class="bok">${BOK[i]})</span><b>${esc(g.o)}</b>: ${esc(g.d)}<span class="m">${esc(g.ex || '')}</span></div>` : MANGLER(x); }); },
+    poeng: o => o.omgrep.length * 2,
+  },
+  hvem: {
+    vis(o) { return `<p class="inst">Hvem er jeg? Skriv navnet på arten.</p><div class="hvem">${o.navn.map((n, i) => { const p = art(n); return `<div><b>${BOK[i]})</b><span>${p ? esc(p.hint.join(' ')) : MANGLER(n)}</span><span class="strek" style="min-width:8em;margin-left:auto;flex:none"></span></div>`; }).join('')}</div>`; },
+    fasit(o) { return o.navn.map((n, i) => `<div class="linje"><span class="bok">${BOK[i]})</span><b>${esc(n)}</b></div>`); },
+    poeng: o => o.navn.length,
+  },
+  drofting: {
+    vis(o) { const f = forkl(o.q); return f ? `<p class="tekst" style="font-size:1.05em">${esc(f.q)}</p><div class="linjer">${'<i></i>'.repeat(o.linjer || 6)}</div>` : MANGLER(o.q); },
+    fasit(o) { const f = forkl(o.q); return f ? [`<div class="linje">Dette bør være med (${o.p} poeng – ett poeng per hovedpunkt, med forklaring):</div>`, ...f.stikk.map(x => `<div class="linje">• ${esc(x)}</div>`)] : [MANGLER(o.q)]; },
+    poeng: o => o.p,
+  },
+};
+
+/* ---------- prøvene ---------- */
+const PROVER = {
+  1: [
+    { t: 'Omgrep', type: 'koble', omgrep: ['Økosystem', 'Abiotiske faktorer', 'Fotosyntese', 'Nedbrytere', 'Arealendring', 'Rødliste', 'Mikroplast', 'Urfolk'] },
+    { t: 'Næringskjeden i skogen', type: 'kjede', navn: 'Skogen' },
+    { t: 'Flervalg', type: 'flervalg', qs: ['Hva lager plantene i fotosyntesen', 'Hvorfor er det færre gauper', 'Hva er sopprot', 'Hva er den største trusselen', 'Hva er reinens viktigste mat', 'Hva er det strengeste vernet'] },
+    { t: 'Sant eller usant?', type: 'su', ps: ['Sollys er en biotisk faktor', 'Celleånding skjer bare hos dyr', 'Flått er en parasitt', 'En monokultur har stort biologisk mangfold', 'Mikroplast er plastbiter mindre enn 5 millimeter', 'Rødlista og svartelista er det samme'] },
+    { t: 'Hva truer naturen?', type: 'sorter', liste: 'TRUSLER', n: 6, inst: 'Hvilken trussel er dette?' },
+    { t: 'Hvem er jeg?', type: 'hvem', navn: ['Fjellrev', 'Kongekrabbe', 'Lav'] },
+    { t: 'Forklar med egne ord', type: 'forklar', omgrep: ['Celleånding', 'Akkumulere', 'Tradisjonell kunnskap'] },
+    { t: 'Skriv litt mer', type: 'drofting', q: 'Forklar karbonkretsløpet', p: 4, linjer: 6 },
+    { t: 'Skriv litt mer', type: 'drofting', q: 'Hvorfor forsvinner arter', p: 4, linjer: 6 },
+  ],
+  2: [
+    { t: 'Omgrep', type: 'koble', omgrep: ['Biotiske faktorer', 'Produsenter', 'Næringsnett', 'Parasitt', 'Genetisk mangfold', 'Rovdrift', 'Fremmed art', 'Nasjonalpark'] },
+    { t: 'Næringskjeden i havet', type: 'kjede', navn: 'Havet' },
+    { t: 'Flervalg', type: 'flervalg', qs: ['Hva trenger plantene for å drive fotosyntese', 'Hva skjer i celleåndingen', 'Gran → ekorn → mår → gaupe: Hva kan skje med ekornene hvis mange jegere', 'Hvorfor blir tropisk regnskog hogget', 'Hvorfor har isbjørnen', 'Hva er Naturavtalen'] },
+    { t: 'Sant eller usant?', type: 'su', ps: ['Planteplankton er produsenter', 'Plantene tar opp karbon fra lufta med fotosyntesen', 'En parasitt hjelper verten sin', 'Samene er urfolk bare i Norge', 'Korallrev finnes bare i varmt hav', 'Naturreservat er det strengeste vernet'] },
+    { t: 'Produsent, forbruker eller nedbryter?', type: 'sorter', liste: 'ROLLER', n: 6, inst: 'Hvilken rolle har den i økosystemet?' },
+    { t: 'Hvem er jeg?', type: 'hvem', navn: ['Villrein', 'Isbjørn', 'Mink'] },
+    { t: 'Forklar med egne ord', type: 'forklar', omgrep: ['Energipyramide', 'Svartelista', 'Landskapsvernområde'] },
+    { t: 'Skriv litt mer', type: 'drofting', q: 'Hvordan kan arter samarbeide', p: 4, linjer: 6 },
+    { t: 'Skriv litt mer', type: 'drofting', q: 'Hvordan har samene brukt naturen', p: 4, linjer: 6 },
+  ],
+};
+
+/* ---------- juksearket ---------- */
+function jukseark() {
+  const boks = k => `<section class="boks"><h2>${k.ikon} ${esc(k.t)}</h2><ul>${k.huske.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>`;
+  const mk = n => { const k = kjede(n); return `<div class="mkjede">${k.ledd.map((x, i) => `<span>${x[0]} ${esc(x[1])}<small>${ROLLE[i]}</small></span>${i < k.ledd.length - 1 ? '→' : ''}`).join('')}</div>`; };
+  return `
+  <header class="del-hode" style="margin-top:4px"><div><h1>Naturen og mennesket – alt på ett ark</h1><p>Les én boks om gangen, si den høyt, snu arket og forklar den for noen.</p></div></header>
+  <div class="jk">
+    ${R.GRUPPER.map(gr => `<h3 class="gr">${esc(gr.navn)}</h3>` + R.LYNKURS.filter(k => R.DELER.find(d => d.id === k.del).gruppe === gr.id).map(boks).join('')
+      + (gr.id === 'levande' ? `<section class="boks"><h2>🔗 Næringskjeder</h2>${mk('Skogen')}${mk('Havet')}<ul><li>Energi: mindre for hvert ledd (ca. 10 % videre)</li><li>Miljøgift: mer for hvert ledd (akkumuleres)</li></ul></section>` : '')).join('')}
+  </div>`;
+}
+
+/* ---------- tegning ---------- */
+let valgt = 'jukse';
+const poengSum = pr => pr.reduce((s, o) => s + TYPER[o.type].poeng(o), 0);
+function tegn() {
+  const ark = document.getElementById('ark'), fas = document.getElementById('fasit');
+  document.querySelectorAll('[data-velg]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.velg === valgt)));
+  document.getElementById('ut-fasit').hidden = document.getElementById('vis-fasit').hidden = valgt === 'jukse';
+  if (valgt === 'jukse') { ark.innerHTML = jukseark(); fas.innerHTML = ''; return; }
+  const pr = PROVER[valgt], sum = poengSum(pr), seed = n => +valgt * 1000 + n * 17;
+  ark.innerHTML = `
+    <header class="del-hode" style="margin-top:4px">
+      <div><h1>Øveprøve ${valgt}: Naturen og mennesket</h1><p>8. trinn · Den levande naturen (kap. 1) og Mennesket og naturen · Uten hjelpemidler</p></div>
+      <p style="font-weight:700">Poeng: ______ av ${sum}</p>
+    </header>
+    <div class="navnelinje"><label>Navn: <span></span></label><label>Dato: <span style="min-width:7em"></span></label></div>
+    ${pr.map((o, i) => `<section class="opg"><h2><span class="nr">${i + 1}</span>${esc(o.t)}<span class="p">${TYPER[o.type].poeng(o)} p</span></h2>${TYPER[o.type].vis(o, seed(i))}</section>`).join('')}`;
+  fas.innerHTML = `
+    <header class="del-hode"><div><h1>Fasit til øveprøve ${valgt}</h1><p>${sum} poeng. Skriveoppgavene: gi poeng når hovedtanken er riktig, selv om ordene er andre.</p></div></header>
+    ${pr.map((o, i) => `<section class="opg"><h2><span class="nr">${i + 1}</span>${esc(o.t)}<span class="p">${TYPER[o.type].poeng(o)} p</span></h2><div class="liste">${TYPER[o.type].fasit(o, seed(i)).join('')}</div></section>`).join('')}
+    <section class="opg"><h2>Vurdering</h2><p>${Math.round(sum * .9)}–${sum} poeng: Svært godt. ${Math.round(sum * .7)}–${Math.round(sum * .9) - 1}: Godt. ${Math.round(sum * .5)}–${Math.round(sum * .7) - 1}: På vei. Under ${Math.round(sum * .5)}: Ta lynkursene i øvingsspillet for de temaene det ble feil i.</p></section>`;
+}
+document.querySelectorAll('[data-velg]').forEach(b => b.onclick = () => { valgt = b.dataset.velg; tegn(); });
+document.getElementById('vis-fasit').onclick = e => { const på = document.documentElement.classList.toggle('vis-fasit'); e.currentTarget.setAttribute('aria-pressed', String(på)); if (på) document.getElementById('fasit').scrollIntoView({ behavior: 'smooth' }); };
+
+const rot = document.documentElement;
+function rydd() { rot.classList.remove('a4'); document.querySelectorAll('[data-del]').forEach(e => e.classList.remove('ikke-ut', 'ut')); }
+function skrivUt(del) {
+  rydd(); if (valgt === 'jukse') rot.classList.add('a4');
+  document.querySelectorAll('[data-del]').forEach(e => { e.classList.toggle('ikke-ut', e.dataset.del !== del); e.classList.toggle('ut', e.dataset.del === del); });
+  window.print();
+}
+document.getElementById('ut-ark').onclick = () => skrivUt('ark');
+document.getElementById('ut-fasit').onclick = () => skrivUt('fasit');
+// Ctrl+P uten knapp: bare arket, aldri fasiten
+window.addEventListener('beforeprint', () => { if (!document.querySelector('.ut')) { document.getElementById('fasit').classList.add('ikke-ut'); if (valgt === 'jukse') rot.classList.add('a4'); } });
+window.addEventListener('afterprint', rydd);
+const fra = location.hash.slice(1); if (['jukse', '1', '2'].includes(fra)) valgt = fra;
+tegn();
+</script>
+</body>
+</html>

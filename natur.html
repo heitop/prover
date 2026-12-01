@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<title>Naturen og mennesket</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Naturfag 8. trinn: økosystem, fotosyntese og næringskjeder (kap. 1), biologisk mangfold, samene og naturen, forurensning og fremmede arter, og naturvern. Lynkurs med opplesing, quiz, presentasjonshjelp og prøveprøve">
+<meta name="theme-color" content="#2d6a4f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23f3f7f1'/><circle cx='50' cy='50' r='34' fill='%232f7fb0'/><path d='M30 34q14-6 18 6t14 4q8 2 6 14-14 4-20-4t-14 2q-8-8-4-22z' fill='%232d6a4f'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+<!-- Fagstoffet ligger i felles/natur-data.js – rediger det der. -->
+<script src="felles/natur-data.js"></script>
+<style>
+/* Skoggrønt og fjordblått på lys mose. Feil vises i varm korall. */
+:root{
+  --bg:#f3f6ef; --dot:#e3eadb; --card:#fdfefb; --card2:#edf2e7; --line:#d8e2cf;
+  --ink:#1b2a22; --muted:#5a6a60;
+  --pri:#2d6a4f; --pri-ink:#ffffff; --pri-soft:#dcefe3;
+  --sea:#2f7fb0; --sea-soft:#dcecf6;
+  --gold:#a87512; --gold-soft:#f7ebcb; --gold-ink:#4a3505;
+  --coral:#b9532e; --coral-soft:#fbe3d8;
+  --ok:#23804e; --ok-soft:#dcf2e4;
+  --lv0:#e4eadd; --lv1:#cfe6d8; --lv2:#86c0a0; --lv3:#2d6a4f; --lv3-ink:#ffffff;
+  --fd:"Fraunces",Georgia,serif;
+  --fb:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#101612; --dot:#18211b; --card:#18211b; --card2:#212d25; --line:#2f3d33;
+  --ink:#ecf3ee; --muted:#9fb0a5;
+  --pri:#86d0a8; --pri-ink:#0b2016; --pri-soft:#1b3326;
+  --sea:#7cc0ea; --sea-soft:#17303f;
+  --gold:#e2bb55; --gold-soft:#3a3016; --gold-ink:#f7e2a6;
+  --coral:#f0a07f; --coral-soft:#3d261d;
+  --ok:#62d394; --ok-soft:#15331f;
+  --lv0:#26312a; --lv1:#1d3a2b; --lv2:#2f6b4b; --lv3:#86d0a8; --lv3-ink:#0b2016;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#101612; --dot:#18211b; --card:#18211b; --card2:#212d25; --line:#2f3d33;
+    --ink:#ecf3ee; --muted:#9fb0a5;
+    --pri:#86d0a8; --pri-ink:#0b2016; --pri-soft:#1b3326;
+    --sea:#7cc0ea; --sea-soft:#17303f;
+    --gold:#e2bb55; --gold-soft:#3a3016; --gold-ink:#f7e2a6;
+    --coral:#f0a07f; --coral-soft:#3d261d;
+    --ok:#62d394; --ok-soft:#15331f;
+    --lv0:#26312a; --lv1:#1d3a2b; --lv2:#2f6b4b; --lv3:#86d0a8; --lv3-ink:#0b2016;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--fb);font-size:1.1rem;line-height:1.5;min-height:100vh;
+  background-image:radial-gradient(var(--dot) 1.6px,transparent 1.6px);background-size:22px 22px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+h1,h2,h3{font-family:var(--fd);font-weight:700;margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.45rem} h3{font-size:1.12rem}
+p{margin:0}
+.muted{color:var(--muted)} .small{font-size:.92rem}
+[hidden]{display:none!important}
+
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topin{max-width:760px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{background:none;border:0;padding:4px 0;font-family:var(--fd);font-weight:700;font-size:1.25rem;display:flex;align-items:center;gap:10px;color:var(--pri)}
+.globe{width:32px;height:32px;flex:none}
+.stats{display:flex;gap:6px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums}
+.iconbtn{background:var(--card);border:1px solid var(--line);border-radius:999px;width:40px;height:40px;display:inline-grid;place-items:center;padding:0;font-size:1.1rem}
+
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 64px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.btn{border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:12px 18px;font-weight:700;min-height:50px;transition:transform .08s;text-align:center}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn.pri{background:var(--pri);color:var(--pri-ink);border-color:transparent}
+.btn.big{font-size:1.15rem;padding:14px 22px;min-height:58px}
+.btn[disabled]{opacity:.4;cursor:default}
+.back{align-self:flex-start;background:none;border:0;color:var(--pri);font-weight:700;padding:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1 1 160px}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;padding:6px 0;font-size:.95rem}
+
+/* forside */
+.hero{display:flex;flex-direction:column;gap:8px}
+.kicker{font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+.motto{font-family:var(--fd);font-style:italic;color:var(--muted);font-size:1.1rem}
+.vurd{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vk{display:flex;flex-direction:column;gap:4px;text-align:left;border-radius:20px;padding:14px 16px;border:2px solid transparent;min-height:110px}
+.vk .ic{font-size:2rem;line-height:1}
+.vk b{font-family:var(--fd);font-size:1.2rem}
+.vk.a{background:var(--pri);color:var(--pri-ink)}
+.vk.b{background:var(--sea-soft);border-color:color-mix(in srgb,var(--sea) 40%,transparent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.95rem}
+.chip[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink);border-color:transparent}
+.prog{display:flex;flex-direction:column;gap:10px}
+.progtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{border:0;border-radius:10px;padding:5px 10px;font-weight:700;font-size:.92rem;background:var(--lv0)}
+.lv1{background:var(--lv1)} .lv2{background:var(--lv2)} .lv3{background:var(--lv3);color:var(--lv3-ink)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block;background:var(--lv0)}
+.step{display:flex;flex-direction:column;gap:10px}
+.stephead{display:flex;align-items:center;gap:10px}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;font-weight:700}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.mode{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;transition:transform .1s,border-color .1s;min-height:76px;color:inherit;text-decoration:none}
+.mode:hover{border-color:var(--pri);transform:translateY(-1px)}
+.mode .ic{flex:none;width:46px;height:46px;border-radius:14px;background:var(--pri-soft);display:grid;place-items:center;font-size:1.5rem}
+.mode b{font-weight:700;font-size:1.05rem;display:block;line-height:1.2}
+.mode small{display:block;color:var(--muted);font-size:.88rem;line-height:1.3}
+.rec{display:inline-block;font-size:.75rem;font-weight:700;color:var(--gold-ink);background:var(--gold-soft);border-radius:999px;padding:1px 8px;margin-top:3px}
+
+/* målene */
+.mtema{display:flex;flex-direction:column;gap:8px}
+.mtema .mhead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.mtema h3{font-size:1.1rem}
+.mtema .laerer{font-style:italic;color:var(--muted);font-size:.95rem}
+.mtema.kan{border-color:var(--ok);background:color-mix(in srgb,var(--ok-soft) 55%,var(--card))}
+.mov{display:flex;flex-wrap:wrap;gap:6px}
+.mov .chip{font-size:.92rem}
+.kanbtn{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-weight:700;white-space:nowrap}
+.kanbtn[aria-pressed="true"]{border-color:var(--ok);background:var(--ok);color:#fff}
+.otags{display:flex;flex-wrap:wrap;gap:4px}
+.otags span{font-size:.82rem;background:var(--card2);border-radius:8px;padding:1px 8px}
+
+/* quiz */
+.qhead{display:flex;align-items:center;gap:12px}
+.qhead .x{flex:none}
+.bar{flex:1;height:12px;border-radius:999px;background:var(--lv0);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pri);border-radius:999px;transition:width .3s}
+.qcount{font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.95rem}
+.qtitle{font-weight:700;color:var(--muted)}
+.qcard{display:flex;flex-direction:column;gap:14px;padding:22px 18px}
+.qlabel{font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:.82rem}
+.qbig{font-family:var(--fd);font-weight:700;font-size:2rem;line-height:1.2}
+.qbig.sent{font-family:var(--fb);font-size:1.35rem;font-weight:700}
+.qsub{color:var(--muted);font-style:italic}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts.one{grid-template-columns:1fr}
+.opt{position:relative;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px 12px 40px;text-align:left;font-weight:700;font-size:1.05rem;min-height:58px;transition:border-color .1s,background .1s}
+.opt:hover{border-color:var(--pri)}
+.opt kbd{position:absolute;left:12px;top:50%;transform:translateY(-50%);font:700 .8rem var(--fb);color:var(--muted);background:var(--card2);border-radius:6px;padding:1px 6px}
+.opt.good{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--coral);background:var(--coral-soft)}
+.opt[disabled]{cursor:default}
+.wform{display:flex;gap:10px}
+.wform input{flex:1;min-width:0;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font-size:1.25rem;font-weight:700}
+.wform input:focus{outline:none;border-color:var(--pri)}
+.wform input.good{border-color:var(--ok);background:var(--ok-soft)}
+.wform input.bad{border-color:var(--coral);background:var(--coral-soft)}
+.fb{border-radius:16px;padding:0;display:flex;flex-direction:column;gap:6px}
+.fb:not(:empty){padding:14px 16px}
+.fb.ok{background:var(--ok-soft)}
+.fb.almost{background:var(--gold-soft)}
+.fb.wrong{background:var(--coral-soft)}
+.fb .head{font-family:var(--fd);font-weight:700;font-size:1.25rem}
+.fb.ok .head{color:var(--ok)} .fb.wrong .head{color:var(--coral)} .fb.almost .head{color:var(--gold-ink)}
+.fb .extra{font-size:.98rem}
+.fb .info{font-size:.98rem;border-left:4px solid var(--gold);padding-left:10px}
+.fb .btn{align-self:flex-start;margin-top:4px}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.pop{animation:pop .25s ease-out}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:shake .25s}
+
+/* omgrepskort */
+.flip{perspective:1200px;cursor:pointer;user-select:none}
+.flip .inner{position:relative;height:270px;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center}
+.face.b{transform:rotateY(180deg);background:var(--pri-soft)}
+.face .w{font-family:var(--fd);font-weight:700;font-size:2.1rem;line-height:1.15}
+.face .d{font-size:1.15rem;font-weight:700}
+.face .hint{font-size:.85rem;color:var(--muted)}
+.face .ex{font-size:.95rem;color:var(--muted)}
+.fnav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fnav .btn{min-width:70px}
+.toggles{display:flex;gap:8px;flex-wrap:wrap}
+.arktag{font-size:.75rem;font-weight:700;background:var(--gold-soft);color:var(--gold-ink);border-radius:999px;padding:1px 8px}
+
+/* koble */
+.kgrid{display:grid;grid-template-columns:2fr 3fr;gap:10px}
+.kcol{display:flex;flex-direction:column;gap:8px}
+.kb{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 10px;font-weight:700;font-size:.98rem;min-height:56px;line-height:1.3;transition:border-color .1s,background .15s,opacity .3s}
+.kcol:first-child .kb{font-family:var(--fd);font-size:1.05rem}
+.kb.sel{border-color:var(--pri);background:var(--pri-soft)}
+.kb.bad{border-color:var(--coral);background:var(--coral-soft)}
+.kb.done{border-color:var(--ok);background:var(--ok-soft);opacity:.45;cursor:default}
+
+/* resultat */
+.res{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.res .big{font-size:3.6rem;line-height:1}
+.res .score{font-family:var(--fd);font-weight:700;font-size:2.4rem;color:var(--pri)}
+.misslist{text-align:left;width:100%;display:flex;flex-direction:column;gap:6px}
+.misslist div{background:var(--card2);border-radius:12px;padding:8px 12px}
+
+/* lese opp */
+.les{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.95rem;min-height:40px}
+.les.on{background:var(--gold-soft);color:var(--gold-ink);border-color:var(--gold)}
+.qtools{display:flex;justify-content:flex-end;margin-bottom:-8px}
+#lesautoBtn[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold)}
+
+/* lynkurs */
+.lynhero{background:linear-gradient(135deg,var(--gold-soft),var(--card) 70%);border:2px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.lyngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.lynb>span:last-child{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.lynb{display:flex;align-items:center;gap:10px;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 12px;font-weight:700;text-align:left;min-height:58px;line-height:1.2}
+.lynb:hover{border-color:var(--pri)}
+.lynb .ic{font-size:1.5rem;flex:none}
+.lynb small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.lynb.ok{border-color:var(--ok);background:var(--ok-soft)}
+.boble{min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:28px 20px;cursor:pointer}
+.boble .em{font-size:4.2rem;line-height:1}
+.boble .tx{font-size:1.45rem;font-weight:700;line-height:1.35;max-width:30ch;text-wrap:balance}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--lv0)}
+.dots i.on{background:var(--pri)}
+.lnav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lnav .btn{min-width:70px}
+
+/* hvem er jeg */
+.hints{display:flex;flex-direction:column;gap:8px}
+.hint{background:var(--card2);border-radius:14px;padding:10px 14px;font-weight:700;display:flex;gap:10px;align-items:baseline}
+
+/* giftkjeden */
+.kjede{display:flex;flex-direction:column-reverse;gap:8px}
+.ledd{display:flex;align-items:center;gap:12px;border-radius:14px;padding:10px 12px;background:var(--card2);min-height:60px}
+.ledd .em{font-size:1.9rem;flex:none;width:40px;text-align:center}
+.ledd b{flex:none;min-width:7.5em}
+.gift{flex:1;height:14px;border-radius:999px;background:var(--lv0);overflow:hidden}
+.gift i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#d9a21b,#b9532e);transition:width .5s}
+.ledd .tom{flex:1;border-bottom:2px dashed var(--line);height:0}
+.lbank{display:flex;flex-wrap:wrap;gap:8px}
+.lbank .opt{padding-left:14px;min-height:52px;flex:1 1 140px}
+
+/* forklar */
+.fta{width:100%;min-height:140px;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font-size:1.05rem;resize:vertical}
+.fta:focus{outline:none;border-color:var(--pri)}
+.sjekk{display:flex;flex-direction:column;gap:6px}
+.sjekk label{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border-radius:12px;padding:8px 12px;cursor:pointer;font-weight:700}
+.sjekk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ok)}
+
+/* presentasjon */
+.pres-intro{background:linear-gradient(135deg,var(--sea-soft),var(--card) 75%);border:2px solid color-mix(in srgb,var(--sea) 35%,transparent)}
+.tidsplan{display:flex;flex-direction:column;gap:6px}
+.tp{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:12px;padding:8px 12px}
+.tp .t{margin-left:auto;font-family:var(--fd);font-weight:700;color:var(--pri);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tp.na{background:var(--gold-soft);outline:2px solid var(--gold)}
+.tp.ferdig{opacity:.55}
+.slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.slide{aspect-ratio:16/10;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden}
+.slide .nr{position:absolute;right:10px;top:8px;font-size:.75rem;font-weight:700;color:var(--muted)}
+.slide h4{margin:0;font-family:var(--fd);font-size:1.02rem;line-height:1.15;padding-right:22px}
+.slide .st{display:flex;flex-wrap:wrap;gap:4px}
+.slide .st span{font-size:.78rem;font-weight:700;background:var(--pri-soft);border-radius:6px;padding:1px 6px}
+.slide .bi{margin-top:auto;font-size:.8rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:4px}
+.slide.maal1{border-color:var(--pri)} .slide.maal2{border-color:var(--sea)} .slide.maal3{border-color:var(--gold)} .slide.maal4{border-color:var(--coral)}
+.klokke{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.klokke .tid{font-family:var(--fd);font-weight:700;font-size:3.4rem;line-height:1;font-variant-numeric:tabular-nums}
+.tbar{position:relative;width:100%;height:18px;border-radius:999px;background:var(--lv0);overflow:hidden}
+.tbar .sone{position:absolute;top:0;bottom:0;left:75%;width:12.5%;background:var(--ok-soft);border-left:2px solid var(--ok);border-right:2px solid var(--ok)}
+.tbar i{position:absolute;left:0;top:0;bottom:0;background:var(--sea);border-radius:999px;opacity:.85}
+.krit label{font-weight:400}
+.forkl{display:flex;flex-direction:column;gap:12px;text-align:center;align-items:center;padding:26px 18px;min-height:240px;justify-content:center}
+.forkl .w{font-family:var(--fd);font-weight:700;font-size:2.2rem}
+
+@media (max-width:520px){
+  h1{font-size:1.65rem}
+  .qbig{font-size:1.65rem} .qbig.sent{font-size:1.2rem}
+  .opts{grid-template-columns:1fr}
+  .opts.two{grid-template-columns:1fr 1fr}
+  .kgrid{grid-template-columns:1fr 1.4fr}
+  .kb{font-size:.9rem;padding:8px 6px}
+  .face .w{font-size:1.75rem}
+  .boble .tx{font-size:1.25rem}
+  .boble .em{font-size:3.4rem}
+  .vurd{grid-template-columns:1fr}
+  .ledd b{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  body{background:#fff;color:#000;font-size:11pt}
+  .top,.noprint,.back,.les,.btn,.link,.chip,#gull-merke,.gm-merke{display:none!important}
+  .card{border:1px solid #999;break-inside:avoid}
+  .wrap{max-width:none;padding:0}
+  .slides{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+<script src="felles/gull.js"></script>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <button class="logo" data-act="home"><svg class="globe" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#2f7fb0"/><path d="M24 34q16-8 22 6t16 4q10 2 8 18-16 4-24-4t-16 2q-10-10-6-26z" fill="#3f9a62"/><path d="M60 18q12 4 18 14-8 2-12-2t-6-12z" fill="#3f9a62"/></svg>Naturen</button>
+  <div class="stats">
+    <span class="pill" id="pillKan" title="Omgrep du kan">⭐ 0/0</span>
+    <button class="iconbtn" data-act="lesauto" id="lesautoBtn" aria-pressed="false" aria-label="Les opp spørsmålene automatisk" title="Les opp spørsmålene automatisk" hidden>🔈</button>
+    <button class="iconbtn" data-act="theme" id="themeBtn" aria-label="Bytt lys/mørk">☾</button>
+  </div>
+</div></header>
+
+<main class="wrap" id="app"></main>
+
+<script>
+/* ---------- hjelpere ---------- */
+const R = window.NAT;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const norm = s => String(s).toLowerCase().normalize("NFC").replace(/[.,;:!?«»"()\-–]/g, " ").replace(/\s+/g, " ").trim();
+function lev(a, b) {
+  const m = a.length, n = b.length;
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[n];
+}
+const G = (f, ...a) => window.Gull && Gull[f] && Gull[f](...a);
+const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+/* ---------- lese opp (Web Speech) ---------- */
+const TALE = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+let stemme = null;
+function finnStemme() { const v = speechSynthesis.getVoices(); stemme = v.find(x => /^nb/i.test(x.lang)) || v.find(x => /^(no|nn)/i.test(x.lang)) || null; }
+if (TALE) { finnStemme(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", finnStemme); }
+const renTale = t => String(t).replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}️‍]/gu, "").replace(/[«»]/g, "").replace(/→/g, ", ").replace(/</g, " mindre enn ").replace(/\s+/g, " ").trim();
+function les(t, ferdig) {
+  if (!TALE) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(renTale(t));
+  u.lang = stemme ? stemme.lang : "nb-NO"; if (stemme) u.voice = stemme; u.rate = .95;
+  if (ferdig) u.onend = ferdig;
+  speechSynthesis.speak(u);
+}
+const tie = () => { if (TALE) speechSynthesis.cancel(); };
+const lesBtn = (txt, tekst) => TALE ? `<button class="les" data-act="les" data-t="${esc(txt)}">🔊 ${tekst || "Les opp"}</button>` : "";
+
+/* ---------- lagring ---------- */
+const KEY = "natur-v1";
+const fresh = () => ({ v: 1, theme: "auto", del: "alle", lv: {}, best: {}, lyn: {}, mal: {}, pres: { valg: ["mangfold", "samer", "vern"], krit: {}, ok: {} } });
+function load() { try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.v === 1) { const f = fresh(); return Object.assign(f, x, { pres: Object.assign(f.pres, x.pres || {}) }); } } catch (e) {} return fresh(); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+let S = load();
+if (S.del !== "alle" && !R.DELER.some(d => d.id === S.del)) S.del = "alle";
+
+/* Nivå per omgrep: 0 ny, 1 kjenner igjen, 2 på vei, 3 sitter (skrevet riktig) */
+const lv = g => S.lv[g.o] || 0;
+function step(v, kind, ok) { return ok ? (kind === "write" ? Math.min(3, v + 1) : Math.max(v, 1)) : Math.max(0, v - 1); }
+function updLv(g, kind, ok) { S.lv[g.o] = step(lv(g), kind, ok); save(); updTop(); }
+
+/* Utvalg etter valgt del */
+const iDel = x => S.del === "alle" || x.del === S.del;
+const omgrep = () => R.OMGREP.filter(iDel);
+const fakta = () => R.FAKTA.filter(iDel);
+const delNavn = () => S.del === "alle" ? "Alt sammen" : R.DELER.find(d => d.id === S.del).navn;
+const delAv = id => R.DELER.find(d => d.id === id);
+
+/* ---------- tema og topp ---------- */
+function applyTheme() { const r = document.documentElement; if (S.theme === "auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", S.theme); updTop(); }
+function erMork() { const t = document.documentElement.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+function updTop() {
+  const l = omgrep();
+  $("#pillKan").textContent = `⭐ ${l.filter(g => lv(g) >= 3).length}/${l.length}`;
+  $("#themeBtn").textContent = erMork() ? "☀" : "☾";
+  const lb = $("#lesautoBtn"); lb.hidden = !TALE; lb.textContent = S.lesauto ? "🔊" : "🔈"; lb.setAttribute("aria-pressed", String(!!S.lesauto));
+}
+
+/* ---------- visning ---------- */
+const app = $("#app");
+let kTimer = null, autoTimer = null;
+function show(html) { clearInterval(kTimer); clearTimeout(autoTimer); tie(); app.innerHTML = html; window.scrollTo(0, 0); updTop(); }
+const backBtn = `<button class="back" data-act="home">← Til menyen</button>`;
+const mode = (act, ic, t, d, rec) => `<button class="mode" data-act="${act}"><span class="ic">${ic}</span><span><b>${t}</b><small>${d}</small>${rec ? `<span class="rec">${rec}</span>` : ""}</span></button>`;
+
+/* ---------- forside ---------- */
+const lynKan = () => R.LYNKURS.filter(k => S.lyn[k.id]).length;
+const malKan = () => R.DELER.filter(d => S.mal[d.id]).length;
+function home() {
+  Q = null; K = null; L = null; H = null; KJ = null; FO = null; PF = null; stoppKlokke();
+  const b = S.best, l = omgrep(), kan = l.filter(g => lv(g) >= 3).length;
+  const pst = k => b[k] != null ? `Beste: ${b[k]} %` : "";
+  const chip = (id, txt) => `<button class="chip" data-act="del:${id}" aria-pressed="${S.del === id}">${txt}</button>`;
+  show(`
+  <section class="hero">
+    <span class="kicker">Naturfag · 8. trinn</span>
+    <h1>Naturen og mennesket</h1>
+    <p class="motto">Alt henger sammen – og vi er en del av det.</p>
+  </section>
+
+  <section class="vurd">
+    <button class="vk a" data-act="maal"><span class="ic">📝</span><b>Skriftlig prøve</b><span class="small">Målarket for kapittel 1 og de fire målene til vurderingen</span></button>
+    <button class="vk b" data-act="pres"><span class="ic">🎤</span><b>Presentasjon</b><span class="small">Velg tre mål: lysbildeplan, forklar omgrepene høyt og øveklokke for 6–7 min</span></button>
+  </section>
+
+  <section class="lynhero">
+    <div class="progtop"><h3>⚡ Lynkurs – fagstoffet i bobler</h3><span class="small">${lynKan()} av ${R.LYNKURS.length} klare</span></div>
+    <p class="small">Ett tema om gangen: korte setninger og ett bilde. ${TALE ? "Trykk «Les alt for meg», så leses alt opp. " : ""}Til slutt noen raske sant/usant.</p>
+    ${R.GRUPPER.map(gr => `<h3 class="small" style="font-family:var(--fb)">${esc(gr.navn)}</h3>
+    <div class="lyngrid">${R.LYNKURS.filter(k => delAv(k.del).gruppe === gr.id).map(k => { const ok = S.lyn[k.id]; return `<button class="lynb${ok ? " ok" : ""}" data-act="lyn:${k.id}"><span class="ic">${ok ? "✅" : k.ikon}</span><span>${esc(k.t)}<small>${esc(delAv(k.del).kort)}</small></span></button>`; }).join("")}</div>`).join("")}
+  </section>
+
+  <button class="mode" data-act="maal" style="border-color:color-mix(in srgb,var(--gold) 50%,transparent);background:var(--gold-soft);color:var(--gold-ink)"><span class="ic" style="background:var(--card)">📋</span><span><b>Målene – dette må du kunne</b><small style="color:inherit">${malKan()} av ${R.DELER.length} mål krysset av som «kan»</small></span></button>
+
+  <section class="card prog">
+    <div class="progtop"><h3>Hva vil du øve på?</h3></div>
+    ${R.GRUPPER.map(gr => `<div class="chips"><span class="small muted" style="align-self:center;min-width:6.5em">${esc(gr.kort)}:</span>${R.DELER.filter(d => d.gruppe === gr.id).map(d => chip(d.id, `${d.ikon} ${d.kort}`)).join("")}</div>`).join("")}
+    <div class="chips">${chip("alle", "📚 Alt sammen")}</div>
+    <p class="small muted">${S.del === "alle" ? "Alt fra kapittel 1 og de fire målene blandet." : esc(delAv(S.del).om)}</p>
+    <div class="progtop"><h3>Omgrepene dine</h3><span class="muted small">${kan} av ${l.length} sitter</span></div>
+    <div class="tiles">${l.map(g => `<span class="tile lv${lv(g)}" title="${esc(g.d)}">${esc(g.o)}</span>`).join("")}</div>
+    <div class="legend"><span><i></i>Ny</span><span><i class="lv1"></i>Kjenner igjen</span><span><i class="lv2"></i>På vei</span><span><i class="lv3"></i>Sitter</span></div>
+  </section>
+
+  <section class="step">
+    <div class="stephead"><span class="num">1</span><h2>Omgrepene</h2></div>
+    <div class="modes">
+      ${mode("kort", "📖", "Omgrepskort", "Snu kortene – forklaring og eksempel")}
+      ${mode("koble", "🧩", "Koble sammen", "Omgrep og forklaring", b["koble-" + S.del] ? `Rekord: ${b["koble-" + S.del]} sek` : "")}
+      ${mode("velgOmg", "🎯", "Hva betyr det?", "Fire alternativer, begge veier", pst("velg-" + S.del))}
+      ${mode("skrivOmg", "✍️", "Skriv omgrepet", "Du ser forklaringen – skriv ordet", pst("skriv-" + S.del))}
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="stephead"><span class="num">2</span><h2>Sorter og oppdag</h2></div>
+    <div class="modes">
+      ${mode("faktorer", "🔄", "Biotisk eller abiotisk?", "Levende eller ikke-levende del av økosystemet?", pst("faktorer"))}
+      ${mode("roller", "🌱", "Produsent, forbruker eller nedbryter?", "Hvilken rolle har den i næringskjeden?", pst("roller"))}
+      ${mode("trussel", "⚠️", "Hva truer naturen?", "Arealendring, rovdrift, forurensning, fremmede arter eller klima?", pst("trussel"))}
+      ${mode("vernQ", "🏞️", "Hvilket vern?", "Nasjonalpark, landskapsvern, naturreservat eller fredning?", pst("vern"))}
+      ${mode("kjede", "🔗", "Næringskjeden", "Bygg kjeden nedenfra – og se miljøgiften hope seg opp", b.kjede != null ? `Rekord: ${b.kjede} feil` : "")}
+      ${mode("hvem", "🕵️", "Hvem er jeg?", "Gjett arten med færrest mulig hint", pst("hvem"))}
+      ${mode("rodSvart", "📕", "Rødlista eller svartelista?", "Truet art eller fremmed art?", pst("rodsvart"))}
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="stephead"><span class="num">3</span><h2>Prøv deg</h2></div>
+    <div class="modes">
+      ${mode("faktaQ", "❓", "Faktaquiz", `${fakta().length} spørsmål om ${esc(delNavn().toLowerCase())}`, pst("fakta-" + S.del))}
+      ${mode("santUsant", "⚡", "Sant eller usant?", "Lynrunde – bare trykk", pst("su"))}
+      ${mode("forklar", "🗣️", "Forklar med egne ord", "Skriv eller si svaret – sjekk hva som bør være med")}
+      ${mode("prove", "🏁", "Prøveprøve", "20 blandede oppgaver – uten hjelp", pst("prove-" + S.del))}
+      <a class="mode" href="natur-prover.html"><span class="ic">🖨️</span><span><b>Til utskrift</b><small>Jukseark på ett ark og to prøver med fasit</small></span></a>
+    </div>
+  </section>
+
+  <p class="small muted">Fremgangen lagres bare på denne enheten. <button class="link" data-act="reset">Nullstill fremgang</button></p>
+  `);
+}
+
+/* ---------- de fire målene ---------- */
+function maal() {
+  let nr = 0;
+  show(`${backBtn}
+  <div class="progtop"><h2>📋 Målene</h2><span class="muted small">${malKan()} av ${R.DELER.length} kan</span></div>
+  <p class="small muted">Slik står målene fra skolen. Ta lynkursene, øv på omgrepene og kryss av når du kan målet.</p>
+  ${R.GRUPPER.map(gr => `<h3>${esc(gr.navn)}</h3><p class="small muted">${esc(gr.om)}</p>` + R.DELER.filter(d => d.gruppe === gr.id).map(d => { const i = nr++;
+    const lk = R.LYNKURS.filter(k => k.del === d.id), og = R.OMGREP.filter(g => g.del === d.id && g.ark);
+    return `<section class="card mtema${S.mal[d.id] ? " kan" : ""}">
+      <div class="mhead"><div><h3>${i + 1}. ${d.ikon} ${esc(d.navn)}</h3><p class="laerer">«${esc(d.maal)}»</p></div>
+        <button class="kanbtn" data-act="malkan:${d.id}" aria-pressed="${!!S.mal[d.id]}">${S.mal[d.id] ? "✓ Kan" : "Kan"}</button></div>
+      <div class="otags">${og.map(g => `<span>${esc(g.nn || g.o.toLowerCase())}</span>`).join("")}</div>
+      <div class="mov">
+        ${lk.map(k => `<button class="chip" data-act="lyn:${k.id}">${S.lyn[k.id] ? "✅" : "⚡"} ${esc(k.t)}</button>`).join("")}
+        <button class="chip" data-act="maldel:${d.id}|velgOmg">🎯 Omgrep</button>
+        <button class="chip" data-act="maldel:${d.id}|faktaQ">❓ Faktaquiz</button>
+        <button class="chip" data-act="maldel:${d.id}|forklar">🗣️ Forklar</button>
+        <button class="chip" data-act="maldel:${d.id}|prove">🏁 Prøveprøve</button>
+      </div>
+    </section>`;
+  }).join("")).join("")}`);
+}
+
+/* ---------- omgrepskort ---------- */
+let F = null;
+function kort() { F = { list: omgrep(), i: 0, on: false, rev: false, mix: false }; fRender(); }
+function fRender() {
+  const g = F.list[F.i];
+  const merke = g.nn ? `<span class="arktag">Fra målet: ${esc(g.nn)}</span>` : g.ark ? `<span class="arktag">Fra målet</span>` : "";
+  const front = F.rev ? `<div class="d">${esc(g.d)}</div><div class="hint">Hvilket omgrep er dette? Trykk for å snu</div>`
+                      : `<div class="w">${esc(g.o)}</div>${merke}<div class="hint">Trykk for å snu</div>`;
+  const back = F.rev ? `<div class="w">${esc(g.o)}</div><div class="ex">${esc(g.ex || "")}</div>`
+                     : `<div class="d">${esc(g.d)}</div><div class="ex">${esc(g.ex || "")}</div>`;
+  show(`${backBtn}
+  <h2>Omgrepskort · ${esc(delNavn())}</h2>
+  <div class="flip${F.on ? " on" : ""}" id="flip" data-act="flip" role="button" tabindex="0" aria-label="Snu kortet"><div class="inner"><div class="face">${front}</div><div class="face b">${back}</div></div></div>
+  <div class="fnav"><button class="btn" data-act="fprev" aria-label="Forrige">←</button><span class="muted">${F.i + 1} av ${F.list.length}</span><button class="btn" data-act="fnext" aria-label="Neste">→</button></div>
+  <div class="toggles">
+    ${lesBtn(`${g.o}. ${g.d}. ${g.ex || ""}`)}
+    <button class="chip" data-act="fmix" aria-pressed="${F.mix}">🔀 Bland</button>
+    <button class="chip" data-act="frev" aria-pressed="${F.rev}">🔁 Forklaring først</button>
+  </div>`);
+}
+
+/* ---------- sjekk av skrevne svar ---------- */
+function checkOmg(v, g) {
+  const a = norm(v), hoved = norm(g.o), alle = [g.o, ...(g.alt || [])].map(norm);
+  if (a === hoved) return { st: "ok" };
+  if (alle.includes(a)) return { st: "ok", note: `Godtatt! I spillet skriver vi det <b>${esc(g.o)}</b>.` };
+  const best = Math.min(...alle.map(x => lev(a, x)));
+  const tol = hoved.length >= 10 ? 2 : hoved.length >= 5 ? 1 : 0;
+  if (best <= tol) return { st: "typo" };
+  if (best <= tol + 2) return { st: "almost" };
+  return { st: "wrong" };
+}
+
+/* ---------- oppgavetyper ---------- */
+function andre(g, n, felt) {
+  const same = shuffle(omgrep().filter(x => x !== g && x[felt] !== g[felt]));
+  const rest = shuffle(R.OMGREP.filter(x => x !== g && !same.includes(x)));
+  return [...same, ...rest].slice(0, n);
+}
+const lang = opts => opts.some(o => o.length > 30);
+/* Feilsamleren: fast nøkkel + oppgaven som ren tekst */
+const fk = (nokkel, q, a, alt, ekstra) => ({ nokkel: "nat:" + nokkel, o: Object.assign({ q, a }, alt ? { alt } : {}, ekstra) });
+const delEmne = x => ((delAv(x.del) || {}).navn || "Mennesket og naturen");
+const utenom = (liste, a) => liste.filter(x => x !== a);
+function itDef(g) { const options = [g.d, ...andre(g, 3, "d").map(x => x.d)]; return { kind: "choice", g, label: "Hva betyr omgrepet?", big: g.o, options, wide: true, answer: g.d, line: `${g.o}: ${g.d}`, info: g.ex,
+  fk: fk("def:" + g.o, `Hva betyr omgrepet «${g.o}»?`, g.d, utenom(options, g.d), { forkl: g.ex, emne: delEmne(g) + ": omgrep" }) }; }
+function itOmg(g) { const options = [g.o, ...andre(g, 3, "o").map(x => x.o)]; return { kind: "choice", g, label: "Hvilket omgrep passer?", big: g.d, sent: true, options, answer: g.o, line: `${g.o}: ${g.d}`, info: g.ex,
+  fk: fk("omg:" + g.o, `Hvilket omgrep passer? «${g.d}»`, g.o, utenom(options, g.o), { forkl: g.ex, emne: delEmne(g) + ": omgrep" }) }; }
+function itSkriv(g) {
+  return { kind: "write", g, label: "Skriv omgrepet", big: g.d, sent: true, sub: `Begynner på «${g.o[0]}» · ${g.o.length} tegn`, fasit: g.o, check: v => checkOmg(v, g), line: `${g.o}: ${g.d}`, info: g.ex,
+    fk: fk("skriv:" + g.o, `Skriv omgrepet (begynner på «${g.o[0]}»): ${g.d}`, g.o, null, { godta: g.alt || [], forkl: g.ex, emne: delEmne(g) + ": omgrep" }) };
+}
+function itFakta(f) { const options = [f.a, ...f.feil]; return { kind: "choice", label: "Faktaspørsmål", big: f.q, sent: true, options, wide: lang(options), answer: f.a, line: `${f.q} → ${f.a}`, info: f.f,
+  fk: fk("fakta:" + f.q, f.q, f.a, f.feil.slice(), { forkl: f.f, emne: delEmne(f) }) }; }
+function itGruppe(t, gr, liste, label, emne) {
+  const navn = x => `${x.ikon} ${x.navn}`;
+  return { kind: "choice", label, big: t, fixed: true, options: liste.map(navn), answer: navn(gr), line: `${t} → ${gr.navn}`, info: `${gr.navn}: ${gr.om}`,
+    fk: fk(emne + ":" + t, `${label} «${t}»`, gr.navn, utenom(liste, gr).map(x => x.navn), { forkl: `${gr.navn}: ${gr.om}`, emne }) };
+}
+const RODSVART = { rod: "📕 Rødlista – truet art", svart: "⬛ Svartelista – fremmed art" };
+const RS_PAR = [["Fjellrev", "rod"], ["Lomvi", "rod"], ["Ål", "rod"], ["Villaks", "rod"], ["Villrein", "rod"], ["Mange ville bier og humler", "rod"], ["Elvemusling", "rod"],
+  ["Mink", "svart"], ["Kongekrabbe", "svart"], ["Brunskogsnegl", "svart"], ["Hagelupin", "svart"], ["Rynkerose", "svart"], ["Sitkagran", "svart"], ["Pukkellaks", "svart"]];
+function itRS([t, n]) {
+  return { kind: "choice", label: "Rødlista eller svartelista?", big: t, fixed: true, options: [RODSVART.rod, RODSVART.svart], answer: RODSVART[n], line: `${t} → ${n === "rod" ? "rødlista" : "svartelista"}`,
+    info: n === "rod" ? "Rødlista = arter som er i fare." : "Svartelista = fremmede arter som er en fare for norsk natur.",
+    fk: fk("rodsvart:" + t, `Står «${t}» på rødlista eller svartelista?`, n === "rod" ? "Rødlista" : "Svartelista", [n === "rod" ? "Svartelista" : "Rødlista"], { emne: "Rødlista og svartelista" }) };
+}
+const alleTing = liste => liste.flatMap(x => x.ting.map(t => [t, x]));
+function spre(par, n) {   // jevnt fordelt på gruppene
+  const grupper = new Map(); shuffle(par.slice()).forEach(p => { const k = p[1]; if (!grupper.has(k)) grupper.set(k, []); grupper.get(k).push(p); });
+  const ut = [], g = [...grupper.values()];
+  for (let i = 0; ut.length < n && g.some(x => x.length); i++) { const x = g[i % g.length]; if (x.length) ut.push(x.shift()); }
+  return shuffle(ut);
+}
+function itSU([p, sant, f], k) {
+  const a = sant ? "✅ Sant" : "❌ Usant";
+  return { kind: "choice", su: true, label: "Sant eller usant?", big: p, sent: true, fixed: true, options: ["✅ Sant", "❌ Usant"], answer: a,
+    line: `${p} → ${sant ? "sant" : "usant"}`, info: f,
+    fk: fk("su:" + p, `Sant eller usant? «${p}»`, sant ? "Sant" : "Usant", [sant ? "Usant" : "Sant"], { forkl: f, emne: "Sant eller usant: " + k.t }) };
+}
+const suPool = alle => R.LYNKURS.filter(k => alle || S.del === "alle" || k.del === S.del).flatMap(k => k.sjekk.map(s => itSU(s, k)));
+function itHvemQ(p) {
+  const andre = shuffle(R.ARTER.filter(x => x !== p)).slice(0, 3);
+  const options = [p, ...andre].map(x => `${x.ikon} ${x.navn}`);
+  return { kind: "choice", label: "Hvem er jeg?", big: p.hint.join(" "), sent: true, options, answer: `${p.ikon} ${p.navn}`, line: `Hvem er jeg? → ${p.navn}`,
+    fk: fk("hvem:" + p.navn, "Hvem er jeg? " + p.hint.join(" "), p.navn, andre.map(x => x.navn), { emne: "Artene" }) };
+}
+
+/* ---------- quiz-motor ---------- */
+let Q = null;
+function startQuiz(o) {
+  if (!o.items.length) { alert("Det er ingen oppgaver i denne delen ennå."); return; }
+  o.items.forEach((it, i) => it.id = i);
+  Q = Object.assign({ requeue: true, first: {}, done: 0, total: o.items.length, queue: o.items.slice(), answered: false }, o);
+  qRender();
+}
+function qRender() {
+  const it = Q.queue[0]; Q.answered = false;
+  let body = "";
+  if (it.kind === "choice") {
+    const opts = it.fixed ? it.options.slice() : shuffle(it.options.slice());
+    const cls = it.wide ? " one" : opts.length === 2 ? " two" : "";
+    body = `<div class="opts${cls}">${opts.map((o, i) => `<button class="opt" data-act="opt" data-v="${esc(o)}"><kbd>${i + 1}</kbd>${esc(o)}</button>`).join("")}</div>`;
+  } else {
+    body = `<form class="wform" id="wform" autocomplete="off">
+      <input id="win" type="text" lang="nb" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Svar" placeholder="Skriv omgrepet …">
+      <button class="btn pri" type="submit" id="wsub">Sjekk</button></form>
+      <button class="link" data-act="idk" id="idk">Vet ikke – vis svaret</button>`;
+  }
+  show(`
+  <div class="qhead"><button class="iconbtn x" data-act="home" aria-label="Avslutt">✕</button>
+    <div class="bar"><i id="qbar" style="width:${Q.done / Q.total * 100}%"></i></div>
+    <span class="qcount" id="qcount">${Q.done}/${Q.total}</span></div>
+  <div class="qtitle">${esc(Q.title)}</div>
+  <div class="card qcard pop" id="qcard">
+    <div class="qtools">${lesBtn(lesTekst(it))}</div>
+    <div class="qlabel">${esc(it.label)}</div>
+    <div class="qbig${it.sent ? " sent" : ""}">${esc(it.big)}</div>
+    ${it.sub ? `<div class="qsub">${esc(it.sub)}</div>` : ""}
+    ${body}
+    <div class="fb" id="fb" aria-live="polite"></div>
+  </div>`);
+  if (it.kind === "write") setTimeout(() => $("#win") && $("#win").focus(), 60);
+  if (S.lesauto) les(lesTekst(it));
+}
+function lesTekst(it) { return it.big + (it.kind === "choice" && !it.su ? ". " + it.options.join(". ") : ""); }
+function qAnswer(r, given) {
+  const it = Q.queue[0]; Q.answered = true;
+  const ok = ["ok", "typo"].includes(r.st);
+  if (!(it.id in Q.first)) {
+    Q.first[it.id] = ok;
+    if (it.g) updLv(it.g, it.kind, ok);
+    if (ok) G("tjen", it.kind === "write" ? 2 : 1);
+    if (it.fk) { if (ok) G("riktig", it.fk.nokkel); else G("feil", it.fk.nokkel, it.fk.o); }
+  }
+  if (ok || !Q.requeue) Q.done++;
+  else Q.queue.splice(Math.min(Q.queue.length, 4), 0, it);
+  $("#qbar").style.width = (Q.done / Q.total * 100) + "%";
+  $("#qcount").textContent = `${Q.done}/${Q.total}`;
+  const fas = `<b>${esc(it.fasit || it.answer)}</b>`;
+  let head, extra = "";
+  if (r.st === "ok") head = pick(["Riktig!", "Bra!", "Helt riktig!", "Supert!", "Knallbra!"]);
+  else if (r.st === "typo") { head = "Riktig!"; extra = `Det skrives ${fas}.`; }
+  else if (r.st === "almost") { head = "Nesten!"; extra = `Riktig er ${fas}.`; }
+  else { head = given ? "Ikke helt" : "Svaret er"; extra = given ? `Riktig svar: ${fas}` : fas; }
+  if (r.note) extra = r.note;
+  if (!ok && Q.requeue) extra += `<br><span class="muted">Du får den igjen om litt.</span>`;
+  const fb = $("#fb");
+  fb.className = "fb pop " + (ok ? "ok" : r.st === "almost" ? "almost" : "wrong");
+  fb.innerHTML = `<div class="head">${ok ? "✓ " : ""}${head}</div>${extra ? `<div class="extra">${extra}</div>` : ""}${it.info ? `<div class="info">${esc(it.info)}</div>` : ""}
+    <button class="btn pri" data-act="next" id="nextBtn">Neste →</button>`;
+  if (!ok) $("#qcard").classList.add("shake");
+  if (it.kind === "write") {
+    const inp = $("#win"); inp.readOnly = true; inp.classList.add(ok ? "good" : "bad");
+    $("#wsub").hidden = true; $("#idk").hidden = true;
+    setTimeout(() => $("#nextBtn") && $("#nextBtn").focus({ preventScroll: true }), 0);
+  } else $("#nextBtn").focus({ preventScroll: true });
+}
+function qNext() { clearTimeout(autoTimer); if (!Q) return; Q.queue.shift(); if (!Q.queue.length) qEnd(); else qRender(); }
+function resultat({ right, total, bestKey, missHtml, missTitle, again }) {
+  const pct = Math.round(right / total * 100);
+  if (total >= 5) G("bonus", pct >= 90 ? 5 : pct >= 75 ? 3 : pct >= 50 ? 1 : 0, "Runde ferdig!");
+  let rekord = false;
+  if (bestKey) { const b = S.best; if (b[bestKey] == null || pct > b[bestKey]) { b[bestKey] = pct; rekord = true; } save(); }
+  sjekkMerke();
+  const [ico, msg] = pct >= 90 ? ["🌟", "Fantastisk!"] : pct >= 75 ? ["👏", "Veldig bra!"] : pct >= 50 ? ["💪", "Bra! Litt til, så sitter det."] : ["🌱", "Godt jobba – ta en runde til!"];
+  show(`
+  <div class="card res pop">
+    <div class="big">${ico}</div>
+    <h2>${msg}</h2>
+    <div class="score">${right} av ${total}</div>
+    <p class="muted">riktig på første forsøk${rekord && bestKey ? " – ny rekord! 🏆" : ""}</p>
+    ${missHtml ? `<div class="misslist"><h3>${missTitle}</h3>${missHtml}</div>` : ""}
+    <div class="row" style="width:100%">
+      <button class="btn pri big" data-act="${again}">Én gang til</button>
+      <button class="btn big" data-act="home">Til menyen</button>
+    </div>
+  </div>`);
+}
+/* Mestringsmerke: minst 90 % på prøveprøven i «Alt sammen» eller i hver av de fire målene */
+function sjekkMerke() {
+  const b = S.best, ok = k => (b["prove-" + k] || 0) >= 90;
+  if (ok("alle") || R.DELER.every(d => ok(d.id))) G("merke", "natur-mester");
+}
+function qEnd() {
+  const right = Object.values(Q.first).filter(Boolean).length;
+  const items = Q.items.filter(it => Q.first[it.id] === false);
+  if (Q.ferdig) Q.ferdig(right, Q.total);
+  resultat({ right, total: Q.total, bestKey: Q.bestKey, again: Q.again,
+    missTitle: Q.requeue ? "Disse måtte du ta flere ganger" : "Disse bør du øve mer på",
+    missHtml: items.map(it => `<div>${esc(it.line)}</div>`).join("") });
+}
+
+/* ---------- moduser ---------- */
+const MODES = {
+  velgOmg() { startQuiz({ title: `Hva betyr det? · ${delNavn()}`, again: "velgOmg", bestKey: "velg-" + S.del, items: shuffle(omgrep().map(g => Math.random() < .5 ? itDef(g) : itOmg(g))) }); },
+  skrivOmg() { startQuiz({ title: `Skriv omgrepet · ${delNavn()}`, again: "skrivOmg", bestKey: "skriv-" + S.del, items: shuffle(omgrep().map(itSkriv)) }); },
+  faktaQ() { startQuiz({ title: `Faktaquiz · ${delNavn()}`, again: "faktaQ", bestKey: "fakta-" + S.del, items: shuffle(fakta().map(itFakta)).slice(0, 15) }); },
+  trussel() { startQuiz({ title: "Hva truer naturen?", again: "trussel", bestKey: "trussel", items: spre(alleTing(R.TRUSLER), 12).map(([t, x]) => itGruppe(t, x, R.TRUSLER, "Hva truer naturen her?", "Trusler")) }); },
+  vernQ() { startQuiz({ title: "Hvilket vern?", again: "vernQ", bestKey: "vern", items: spre(alleTing(R.VERN), 10).map(([t, x]) => itGruppe(t, x, R.VERN, "Hvilket vern passer?", "Vern")) }); },
+  faktorer() { startQuiz({ title: "Biotisk eller abiotisk?", again: "faktorer", bestKey: "faktorer", items: spre(alleTing(R.FAKTORER), 10).map(([t, x]) => itGruppe(t, x, R.FAKTORER, "Levende eller ikke-levende?", "Biotisk og abiotisk")) }); },
+  roller() { startQuiz({ title: "Produsent, forbruker eller nedbryter?", again: "roller", bestKey: "roller", items: spre(alleTing(R.ROLLER), 10).map(([t, x]) => itGruppe(t, x, R.ROLLER, "Hvilken rolle har den?", "Produsent, forbruker, nedbryter")) }); },
+  rodSvart() { startQuiz({ title: "Rødlista eller svartelista?", again: "rodSvart", bestKey: "rodsvart", items: spre(RS_PAR.slice(), 10).map(itRS) }); },
+  santUsant() { startQuiz({ title: "Sant eller usant? · lynrunde", again: "santUsant", bestKey: "su", items: shuffle(suPool(true)).slice(0, 15) }); },
+  prove() {
+    const og = shuffle(omgrep()), fa = shuffle(fakta()), alle = S.del === "alle";
+    const ekstra = [];
+    if (alle || S.del === "okologi") ekstra.push(...spre(alleTing(R.FAKTORER), alle ? 1 : 2).map(([t, x]) => itGruppe(t, x, R.FAKTORER, "Levende eller ikke-levende?", "Biotisk og abiotisk")));
+    if (alle || S.del === "energi") ekstra.push(...spre(alleTing(R.ROLLER), alle ? 1 : 2).map(([t, x]) => itGruppe(t, x, R.ROLLER, "Hvilken rolle har den?", "Produsent, forbruker, nedbryter")));
+    if (alle || S.del === "moderne") ekstra.push(...spre(alleTing(R.TRUSLER), 1).map(([t, x]) => itGruppe(t, x, R.TRUSLER, "Hva truer naturen her?", "Trusler")), ...spre(RS_PAR.slice(), 1).map(itRS));
+    if (alle || S.del === "vern") ekstra.push(...spre(alleTing(R.VERN), alle ? 1 : 2).map(([t, x]) => itGruppe(t, x, R.VERN, "Hvilket vern passer?", "Vern")));
+    if (alle || S.del === "mangfold" || S.del === "samer") ekstra.push(itHvemQ(pick(R.ARTER)));
+    shuffle(ekstra).splice(alle ? 4 : 3);
+    const items = [
+      ...og.slice(0, 5).map(g => Math.random() < .5 ? itDef(g) : itOmg(g)),
+      ...og.slice(5, 8).map(itSkriv),
+      ...fa.slice(0, 20 - 8 - 3 - ekstra.length).map(itFakta),
+      ...shuffle(suPool()).slice(0, 3),
+      ...ekstra,
+    ];
+    startQuiz({ title: `Prøveprøve · ${delNavn()}`, again: "prove", requeue: false, bestKey: "prove-" + S.del, items: shuffle(items).slice(0, 20) });
+  },
+};
+
+/* ---------- koble sammen ---------- */
+let K = null;
+function koble(par, tittel, again, rekordKey, hjelp) {
+  const gl = shuffle(par.slice()), nR = Math.ceil(gl.length / 4), size = Math.ceil(gl.length / nR), rounds = [];
+  for (let i = 0; i < gl.length; i += size) rounds.push(gl.slice(i, i + size));
+  K = { rounds, r: 0, sel: null, err: 0, t0: Date.now(), feil: new Set(), tittel, again, rekordKey, hjelp };
+  kRender();
+}
+function kRender() {
+  const rd = K.rounds[K.r]; K.left = rd.length; K.sel = null;
+  const Lft = shuffle(rd.slice()), Rgt = shuffle(rd.slice());
+  show(`
+  <div class="qhead"><button class="iconbtn x" data-act="home" aria-label="Avslutt">✕</button>
+    <div class="bar"><i style="width:${K.r / K.rounds.length * 100}%"></i></div>
+    <span class="pill" id="ktid">⏱ 0</span></div>
+  <div class="qtitle">${esc(K.tittel)} – runde ${K.r + 1} av ${K.rounds.length}</div>
+  <p class="muted small">${esc(K.hjelp)}</p>
+  <div class="kgrid">
+    <div class="kcol">${Lft.map(p => `<button class="kb" data-act="kpick" data-side="l" data-k="${esc(p.k)}">${esc(p.l)}</button>`).join("")}</div>
+    <div class="kcol">${Rgt.map(p => `<button class="kb" data-act="kpick" data-side="r" data-k="${esc(p.k)}">${esc(p.r)}</button>`).join("")}</div>
+  </div>
+  <p class="small muted" id="kerr">Feil: ${K.err}</p>`);
+  const tick = () => { const e = $("#ktid"); if (e) e.textContent = `⏱ ${Math.floor((Date.now() - K.t0) / 1000)}`; };
+  tick(); kTimer = setInterval(tick, 1000);
+}
+function kPick(b) {
+  if (b.classList.contains("done")) return;
+  if (K.sel === b) { b.classList.remove("sel"); K.sel = null; return; }
+  if (!K.sel || K.sel.dataset.side === b.dataset.side) { if (K.sel) K.sel.classList.remove("sel"); K.sel = b; b.classList.add("sel"); return; }
+  const a = K.sel; K.sel = null; a.classList.remove("sel");
+  if (a.dataset.k === b.dataset.k) {
+    [a, b].forEach(x => { x.classList.add("done"); x.disabled = true; });
+    const g = R.OMGREP.find(x => x.o === a.dataset.k); if (g && !K.feil.has(g.o)) updLv(g, "choice", true);
+    if (--K.left === 0) setTimeout(kNeste, 450);
+  } else {
+    K.err++; K.feil.add(a.dataset.k); K.feil.add(b.dataset.k);
+    [a, b].forEach(x => { x.classList.add("bad", "shake"); setTimeout(() => x.classList.remove("bad", "shake"), 550); });
+    $("#kerr").textContent = `Feil: ${K.err}`;
+  }
+}
+function kNeste() {
+  if (!K) return;
+  if (++K.r < K.rounds.length) return kRender();
+  const sek = Math.round((Date.now() - K.t0) / 1000), b = S.best, rk = K.rekordKey, rek = rk && (b[rk] == null || sek < b[rk]);
+  if (rek) { b[rk] = sek; save(); }
+  const n = K.rounds.flat().length;
+  G("bonus", Math.max(2, Math.round(n / 2) - K.err), K.err === 0 ? "Ingen feil!" : "Alle parene funnet!");
+  show(`
+  <div class="card res pop">
+    <div class="big">${K.err === 0 ? "🌟" : "🧩"}</div>
+    <h2>${K.err === 0 ? "Ingen feil!" : "Alle parene funnet!"}</h2>
+    <div class="score">${sek} sek</div>
+    <p class="muted">${n} par · ${K.err} feil${rek ? " · ny rekord! 🏆" : rk && b[rk] != null ? ` · rekorden er ${b[rk]} sek` : ""}</p>
+    <div class="row" style="width:100%">
+      <button class="btn pri big" data-act="${K.again}">Én gang til</button>
+      <button class="btn big" data-act="home">Til menyen</button>
+    </div>
+  </div>`);
+  K = null;
+}
+
+/* ---------- lynkurs: fagstoffet i bobler ---------- */
+let L = null;
+function lyn(id) { const k = R.LYNKURS.find(x => x.id === id) || R.LYNKURS[0]; L = { k, i: 0, auto: false }; lRender(); }
+function lRender() {
+  const { k, i } = L, slutt = i >= k.bobler.length;
+  const [em, tx] = slutt ? ["✅", `Ferdig! Nå sjekker vi om det sitter: ${k.sjekk.length} påstander. Er de sanne eller usanne?`] : k.bobler[i];
+  show(`${backBtn}
+  <div class="progtop"><h2>⚡ ${esc(k.t)}</h2><span class="muted small">Lynkurs · ${esc(delAv(k.del).navn)}</span></div>
+  <div class="card boble pop" data-act="${slutt ? "lynq:" + k.id : "lnext"}" role="button" tabindex="0" aria-label="Neste">
+    <div class="em">${em}</div><div class="tx">${esc(tx)}</div>
+  </div>
+  <div class="dots" aria-label="Boble ${Math.min(i + 1, k.bobler.length)} av ${k.bobler.length}">${k.bobler.map((_, j) => `<i class="${j <= i ? "on" : ""}"></i>`).join("")}</div>
+  <div class="lnav">
+    <button class="btn" data-act="lprev" aria-label="Forrige" ${i === 0 ? "disabled" : ""}>←</button>
+    ${TALE ? `<button class="les${L.auto ? " on" : ""}" data-act="lauto">${L.auto ? "⏸ Stopp opplesningen" : "▶ Les alt for meg"}</button>` : ""}
+    ${slutt ? `<button class="btn pri" data-act="lynq:${k.id}">Sjekk deg selv →</button>` : `<button class="btn pri" data-act="lnext" aria-label="Neste">→</button>`}
+  </div>
+  ${!slutt ? `<div class="row" style="justify-content:center">${lesBtn(tx, "Les denne")}</div>` : ""}
+  <p class="small muted" style="text-align:center">Trykk på boblen eller → for neste. ${S.lyn[k.id] ? "✓ Dette lynkurset har du klart." : "Alt riktig på sjekken = lynkurset er klart."}</p>`);
+  if (L.auto) {
+    if (slutt) { L.auto = false; les(tx); }
+    else les(tx, () => { if (L && L.auto && L.k === k && L.i === i) { L.i++; lRender(); } });
+  }
+}
+function lynq(id) {
+  const k = R.LYNKURS.find(x => x.id === id);
+  startQuiz({ title: `Lynkurs: ${k.t} – sant eller usant?`, again: "lynq:" + id, bestKey: "lyn-" + id, items: shuffle(k.sjekk.map(s => itSU(s, k))),
+    ferdig: (right, total) => { if (right === total) { S.lyn[id] = true; save(); } } });
+}
+
+/* ---------- hvem er jeg? (arter) ---------- */
+let H = null;
+function hvem() { H = { list: shuffle(R.ARTER.slice()).slice(0, 8), i: 0, poeng: 0, riktige: 0, miss: [] }; hStart(); }
+function hStart() {
+  const p = H.list[H.i];
+  Object.assign(H, { vist: 1, feil: 0, ferdig: false, bad: new Set(), msg: null, opts: shuffle([p, ...shuffle(R.ARTER.filter(x => x !== p)).slice(0, 3)]) });
+  hRender();
+}
+function hRender() {
+  const p = H.list[H.i], vis = p.hint.slice(0, H.vist);
+  show(`
+  <div class="qhead"><button class="iconbtn x" data-act="home" aria-label="Avslutt">✕</button>
+    <div class="bar"><i style="width:${H.i / H.list.length * 100}%"></i></div>
+    <span class="qcount">${H.i + 1}/${H.list.length}</span></div>
+  <div class="qtitle">Hvem er jeg? · ${H.poeng} poeng</div>
+  <div class="card qcard${H.msg ? "" : " pop"}" id="qcard">
+    <div class="qtools">${lesBtn(vis.join(" "))}</div>
+    <div class="qlabel">${H.ferdig ? "Alle hintene" : `Hint ${H.vist} av 3 · færre hint = flere poeng`}</div>
+    <div class="hints">${(H.ferdig ? p.hint : vis).map((h, j) => `<div class="hint${j === H.vist - 1 && !H.ferdig ? " pop" : ""}"><span>🔎</span><span>${esc(h)}</span></div>`).join("")}</div>
+    <div class="opts">${H.opts.map((x, j) => `<button class="opt${H.bad.has(j) ? " bad" : ""}${H.ferdig && x === p ? " good" : ""}" data-act="hgjett:${j}" ${H.ferdig || H.bad.has(j) ? "disabled" : ""}><kbd>${j + 1}</kbd>${x.ikon} ${esc(x.navn)}</button>`).join("")}</div>
+    ${!H.ferdig && H.vist < 3 ? `<button class="link" data-act="hhint" style="align-self:flex-start">💡 Vis et hint til</button>` : ""}
+    <div class="fb${H.msg ? " pop " + H.msg.cls : ""}" id="fb">${H.msg ? H.msg.html : ""}</div>
+  </div>`);
+  if (H.ferdig) $("#nextBtn") && $("#nextBtn").focus({ preventScroll: true });
+}
+function hGjett(j) {
+  if (!H || H.ferdig || H.bad.has(j)) return;
+  const p = H.list[H.i], x = H.opts[j], nok = "hvem:" + p.navn;
+  if (x === p) {
+    const pg = H.feil ? 0 : 4 - H.vist; H.poeng += pg; H.ferdig = true;
+    if (!H.feil) { H.riktige++; G("tjen", 1); G("riktig", "nat:" + nok); }
+    H.msg = { cls: "ok", html: `<div class="head">✓ Riktig – ${p.ikon} ${esc(p.navn)}!</div><div class="extra">${pg ? `+${pg} poeng` : "Du fant den!"}</div><button class="btn pri" data-act="hneste" id="nextBtn">${H.i + 1 < H.list.length ? "Neste →" : "Ferdig →"}</button>` };
+  } else {
+    if (!H.feil) { G("feil", "nat:" + nok, { q: "Hvem er jeg? " + p.hint.join(" "), a: p.navn, alt: H.opts.filter(y => y !== p).map(y => y.navn), emne: "Artene" }); H.miss.push(p); }
+    H.feil++; H.bad.add(j); if (H.vist < 3) H.vist++;
+    H.msg = { cls: "wrong", html: `<div class="head">Ikke ${esc(x.navn)}</div><div class="extra">Prøv igjen – du fikk et hint til.</div>` };
+  }
+  hRender();
+}
+function hNeste() {
+  if (++H.i < H.list.length) return hStart();
+  const pct = Math.round(H.riktige / H.list.length * 100), b = S.best;
+  if (b.hvem == null || pct > b.hvem) { b.hvem = pct; save(); }
+  G("bonus", Math.round(H.poeng / 4), "Runde ferdig!");
+  show(`
+  <div class="card res pop">
+    <div class="big">🕵️</div><h2>${H.poeng} poeng!</h2>
+    <div class="score">${H.riktige} av ${H.list.length}</div><p class="muted">riktig på første forsøk</p>
+    ${H.miss.length ? `<div class="misslist"><h3>Øv mer på</h3>${H.miss.map(p => `<div>${p.ikon} <b>${esc(p.navn)}</b>: ${esc(p.hint[2])}</div>`).join("")}</div>` : ""}
+    <div class="row" style="width:100%"><button class="btn pri big" data-act="hvem">Én gang til</button><button class="btn big" data-act="home">Til menyen</button></div>
+  </div>`);
+  H = null;
+}
+
+/* ---------- giftkjeden ---------- */
+let KJ = null;
+const ROLLE = ["Produsent", "Førsteforbruker", "Andreforbruker", "Tredjeforbruker", "Fjerdeforbruker"];
+function kjede() { KJ = { list: shuffle(R.KJEDER.slice()).slice(0, 3), r: 0, err: 0 }; kjStart(); }
+function kjStart() { const k = KJ.list[KJ.r]; Object.assign(KJ, { k, plassert: 0, rErr: 0, bank: shuffle(k.ledd.map((x, i) => i)) }); kjRender(); }
+function kjRender(msg) {
+  const { k, plassert } = KJ, n = k.ledd.length, ferdig = plassert === n;
+  const giftW = i => Math.round(Math.pow(3, i) / Math.pow(3, n - 1) * 100);
+  show(`
+  <div class="qhead"><button class="iconbtn x" data-act="home" aria-label="Avslutt">✕</button>
+    <div class="bar"><i style="width:${KJ.r / KJ.list.length * 100}%"></i></div>
+    <span class="qcount">Kjede ${KJ.r + 1}/${KJ.list.length}</span></div>
+  <div class="qtitle">Næringskjeden · ${esc(k.navn)}</div>
+  <div class="card qcard" id="qcard">
+    <div class="qtools">${lesBtn("Bygg næringskjeden nedenfra. Trykk først på den som er nederst – den som blir spist av den neste.")}</div>
+    <div class="qlabel">${ferdig ? "Se hvordan giften hoper seg opp!" : plassert === 0 ? "Hvem er nederst i næringskjeden?" : "Hvem spiser den forrige?"}</div>
+    <div class="kjede">${k.ledd.map((x, i) => i < plassert
+      ? `<div class="ledd pop"><span class="em">${x[0]}</span><b>${esc(x[1])}<small class="muted" style="display:block;font-size:.8rem;font-weight:400">${ROLLE[i]}</small></b><span class="gift" title="Miljøgift"><i style="width:${ferdig ? giftW(i) : 4}%"></i></span></div>`
+      : `<div class="ledd" style="opacity:.5"><span class="em">❔</span><span class="tom"></span></div>`).join("")}</div>
+    ${ferdig ? "" : `<div class="lbank">${KJ.bank.map(i => `<button class="opt" data-act="kjvelg:${i}">${k.ledd[i][0]} ${esc(k.ledd[i][1])}</button>`).join("")}</div>`}
+    <div class="fb${msg ? " pop " + msg.cls : ""}" id="fb">${msg ? msg.html : ""}</div>
+  </div>`);
+}
+function kjVelg(i) {
+  if (!KJ) return;
+  const { k } = KJ;
+  if (i === KJ.plassert) {
+    KJ.plassert++; KJ.bank = KJ.bank.filter(x => x !== i);
+    if (KJ.plassert === k.ledd.length) {
+      if (KJ.rErr === 0) G("tjen", 2);
+      const topp = k.ledd[k.ledd.length - 1][1];
+      return kjRender({ cls: "ok", html: `<div class="head">✓ ${KJ.rErr === 0 ? "Perfekt!" : "Riktig rekkefølge!"}</div>
+        <div class="extra">${esc(k.ledd[0][1])} er produsenten, og ${esc(topp.toLowerCase())} er ${esc(ROLLE[k.ledd.length - 1].toLowerCase())}.</div><div class="info">Den gule streken er miljøgift. Den blir ikke borte. Den lagres i fettet og hoper seg opp – <b>akkumuleres</b> – for hvert ledd. ${esc(topp)} øverst får mest.</div>
+        <button class="btn pri" data-act="kjneste" id="nextBtn">${KJ.r + 1 < KJ.list.length ? "Neste kjede →" : "Ferdig →"}</button>` });
+    }
+    kjRender();
+  } else {
+    KJ.err++; KJ.rErr++;
+    kjRender({ cls: "wrong", html: `<div class="head">Ikke ${esc(k.ledd[i][1].toLowerCase())} ennå</div><div class="extra">Tenk: hvem blir spist av hvem? Start med den minste.</div>` });
+  }
+}
+function kjNeste() {
+  if (++KJ.r < KJ.list.length) return kjStart();
+  const b = S.best, rek = b.kjede == null || KJ.err < b.kjede;
+  if (rek) { b.kjede = KJ.err; save(); }
+  G("bonus", KJ.err === 0 ? 4 : 2, "Runde ferdig!");
+  show(`
+  <div class="card res pop">
+    <div class="big">${KJ.err === 0 ? "🌟" : "🔗"}</div><h2>${KJ.err === 0 ? "Ingen feil!" : "Alle kjedene bygd!"}</h2>
+    <div class="score">${KJ.err} feil</div><p class="muted">${rek ? "Ny rekord! 🏆" : `Rekorden er ${b.kjede} feil`}</p>
+    <p>Husk: produsenten er nederst. Det blir <b>mindre energi</b> for hvert ledd oppover – men <b>mer miljøgift</b> (den akkumuleres).</p>
+    <div class="row" style="width:100%"><button class="btn pri big" data-act="kjede">Én gang til</button><button class="btn big" data-act="home">Til menyen</button></div>
+  </div>`);
+  KJ = null;
+}
+
+/* ---------- forklar med egne ord ---------- */
+let FO = null;
+function forklar() { FO = { list: shuffle(R.FORKLAR.filter(iDel)), i: 0, sum: 0, maks: 0, vist: false, tekst: "" }; foRender(); }
+function foRender() {
+  const f = FO.list[FO.i], n = f.stikk.length, krav = Math.ceil(n / 2);
+  show(`
+  <div class="qhead"><button class="iconbtn x" data-act="home" aria-label="Avslutt">✕</button>
+    <div class="bar"><i style="width:${FO.i / FO.list.length * 100}%"></i></div>
+    <span class="qcount">${FO.i + 1}/${FO.list.length}</span></div>
+  <div class="qtitle">Forklar med egne ord · ${esc(delAv(f.del).navn)}</div>
+  <div class="card qcard">
+    <div class="qtools">${lesBtn(f.q)}</div>
+    <div class="qbig sent">${esc(f.q)}</div>
+    ${FO.vist ? `<p class="small muted">Kryss av for det du hadde med. ${krav} av ${n} er godt – alt er toppen.</p>
+      <div class="sjekk">${f.stikk.map((s, i) => `<label><input type="checkbox" data-fo="${i}">${esc(s)}</label>`).join("")}</div>
+      ${FO.tekst ? `<details><summary class="small muted">Det du skrev</summary><p class="small" style="white-space:pre-wrap">${esc(FO.tekst)}</p></details>` : ""}
+      <button class="btn pri" data-act="foneste">${FO.i + 1 < FO.list.length ? "Neste spørsmål →" : "Ferdig →"}</button>`
+    : `<p class="small muted">Skriv svaret – eller si det høyt for deg selv. Så ser du hva som bør være med.</p>
+      <textarea class="fta" id="fota" placeholder="Skriv her (eller si det høyt) …"></textarea>
+      <div class="row"><button class="btn pri" data-act="fovis">Vis hva som bør være med</button></div>`}
+  </div>`);
+}
+function foNeste() {
+  const f = FO.list[FO.i], n = f.stikk.length, har = document.querySelectorAll("[data-fo]:checked").length;
+  FO.sum += har; FO.maks += n;
+  if (har >= Math.ceil(n / 2)) G("tjen", 2);
+  if (++FO.i < FO.list.length) { FO.vist = false; FO.tekst = ""; return foRender(); }
+  const pct = FO.maks ? Math.round(FO.sum / FO.maks * 100) : 0;
+  G("bonus", pct >= 75 ? 4 : pct >= 50 ? 2 : 1, "Runde ferdig!");
+  show(`
+  <div class="card res pop">
+    <div class="big">🗣️</div><h2>Godt forklart!</h2>
+    <div class="score">${pct} %</div><p class="muted">av punktene var med i svarene dine</p>
+    <p>Tips: Bruk omgrepet, forklar det, og gi et eksempel. Da får du full pott.</p>
+    <div class="row" style="width:100%"><button class="btn pri big" data-act="forklar">Én gang til</button><button class="btn big" data-act="home">Til menyen</button></div>
+  </div>`);
+  FO = null;
+}
+
+/* ---------- presentasjonen ---------- */
+let PF = null, klokke = null;
+const presDeler = () => R.DELER.filter(d => R.PRES[d.id]);
+const presMaal = () => presDeler().filter(d => S.pres.valg.includes(d.id));
+function tidsplan() {
+  const m = presMaal(), n = Math.max(1, m.length), hver = Math.round((390 - 60) / n / 5) * 5;
+  return [{ t: "🎬 Innledning: hvem er du, og hva skal du snakke om?", s: 30 }, ...m.map(d => ({ t: `${d.ikon} ${d.navn}`, s: hver })), { t: "🏁 Avslutning: det viktigste – og hva vi kan gjøre", s: 30 }];
+}
+function pres() {
+  stoppKlokke();
+  const m = presMaal(), tp = tidsplan(), sum = tp.reduce((a, x) => a + x.s, 0);
+  let nr = 0;
+  const slide = (t, stikk, bilde, kl) => `<div class="slide ${kl || ""}"><span class="nr">${++nr}</span><h4>${esc(t)}</h4><div class="st">${stikk.map(s => `<span>${esc(s)}</span>`).join("")}</div>${bilde ? `<div class="bi">🖼️ ${esc(bilde)}</div>` : ""}</div>`;
+  const forst = m[0] ? R.PRES[m[0].id].start : "";
+  const omg = [...new Set(m.flatMap(d => R.PRES[d.id].omgrep))];
+  const okN = omg.filter(o => S.pres.ok[o]).length;
+  show(`${backBtn}
+  <section class="card pres-intro" style="display:flex;flex-direction:column;gap:8px">
+    <span class="kicker">Vurdering · innspilt presentasjon</span>
+    <h2>🎤 Presentasjonen din</h2>
+    <p>Velg <b>minst tre</b> av de fire målene til vurderingen og snakk om dem i <b>6–7 minutter</b>. Spill inn med <b>Google skjermopptak</b>: vis presentasjonen og deg selv samtidig – og husk lyd!</p>
+    ${lesBtn("Velg minst tre av målene og snakk om dem i seks til sju minutter. Spill inn med Google skjermopptak. Vis presentasjonen og deg selv samtidig, og husk lyd.")}
+  </section>
+
+  <section class="card" style="display:flex;flex-direction:column;gap:10px">
+    <h3>1. Velg målene dine</h3>
+    <div class="chips noprint">${presDeler().map(d => `<button class="chip" data-act="pvalg:${d.id}" aria-pressed="${S.pres.valg.includes(d.id)}">${d.ikon} ${esc(d.kort)}</button>`).join("")}</div>
+    ${m.length < 3 ? `<p class="fb wrong" style="padding:10px 14px">Du må velge minst tre mål.</p>` : `<p class="small muted">${m.map(d => esc(d.navn)).join(" · ")}</p>`}
+  </section>
+
+  <section class="card" style="display:flex;flex-direction:column;gap:10px">
+    <h3>2. Tidsplan – ${mmss(sum)} til sammen</h3>
+    <div class="tidsplan">${tp.map(x => `<div class="tp"><span>${esc(x.t)}</span><span class="t">${mmss(x.s)}</span></div>`).join("")}</div>
+    <p class="small muted">Mellom 6 og 7 minutter er målet. Snakker du fort, legg til et eksempel. Snakker du lenge, kutt et lysbilde.</p>
+  </section>
+
+  <section class="card" style="display:flex;flex-direction:column;gap:10px">
+    <h3>3. Lysbildeplan</h3>
+    <p class="small muted">Lite tekst på lysbildene: bare stikkordene og ett bilde. Det du skal si, har du i hodet. Du trenger ikke alle lysbildene – 2–3 per mål er nok.</p>
+    <div class="slides">
+      ${slide("Mennesket og naturen", ["navnet ditt", "et stort naturbilde"], "Et flott bilde av norsk natur")}
+      ${slide("Visste du …?", [forst], "Et bilde som passer til spørsmålet")}
+      ${m.map((d, j) => R.PRES[d.id].lysbilder.map(l => slide(l.t, l.stikk, l.bilde, "maal" + (j + 1))).join("")).join("")}
+      ${slide("Hva kan vi gjøre?", ["det viktigste du har lært", "ett råd til alle"], "Noen som plukker søppel eller en nasjonalpark")}
+      ${slide("Takk for meg!", ["spørsmål?"], "")}
+    </div>
+    <p class="small muted">Startsetning du kan bruke: <i>«${esc(forst)}»</i></p>
+  </section>
+
+  <section class="card" style="display:flex;flex-direction:column;gap:10px">
+    <div class="progtop"><h3>4. Forklar omgrepene høyt</h3><span class="small muted">${okN} av ${omg.length} klare</span></div>
+    <p class="small muted">Læreren ser etter at du bruker omgrepene og forklarer dem godt. Si forklaringen høyt med egne ord – så sjekker du.</p>
+    <div class="tiles">${omg.map(o => `<span class="tile ${S.pres.ok[o] ? "lv3" : "lv0"}">${esc(o)}</span>`).join("")}</div>
+    <div class="row noprint"><button class="btn pri" data-act="pforkl">🗣️ Øv: forklar høyt</button></div>
+  </section>
+
+  <section class="card klokke noprint" id="klokke">
+    <h3>5. Øveklokke</h3>
+    <p class="small muted">Hold presentasjonen for deg selv eller for noen hjemme. Trykk «Neste del» når du går videre.</p>
+    <div class="tid" id="ktot">0:00</div>
+    <div class="tbar" title="Grønt felt = 6–7 minutter"><span class="sone"></span><i id="kbar" style="width:0"></i></div>
+    <div class="tidsplan" id="kdeler" style="width:100%">${tp.map((x, i) => `<div class="tp" data-kd="${i}"><span>${esc(x.t)}</span><span class="t">${mmss(x.s)}</span></div>`).join("")}</div>
+    <div class="row" style="width:100%"><button class="btn pri" data-act="kstart" id="kbtn">▶ Start</button><button class="btn" data-act="kneste" id="knbtn" disabled>Neste del →</button></div>
+    <div class="fb" id="kfb"></div>
+  </section>
+
+  <section class="card krit" style="display:flex;flex-direction:column;gap:10px">
+    <h3>6. Sjekkliste før du spiller inn</h3>
+    <div class="sjekk">${R.KRITERIER.map((k, i) => `<label><input type="checkbox" data-krit="${i}" ${S.pres.krit[i] ? "checked" : ""}>${esc(k)}</label>`).join("")}</div>
+  </section>
+
+  <div class="row noprint"><button class="btn" data-act="skrivut">🖨️ Skriv ut planen</button></div>`);
+}
+/* Øveklokke */
+function stoppKlokke() { if (klokke) { clearInterval(klokke.iv); klokke = null; } }
+function kStart() {
+  stoppKlokke();
+  klokke = { t0: Date.now(), del: 0, delStart: Date.now(), tp: tidsplan(), iv: null };
+  klokke.iv = setInterval(kTick, 250);
+  $("#kbtn").textContent = "■ Stopp"; $("#kbtn").dataset.act = "kstopp"; $("#knbtn").disabled = false; $("#kfb").innerHTML = ""; $("#kfb").className = "fb";
+  kTick();
+}
+function kTick() {
+  if (!klokke || !$("#ktot")) return stoppKlokke();
+  const s = (Date.now() - klokke.t0) / 1000;
+  $("#ktot").textContent = mmss(s);
+  $("#kbar").style.width = Math.min(100, s / 480 * 100) + "%";
+  document.querySelectorAll("[data-kd]").forEach((e, i) => { e.classList.toggle("na", i === klokke.del); e.classList.toggle("ferdig", i < klokke.del); });
+}
+function kNeste() {
+  if (!klokke) return;
+  if (klokke.del + 1 >= klokke.tp.length) return kStopp();
+  klokke.del++; klokke.delStart = Date.now(); kTick();
+  if (klokke.del === klokke.tp.length - 1) $("#knbtn").textContent = "Ferdig ✓";
+}
+function kStopp() {
+  if (!klokke) return;
+  const s = Math.round((Date.now() - klokke.t0) / 1000), alle = klokke.del >= klokke.tp.length - 1;
+  stoppKlokke();
+  $("#kbtn").textContent = "▶ Start på nytt"; $("#kbtn").dataset.act = "kstart"; $("#knbtn").disabled = true; $("#knbtn").textContent = "Neste del →";
+  const fb = $("#kfb"), inne = s >= 360 && s <= 420;
+  fb.className = "fb pop " + (inne ? "ok" : "almost");
+  fb.innerHTML = inne
+    ? `<div class="head">✓ ${mmss(s)} – akkurat passe!</div><div class="extra">Innenfor 6–7 minutter.</div>`
+    : `<div class="head">${mmss(s)}</div><div class="extra">${s < 360 ? "Litt kort – legg til et eksempel eller forklar et omgrep til." : "Litt lang – kutt et lysbilde eller si det kortere."}</div>`;
+  if (inne && alle) G("bonus", 5, "Presentasjonen holdt tida!");
+}
+/* Forklar høyt (selvsjekk) */
+function pForkl() {
+  const omg = [...new Set(presMaal().flatMap(d => R.PRES[d.id].omgrep))].map(o => R.OMGREP.find(g => g.o === o)).filter(Boolean);
+  PF = { list: shuffle(omg.filter(g => !S.pres.ok[g.o])).concat(shuffle(omg.filter(g => S.pres.ok[g.o]))), i: 0, vist: false, klar: 0 };
+  pfRender();
+}
+function pfRender() {
+  const g = PF.list[PF.i];
+  show(`
+  <div class="qhead"><button class="iconbtn x" data-act="pres" aria-label="Tilbake">✕</button>
+    <div class="bar"><i style="width:${PF.i / PF.list.length * 100}%"></i></div>
+    <span class="qcount">${PF.i + 1}/${PF.list.length}</span></div>
+  <div class="qtitle">Forklar høyt – som i presentasjonen</div>
+  <div class="card forkl pop">
+    <div class="qlabel">Si forklaringen høyt med egne ord. Gi gjerne et eksempel.</div>
+    <div class="w">${esc(g.o)}</div>
+    ${PF.vist ? `<div class="fb ok" style="text-align:left;width:100%"><div class="extra"><b>${esc(g.d)}</b></div><div class="info">${esc(g.ex || "")}</div></div>
+      <p class="small muted">Fikk du med det viktigste?</p>
+      <div class="row" style="width:100%"><button class="btn pri" data-act="pfsvar:1">✓ Ja, jeg klarte det</button><button class="btn" data-act="pfsvar:0">Øv mer</button></div>`
+    : `<div class="row" style="justify-content:center">${lesBtn(g.o, "Si ordet")}<button class="btn pri" data-act="pfvis">Vis forklaringen</button></div>`}
+  </div>`);
+}
+function pfSvar(ok) {
+  const g = PF.list[PF.i];
+  if (ok) { if (!S.pres.ok[g.o]) G("tjen", 1); S.pres.ok[g.o] = true; PF.klar++; updLv(g, "choice", true); }
+  else delete S.pres.ok[g.o];
+  save();
+  if (++PF.i < PF.list.length) { PF.vist = false; return pfRender(); }
+  G("bonus", PF.klar >= PF.list.length ? 4 : 1, "Alle omgrepene forklart!");
+  PF = null; pres();
+}
+
+/* ---------- handlinger ---------- */
+const ACT = {
+  home, maal, kort, pres, hvem, kjede, forklar,
+  lyn(id) { lyn(id); }, lynq(id) { lynq(id); },
+  les(_, b) { les(b.dataset.t); },
+  lesauto() { S.lesauto = !S.lesauto; save(); updTop(); if (S.lesauto) les("Opplesning er på. Spørsmålene leses opp."); else tie(); },
+  lnext() { L.auto = false; L.i = Math.min(L.i + 1, L.k.bobler.length); lRender(); },
+  lprev() { L.auto = false; L.i = Math.max(0, L.i - 1); lRender(); },
+  lauto() { L.auto = !L.auto; if (L.auto && L.i >= L.k.bobler.length) L.i = 0; lRender(); },
+  hgjett(j) { hGjett(+j); }, hhint() { if (H && !H.ferdig && H.vist < 3) { H.vist++; H.msg = null; hRender(); } }, hneste() { hNeste(); },
+  kjvelg(i) { kjVelg(+i); }, kjneste() { kjNeste(); },
+  fovis() { FO.tekst = ($("#fota") || {}).value || ""; FO.vist = true; foRender(); }, foneste() { foNeste(); },
+  maldel(arg) { const [d, act] = arg.split("|"); S.del = d; save(); ACT[act](); },
+  malkan(id) { S.mal[id] = !S.mal[id]; save(); const y = window.scrollY; maal(); window.scrollTo(0, y); },
+  koble: () => koble(omgrep().map(g => ({ k: g.o, l: g.o, r: g.d })), `Koble sammen · ${delNavn()}`, "koble", "koble-" + S.del, "Trykk på et omgrep og så på forklaringen som hører til."),
+  velgOmg: () => MODES.velgOmg(), skrivOmg: () => MODES.skrivOmg(), faktaQ: () => MODES.faktaQ(),
+  faktorer: () => MODES.faktorer(), roller: () => MODES.roller(), trussel: () => MODES.trussel(), vernQ: () => MODES.vernQ(), rodSvart: () => MODES.rodSvart(), santUsant: () => MODES.santUsant(), prove: () => MODES.prove(),
+  del(id) { S.del = id; save(); const y = window.scrollY; home(); window.scrollTo(0, y); },
+  theme() { S.theme = erMork() ? "light" : "dark"; save(); applyTheme(); },
+  reset() { if (confirm("Nullstille fremgangen i Naturen og mennesket?")) { S = Object.assign(fresh(), { theme: S.theme }); save(); home(); } },
+  flip() { F.on = !F.on; $("#flip").classList.toggle("on", F.on); },
+  fnext() { F.i = (F.i + 1) % F.list.length; F.on = false; fRender(); },
+  fprev() { F.i = (F.i - 1 + F.list.length) % F.list.length; F.on = false; fRender(); },
+  fmix() { F.mix = !F.mix; F.list = F.mix ? shuffle(omgrep()) : omgrep(); F.i = 0; F.on = false; fRender(); },
+  frev() { F.rev = !F.rev; F.on = false; fRender(); },
+  pvalg(id) { const v = S.pres.valg; S.pres.valg = v.includes(id) ? v.filter(x => x !== id) : [...v, id].sort((a, b) => R.DELER.findIndex(d => d.id === a) - R.DELER.findIndex(d => d.id === b)); save(); const y = window.scrollY; pres(); window.scrollTo(0, y); },
+  pforkl() { pForkl(); }, pfvis() { PF.vist = true; pfRender(); }, pfsvar(v) { pfSvar(v === "1"); },
+  kstart() { kStart(); }, kneste() { kNeste(); }, kstopp() { kStopp(); },
+  skrivut() { window.print(); },
+  opt(_, b) {
+    if (!Q || Q.answered) return;
+    const it = Q.queue[0], v = b.dataset.v, ok = v === it.answer;
+    document.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (x.dataset.v === it.answer) x.classList.add("good"); });
+    if (!ok) b.classList.add("bad");
+    qAnswer({ st: ok ? "ok" : "wrong" }, true);
+  },
+  idk() { if (Q && !Q.answered) qAnswer({ st: "wrong" }, false); },
+  next() { qNext(); },
+  kpick(_, b) { kPick(b); },
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
+  const [act, arg] = b.dataset.act.split(/:(.*)/s);
+  if (ACT[act]) ACT[act](arg, b, e);
+});
+document.addEventListener("change", e => {
+  const k = e.target.dataset && e.target.dataset.krit;
+  if (k != null) { S.pres.krit[k] = e.target.checked; save(); }
+});
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  if (e.target.id !== "wform" || !Q) return;
+  if (Q.answered) return qNext();
+  const v = $("#win").value; if (!v.trim()) return;
+  qAnswer(Q.queue[0].check(v), true);
+});
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  if (L && $(".boble")) {
+    if (e.key === "ArrowRight" || ((e.key === " " || e.key === "Enter") && e.target.classList.contains("boble"))) { e.preventDefault(); if (L.i >= L.k.bobler.length) ACT.lynq(L.k.id); else ACT.lnext(); }
+    else if (e.key === "ArrowLeft") ACT.lprev();
+    return;
+  }
+  if (H && $(".hints")) {
+    if (!H.ferdig && /^[1-4]$/.test(e.key)) hGjett(+e.key - 1);
+    else if (H.ferdig && e.key === "Enter" && e.target.id !== "nextBtn") { e.preventDefault(); hNeste(); }
+    return;
+  }
+  if ($("#flip")) {
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); ACT.flip(); }
+    else if (e.key === "ArrowRight") ACT.fnext();
+    else if (e.key === "ArrowLeft") ACT.fprev();
+    return;
+  }
+  if (Q && $("#qcard")) {
+    if (!Q.answered && Q.queue[0].kind === "choice" && /^[1-9]$/.test(e.key)) {
+      const b = document.querySelectorAll(".opt")[+e.key - 1]; if (b) b.click();
+    } else if (Q.answered && e.key === "Enter" && e.target.id !== "nextBtn") { e.preventDefault(); qNext(); }
+  }
+});
+
+applyTheme();
+if (location.hash === "#presentasjon") pres(); else home();
+sjekkMerke();
+</script>
+</body>
+</html>

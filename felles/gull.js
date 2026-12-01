@@ -624,6 +624,9 @@
     rev: () => `<path d="M58 226C82 224 84 200 70 192C76 206 68 216 56 218Z" fill="#ef6c00"/><path d="M70 192C76 196 78 202 76 207L72 200Z" fill="#fff"/><ellipse cx="44" cy="224" rx="18" ry="12" fill="#ef6c00"/><ellipse cx="42" cy="228" rx="9" ry="7" fill="#fff3e0"/>` +
       `<path d="M22 196L24 178L34 190ZM46 196L44 178L34 190Z" fill="#ef6c00"/><path d="M25 192L26 183L31 189ZM43 192L42 183L37 189Z" fill="#4e342e"/><path d="M20 196Q34 186 48 196Q46 210 34 214Q22 210 20 196Z" fill="#ef6c00"/>` +
       `<path d="M26 204Q34 200 42 204Q40 213 34 214Q28 213 26 204Z" fill="#fff"/><circle cx="29" cy="199" r="2" fill="#222"/><circle cx="39" cy="199" r="2" fill="#222"/><circle cx="34" cy="210" r="2.3" fill="#222"/>`,
+    rein: () => `<rect x="32" y="228" width="5" height="14" rx="2" fill="#6d4c41"/><rect x="56" y="228" width="5" height="14" rx="2" fill="#6d4c41"/><ellipse cx="47" cy="222" rx="20" ry="11" fill="#8d6e63"/><ellipse cx="45" cy="227" rx="12" ry="5" fill="#d7ccc8"/><path d="M66 216l6-3-2 6z" fill="#efebe9"/>` +
+      `<path d="M30 220Q24 210 26 200L34 198Q36 210 40 216Z" fill="#8d6e63"/><path d="M28 214Q30 222 36 222Q34 214 32 208Z" fill="#efebe9"/><ellipse cx="25" cy="198" rx="10" ry="7" fill="#8d6e63"/><ellipse cx="17" cy="201" rx="5" ry="4" fill="#a1887f"/><circle cx="14" cy="200" r="1.8" fill="#3e2723"/><circle cx="25" cy="195" r="1.6" fill="#222"/><path d="M30 192l6-4-1 6z" fill="#8d6e63"/>` +
+      `<path d="M27 191Q26 182 30 176M29 182L24 178M30 176L35 172M30 176L28 170M33 192Q36 184 42 180M38 183L38 177M42 180L47 178" stroke="#6d4c41" stroke-width="2.2" fill="none" stroke-linecap="round"/>`,
     gullfisk: () => `<ellipse cx="40" cy="238" rx="16" ry="4" fill="#90a4ae"/><circle cx="40" cy="214" r="22" fill="#b3e5fc" fill-opacity=".55" stroke="#81d4fa" stroke-width="2"/><path d="M19 208H61" stroke="#4fc3f7" stroke-width="1.5"/>` +
       `<ellipse cx="38" cy="220" rx="9" ry="6" fill="#ff9800"/><path d="M46 220L55 214V226Z" fill="#ffb74d"/><circle cx="34" cy="219" r="1.5" fill="#222"/><circle cx="30" cy="203" r="2" fill="none" stroke="#fff"/><circle cx="34" cy="197" r="1.4" fill="none" stroke="#fff"/>` +
       `<path d="M26 234Q28 228 24 222M54 234Q52 230 56 224" stroke="#43a047" stroke-width="2.5" fill="none"/>`,
@@ -842,6 +845,7 @@
     ["stjernekappe", "Stjernekappe", "rygg", 0, "kappe", { f: "#1a237e", m: "stjerner", merke: "fortellingsreisen" }],
     ["gullplate", "Gullplate", "hand", 0, "gullplate", { merke: "platereisen" }],
     ["lupe", "Detektivlupe", "hand", 0, "lupe", { merke: "vinkel-mester" }],
+    ["reinkalv", "Reinkalven", "venn", 0, "rein", { merke: "natur-mester" }],
     ["megafon", "Reklamemegafon", "hand", 0, "megafon", { merke: "reklame" }],
     ["reklamepris", "Reklameprisen", "hand", 0, "reklamepris", { merke: "reklamesjef" }],
     ["regnbuecaps", "Regnbuecaps", "hode", 0, "regnbuecaps", { merke: "allsidig" }],
@@ -867,6 +871,7 @@
     ["fortellingsreisen", "Fortellingsvokter", "📖", ["fortellingsreisen"], "Fullfør alle fem fortellingene og epilogen, eller samle alle symbolkortene", "stjernekappe"],
     ["platereisen", "Platesamler", "💿", ["platereisen"], "Fullfør alle seks platene og epilogen i Platereisen, eller samle alle platekortene", "gullplate"],
     ["vinkel-mester", "Vinkeldetektiv", "🔍", ["vinkelmysteriet"], "Løs alle fem sakene i Vinkelmysteriet, eller få tre stjerner på Blanding i Treningsrommet", "lupe"],
+    ["natur-mester", "Naturvokter", "🌍", ["natur"], "Minst 90 % på prøveprøven i Naturen og mennesket, enten i «Alt sammen» eller i hver av de sju delene", "reinkalv"],
     ["reklame", "Reklameekspert", "📢", ["reklame"], "Minst 90 % på prøveprøven i Reklame, eller klar alle åtte lynkursene", "megafon"],
     ["reklamesjef", "Reklamesjef", "🎬", ["reklamebyraa"], "Få minst 4 stjerner hos alle seks kundene i Reklamebyrået", "reklamepris"],
     ["allsidig", "Allsidig", "🌈", null, "Tjen gull i fem ulike spill", "regnbuecaps"],
