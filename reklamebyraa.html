@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<title>Reklamebyrået</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Lag din egen reklame: velg målgruppe, kanal, farger, skrift, bilde og musikk, bygg AIDA, bruk virkemidler og retorikk – og se om kunden blir fornøyd">
+<meta name="theme-color" content="#e53935">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23e53935'/><text x='50' y='68' font-size='54' text-anchor='middle'>🎬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Nunito:wght@600;800&family=Anton&family=Caveat:wght@700&family=Playfair+Display:wght@700&family=Bangers&display=swap">
+<!-- Kundene og fagstoffet ligger i felles/reklame-data.js, plakaten i felles/reklame-plakat.js. -->
+<script src="felles/reklame-data.js"></script>
+<script src="felles/reklame-plakat.js"></script>
+<style>
+:root{
+  --bg:#fbf6f2; --dot:#f1e7df; --card:#ffffff; --card2:#f6eee8; --line:#eadcd2;
+  --ink:#221a17; --muted:#6b5f59;
+  --pri:#c62828; --pri-ink:#ffffff; --pri-soft:#fde4e1;
+  --gold:#c98a00; --gold-soft:#fdf0c9; --gold-ink:#4d3700;
+  --coral:#b9532e; --coral-soft:#fbe3d8;
+  --ok:#23804e; --ok-soft:#dcf2e4;
+  --fd:"Nunito","Segoe UI",system-ui,sans-serif;
+  --fb:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#171211; --dot:#211a18; --card:#211a18; --card2:#2d2421; --line:#3e322d;
+  --ink:#f5efeb; --muted:#b3a59e;
+  --pri:#ff8a80; --pri-ink:#2b0806; --pri-soft:#3d1f1c;
+  --gold:#f0c457; --gold-soft:#3b3016; --gold-ink:#f7e2a6;
+  --coral:#f0a07f; --coral-soft:#3d261d;
+  --ok:#62d394; --ok-soft:#15331f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#171211; --dot:#211a18; --card:#211a18; --card2:#2d2421; --line:#3e322d;
+    --ink:#f5efeb; --muted:#b3a59e;
+    --pri:#ff8a80; --pri-ink:#2b0806; --pri-soft:#3d1f1c;
+    --gold:#f0c457; --gold-soft:#3b3016; --gold-ink:#f7e2a6;
+    --coral:#f0a07f; --coral-soft:#3d261d;
+    --ok:#62d394; --ok-soft:#15331f;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--fb);font-size:1.08rem;line-height:1.5;min-height:100vh;
+  background-image:radial-gradient(var(--dot) 1.6px,transparent 1.6px);background-size:22px 22px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+h1,h2,h3{font-family:var(--fd);font-weight:800;margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.4rem} h3{font-size:1.08rem}
+p{margin:0}
+.muted{color:var(--muted)} .small{font-size:.92rem}
+[hidden]{display:none!important}
+
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topin{max-width:980px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{background:none;border:0;padding:4px 0;font-family:var(--fd);font-weight:800;font-size:1.25rem;color:var(--pri)}
+.stats{display:flex;gap:6px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:700;font-size:.95rem}
+.iconbtn{background:var(--card);border:1px solid var(--line);border-radius:999px;width:40px;height:40px;display:inline-grid;place-items:center;padding:0;font-size:1.1rem}
+
+.wrap{max-width:980px;margin:0 auto;padding:16px 16px 64px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.btn{border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:12px 18px;font-weight:700;min-height:50px;transition:transform .08s;text-align:center;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn.pri{background:var(--pri);color:var(--pri-ink);border-color:transparent}
+.btn.big{font-size:1.12rem;padding:14px 22px;min-height:56px}
+.btn[disabled]{opacity:.4;cursor:default}
+.back{align-self:flex-start;background:none;border:0;color:var(--pri);font-weight:700;padding:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>.btn{flex:1 1 160px}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;padding:6px 0;font-size:.95rem}
+.kicker{font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+.hero{display:flex;flex-direction:column;gap:8px}
+
+/* kundeliste */
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.kunde{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;transition:transform .1s,border-color .1s}
+.kunde:hover{border-color:var(--pri);transform:translateY(-2px)}
+.kunde .ic{font-size:2.2rem;line-height:1}
+.kunde b{font-family:var(--fd);font-weight:800;font-size:1.1rem}
+.stj{color:var(--gold);letter-spacing:2px;font-size:1.1rem}
+.stj .av{color:var(--line)}
+.egen{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,var(--gold-soft),var(--card) 75%);border:2px solid color-mix(in srgb,var(--gold) 45%,transparent);border-radius:20px;padding:16px;text-align:left;width:100%}
+.egen .ic{font-size:2.2rem}
+.egen b{font-family:var(--fd);font-weight:800;font-size:1.15rem;display:block}
+.slik{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.slik div{background:var(--card2);border-radius:12px;padding:8px 10px;font-size:.95rem}
+
+/* jobben */
+.qhead{display:flex;align-items:center;gap:12px}
+.stegbar{flex:1;display:flex;gap:3px}
+.stegbar i{flex:1;height:10px;border-radius:999px;background:var(--line)}
+.stegbar i.on{background:var(--pri)} .stegbar i.na{background:var(--gold)}
+.stegnavn{font-weight:700;color:var(--muted);font-size:.92rem}
+.jobb{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.preview{position:sticky;top:68px;display:flex;flex-direction:column;gap:6px}
+.preview .lbl{text-align:center;font-size:.85rem;color:var(--muted);font-weight:700}
+.panel{display:flex;flex-direction:column;gap:14px}
+.bubble{position:relative;background:var(--card2);border-radius:18px;padding:14px 16px;font-size:1.12rem;font-weight:700}
+.bubble::before{content:"";position:absolute;left:26px;top:-10px;border:10px solid transparent;border-top:0;border-bottom-color:var(--card2)}
+.kundehode{display:flex;gap:12px;align-items:center}
+.kundehode .ic{font-size:2.6rem;width:64px;height:64px;border-radius:18px;background:var(--pri-soft);display:grid;place-items:center;flex:none}
+.hint{background:var(--gold-soft);color:var(--gold-ink);border-radius:12px;padding:8px 12px;font-size:.95rem}
+.valgliste{display:grid;grid-template-columns:1fr;gap:8px}
+.valgliste.to{grid-template-columns:1fr 1fr}
+.valg{position:relative;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:11px 14px;text-align:left;font-weight:700;min-height:54px;display:flex;align-items:center;gap:10px;transition:border-color .1s,background .1s}
+.valg:hover:not([disabled]){border-color:var(--pri)}
+.valg .ic{font-size:1.5rem;flex:none}
+.valg small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.valg[aria-pressed="true"]{border-color:var(--pri);background:var(--pri-soft)}
+.valg.g2{border-color:var(--ok);background:var(--ok-soft)}
+.valg.g1{border-color:var(--gold);background:var(--gold-soft)}
+.valg.g0{border-color:var(--coral);background:var(--coral-soft)}
+.valg[disabled]{cursor:default}
+.valg[disabled]:not(.g2):not(.g1):not(.g0){opacity:.55}
+.sw{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid rgba(0,0,0,.15);position:relative;overflow:hidden}
+.sw i{position:absolute;right:0;bottom:0;width:50%;height:50%}
+.gruppe{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.gruppe:first-of-type{border-top:0;padding-top:0}
+.mus{display:flex;gap:6px;align-items:stretch}
+.mus .play{flex:none;width:48px;border:2px solid var(--line);background:var(--card2);border-radius:14px;font-size:1rem}
+.mus .valg{flex:1}
+.fb{border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.fb.ok{background:var(--ok-soft)} .fb.almost{background:var(--gold-soft)} .fb.wrong{background:var(--coral-soft)}
+.fb .head{font-family:var(--fd);font-weight:800;font-size:1.12rem}
+.fb.ok .head{color:var(--ok)} .fb.wrong .head{color:var(--coral)} .fb.almost .head{color:var(--gold-ink)}
+.tag2{display:inline-block;font-size:.78rem;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--card2);margin-right:4px}
+.wform{display:flex;gap:8px}
+.wform input{flex:1;min-width:0;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;font-weight:700}
+.wform input:focus{outline:none;border-color:var(--pri)}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.pop{animation:pop .25s ease-out}
+
+/* rapport */
+.rapport{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;align-items:start}
+.bigstj{font-size:2.4rem;letter-spacing:4px;color:var(--gold);line-height:1}
+.bigstj .av{color:var(--line)}
+.omr{display:flex;flex-direction:column;gap:8px}
+.omr .r{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border-radius:12px;padding:8px 12px}
+.omr .r .s{flex:none;font-weight:800;font-family:var(--fd);min-width:3.2em;text-align:right}
+.omr .r ul{margin:4px 0 0;padding-left:18px;font-size:.93rem;color:var(--muted)}
+.pres{border-left:4px solid var(--gold);padding-left:12px;display:flex;flex-direction:column;gap:6px}
+.les{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.95rem;min-height:40px;align-self:flex-start}
+
+/* din egen reklame */
+.egenjobb{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.felt{display:flex;flex-direction:column;gap:4px}
+.felt label{font-weight:700;font-size:.95rem}
+.felt label small{font-weight:400;color:var(--muted)}
+.felt input,.felt textarea{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:9px 12px;width:100%}
+.felt input:focus,.felt textarea:focus{outline:none;border-color:var(--pri)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed="true"]{border-color:var(--pri);background:var(--pri-soft)}
+.emo{border:1px solid var(--line);background:var(--card);border-radius:10px;width:42px;height:42px;font-size:1.4rem;padding:0}
+.krav{display:flex;flex-direction:column;gap:6px}
+.krav label{display:flex;gap:10px;align-items:center;background:var(--card2);border-radius:12px;padding:8px 12px;font-weight:700}
+.krav input{width:20px;height:20px;accent-color:var(--ok)}
+.krav .auto{margin-left:auto;font-size:.78rem;color:var(--muted);font-weight:400}
+
+@media (max-width:760px){
+  h1{font-size:1.65rem}
+  .jobb,.egenjobb,.rapport{grid-template-columns:1fr}
+  .preview{position:static;order:-1}
+  .jobb .preview .rp{max-width:165px}
+  .egenjobb .preview .rp{max-width:230px}
+  .valgliste.to{grid-template-columns:1fr}
+}
+@media print{
+  body{background:#fff}
+  body.pp .top, body.pp .noprint{display:none!important}
+  body.pp .egenjobb{display:block}
+  body.pp .preview .rp{max-width:170mm}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script src="felles/gull.js"></script>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <button class="logo" data-act="home">🎬 Reklamebyrået</button>
+  <div class="stats">
+    <span class="pill" id="pillStj" title="Stjerner fra kundene">⭐ 0/30</span>
+    <button class="iconbtn" data-act="theme" id="themeBtn" aria-label="Bytt lys/mørk">☾</button>
+  </div>
+</div></header>
+
+<main class="wrap" id="app"></main>
+
+<script>
+const R = window.REK, PL = window.PLAKAT;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const G = (f, ...a) => window.Gull && Gull[f] && Gull[f](...a);
+const VM = id => R.VIRKEMIDLER.find(v => v.id === id);
+const AP = id => R.APPELL.find(a => a.id === id);
+const KAN = id => R.KANALER.find(k => k.id === id);
+const MUS = id => R.MUSIKK.find(m => m.id === id);
+const AIDA = id => R.AIDA.find(a => a.id === id);
+
+/* ---------- opplesing ---------- */
+const TALE = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+let stemme = null;
+function finnStemme() { const v = speechSynthesis.getVoices(); stemme = v.find(x => /^nb/i.test(x.lang)) || v.find(x => /^(no|nn)/i.test(x.lang)) || null; }
+if (TALE) { finnStemme(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", finnStemme); }
+const renTale = t => String(t).replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}️‍]/gu, "").replace(/[«»]/g, "").replace(/\s+/g, " ").trim();
+function les(t) { if (!TALE) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(renTale(t)); u.lang = stemme ? stemme.lang : "nb-NO"; if (stemme) u.voice = stemme; u.rate = .95; speechSynthesis.speak(u); }
+const tie = () => { if (TALE) speechSynthesis.cancel(); };
+const lesBtn = (txt, tekst) => TALE ? `<button class="les" data-act="les" data-t="${esc(txt)}">🔊 ${tekst || "Les opp"}</button>` : "";
+
+/* ---------- musikk (Web Audio, korte smakebiter) ---------- */
+let AC = null;
+function tone(t0, f, d, type, vol, vib) {
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t0);
+  if (vib) { const l = AC.createOscillator(), lg = AC.createGain(); l.frequency.value = 5.5; lg.gain.value = f * .012; l.connect(lg); lg.connect(o.frequency); l.start(t0); l.stop(t0 + d); }
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + (vib ? .12 : .01)); g.gain.exponentialRampToValueAtTime(.001, t0 + d);
+  o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0 + d + .05);
+}
+function tromme(t0, hat) {
+  if (hat) { const n = AC.sampleRate * .05, b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const s = AC.createBufferSource(), g = AC.createGain(), f = AC.createBiquadFilter(); f.type = "highpass"; f.frequency.value = 6000; g.gain.value = .18; s.buffer = b; s.connect(f); f.connect(g); g.connect(AC.destination); s.start(t0); return; }
+  const o = AC.createOscillator(), g = AC.createGain(); o.frequency.setValueAtTime(150, t0); o.frequency.exponentialRampToValueAtTime(40, t0 + .18);
+  g.gain.setValueAtTime(.8, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + .2); o.connect(g); g.connect(AC.destination); o.start(t0); o.stop(t0 + .25);
+}
+const hz = n => 440 * Math.pow(2, (n - 69) / 12);
+function spill(id) {
+  try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume && AC.resume(); } catch (e) { return; }
+  const t = AC.currentTime + .05;
+  if (id === "piano") [60, 64, 67, 72, 67, 64, 65, 69, 72].forEach((n, i) => tone(t + i * .38, hz(n), 1.1, "triangle", .22));
+  if (id === "ukulele") [60, 64, 67, 64, 65, 69, 72, 69, 67, 71, 74, 72].forEach((n, i) => tone(t + i * .16, hz(n + 12), .35, "triangle", .2));
+  if (id === "beat") { for (let i = 0; i < 16; i++) { if (i % 4 === 0 || i === 10) tromme(t + i * .125); tromme(t + i * .125, true); } [45, 45, 48, 50].forEach((n, i) => tone(t + i * .5, hz(n), .45, "sawtooth", .12)); }
+  if (id === "film") { [[48, 55, 60, 63], [44, 51, 56, 60], [46, 53, 58, 62], [48, 55, 60, 64]].forEach((ak, i) => ak.forEach(n => tone(t + i * .7, hz(n), 1.2, "sawtooth", .06))); tromme(t + 2.1); }
+  if (id === "trist") [69, 67, 65, 64, 62, 64, 60].forEach((n, i) => tone(t + i * .55, hz(n + 12), .9, "sawtooth", .07, true));
+}
+
+/* ---------- lagring ---------- */
+const KEY = "reklamebyraa-v1";
+const fresh = () => ({ v: 1, theme: "auto", best: {}, egen: { kanal: [], kryss: {} } });
+function load() { try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.v === 1) return Object.assign(fresh(), x); } catch (e) {} return fresh(); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+let S = load();
+
+function applyTheme() { const r = document.documentElement; if (S.theme === "auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", S.theme); updTop(); }
+function erMork() { const t = document.documentElement.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+const totStj = () => R.KUNDER.reduce((s, k) => s + (S.best[k.id] || 0), 0);
+function updTop() { $("#themeBtn").textContent = erMork() ? "☀" : "☾"; $("#pillStj").textContent = `⭐ ${totStj()}/${R.KUNDER.length * 5}`; }
+const stjerner = (n, cls) => `<span class="${cls || "stj"}" aria-label="${n} av 5 stjerner">${"★".repeat(n)}<span class="av">${"★".repeat(5 - n)}</span></span>`;
+function sjekkMerke() { if (R.KUNDER.every(k => (S.best[k.id] || 0) >= 4)) G("merke", "reklamesjef"); }
+
+const app = $("#app");
+function show(html) { tie(); app.innerHTML = html; updTop(); }
+
+/* ---------- byrået (forside) ---------- */
+function home() {
+  J = null;
+  show(`
+  <section class="hero">
+    <span class="kicker">Norsk · Reklame · Lag din egen</span>
+    <h1>Velkommen til Reklamebyrået!</h1>
+    <p class="muted">Du er ny reklamesjef. Seks kunder står i kø. Hver kunde vil ha en reklameplakat – og de er kresne.</p>
+  </section>
+  <section class="card">
+    <h3>Slik får du stjerner</h3>
+    <div class="slik" style="margin-top:8px">
+      <div>🎯 Målgruppe og kanal passer</div><div>🎨 Farger, skrift, bilde og musikk passer avsenderen</div>
+      <div>🪜 AIDA: alle fire delene gjør jobben sin</div><div>🏛️ Slagord – og du kan forklare virkemidler og etos/patos/logos</div>
+      <div>⚖️ Du følger markedsføringsloven</div>
+    </div>
+  </section>
+  <div class="kgrid">${R.KUNDER.map(k => `
+    <button class="kunde" data-act="start:${k.id}"><span class="ic">${k.ikon}</span><b>${esc(k.avsender)}</b><span class="small muted">${esc(k.produkt)}</span>${stjerner(S.best[k.id] || 0)}</button>`).join("")}</div>
+  <button class="egen" data-act="egen"><span class="ic">✏️</span><span><b>Din egen reklame</b><span class="small">Til skoleoppgaven: ditt eget produkt, med sjekkliste for kravene (AIDA, slagord, følelser, retorikk, humor, direkte tiltale) og plakat du kan skrive ut.</span></span></button>
+  <div class="row"><a class="btn" href="reklame.html">📢 Øv til prøven</a></div>
+  <p class="small muted">Stjernene lagres bare på denne enheten. Få minst 4 stjerner hos alle seks kundene for å bli Reklamesjef.</p>`);
+}
+
+/* ---------- jobben ---------- */
+const STEG = [["brief", "Kunden"], ["mg", "Målgruppe"], ["kanal", "Kanal"], ["uttrykk", "Uttrykksformer"], ["A", "Attention"], ["I", "Interest"], ["D", "Desire"], ["AC", "Action"], ["slagord", "Slagord"], ["lov", "Lovsjekk"], ["forklar", "Forklar reklamen"], ["rapport", "Levert!"]];
+let J = null;
+function start(id) {
+  const k = R.KUNDER.find(x => x.id === id);
+  J = { k, s: 0, v: {}, p: {}, fb: {}, notes: [], rek: {}, order: {
+    mg: shuffle(k.mg.map((_, i) => i)), bilde: shuffle(k.bilde.map((_, i) => i)),
+    A: shuffle([0, 1, 2]), I: shuffle([0, 1, 2]), D: shuffle([0, 1, 2]), AC: shuffle([0, 1, 2]), slagord: shuffle([0, 1, 2]), lov: shuffle(k.lov.o.map((_, i) => i)) } };
+  jRender();
+}
+const fit = (cfg, id) => cfg.best.includes(id) ? 2 : cfg.ok.includes(id) ? 1 : 0;
+const navnListe = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " eller " + l[l.length - 1];
+function reaksjon(s, why) {
+  const [cls, head] = s === 2 ? ["ok", pick(["😃 Kunden: «Perfekt!»", "😃 Kunden: «Akkurat sånn!»", "😃 Kunden: «Elsker det!»"])] : s === 1 ? ["almost", "🙂 Kunden: «Greit, men …»"] : ["wrong", "😬 Kunden: «Hmm, det passer ikke helt.»"];
+  return `<div class="fb ${cls} pop"><div class="head">${head}</div><div>${why}</div></div>`;
+}
+function notat(omr, s, txt) { if (s < 2) J.notes.push({ omr, txt }); if (s === 2) G("tjen", 1); }
+function plakatData() {
+  const v = J.v, k = J.k;
+  return { palett: v.farge, font: v.font, bilde: v.bilde != null ? k.bilde[v.bilde][0] : "", logo: k.logo,
+    a: v.A && v.A[0], i: v.I && v.I[0], d: v.D && v.D[0], act: v.AC && v.AC[0], slagord: v.slagord,
+    kanal: v.kanal ? v.kanal.map(id => KAN(id).ikon + " " + KAN(id).navn).join(" · ") : "" };
+}
+function jRender() {
+  const s = J.s, [id, navn] = STEG[s];
+  if (id === "rapport") return rapport();
+  const bar = STEG.map((_, i) => `<i class="${i < s ? "on" : i === s ? "na" : ""}"></i>`).join("");
+  show(`
+  <div class="qhead"><button class="iconbtn" data-act="home" aria-label="Avslutt">✕</button><div class="stegbar">${bar}</div></div>
+  <div class="stegnavn">${J.k.ikon} ${esc(J.k.avsender)} · Steg ${s + 1} av ${STEG.length}: ${esc(navn)}</div>
+  <div class="jobb">
+    <section class="card panel" id="panel">${panel(id)}</section>
+    <aside class="preview"><span class="lbl">Plakaten din</span>${PL.html(plakatData(), { tom: true, ny: J.ny })}</aside>
+  </div>`);
+  J.ny = null;
+}
+const nesteBtn = (on, tekst) => `<button class="btn pri big" data-act="neste" ${on ? "" : "disabled"}>${tekst || "Neste →"}</button>`;
+function panel(id) {
+  const k = J.k, v = J.v;
+  if (id === "brief") return `
+    <div class="kundehode"><span class="ic">${k.ikon}</span><div><h2>${esc(k.avsender)}</h2><p class="muted">${esc(k.produkt)}</p></div></div>
+    <div class="bubble">«${esc(k.brief)}»</div>
+    ${lesBtn(k.brief)}
+    <div class="hint">📋 Oppdraget: Lag en reklameplakat. Tenk på <b>avsender</b>, <b>målgruppe</b>, <b>AIDA</b>, <b>virkemidler</b> og <b>retorikk</b>. Kunden sier hva hun synes om hvert valg.</div>
+    ${nesteBtn(true, "Ta oppdraget →")}`;
+  if (id === "mg") return `
+    <h2>🎯 Hvem er målgruppa?</h2><p class="muted">Hvem skal reklamen nå? Tenk alder og interesser.</p>
+    <div class="valgliste">${J.order.mg.map(i => { const [t, sc] = k.mg[i], valgt = v.mg === i;
+      return `<button class="valg${v.mg != null && (valgt || sc === 2) ? " g" + sc : ""}" data-act="mg:${i}" ${v.mg != null ? "disabled" : ""}>${esc(t)}</button>`; }).join("")}</div>
+    ${J.fb.mg || ""}${nesteBtn(v.mg != null)}`;
+  if (id === "kanal") {
+    const valgt = J.kanalTmp || [], ferdig = !!v.kanal;
+    return `<h2>📺 Hvor skal reklamen vises?</h2><p class="muted">Velg <b>to</b> kanaler der målgruppa di faktisk er.</p>
+    <div class="valgliste to">${R.KANALER.map(c => { const sc = fit(k.kanal, c.id), på = ferdig ? v.kanal.includes(c.id) : valgt.includes(c.id);
+      return `<button class="valg${ferdig && på ? " g" + sc : ""}" data-act="kanal:${c.id}" aria-pressed="${på}" ${ferdig ? "disabled" : ""}><span class="ic">${c.ikon}</span><span>${esc(c.navn)}<small>${esc(c.sier)}</small></span></button>`; }).join("")}</div>
+    ${ferdig ? J.fb.kanal : `<button class="btn" data-act="kanalOk" ${valgt.length === 2 ? "" : "disabled"}>Bestem kanalene (${valgt.length}/2)</button>`}
+    ${nesteBtn(ferdig)}`;
+  }
+  if (id === "uttrykk") {
+    const grp = (felt, tittel, hint, liste) => `<div class="gruppe"><h3>${tittel}</h3><p class="small muted">${hint}</p><div class="valgliste to">${liste}</div>${J.fb[felt] || ""}</div>`;
+    const kl = (felt, oid, sc) => v[felt] == null ? "" : (v[felt] === oid || sc === 2 ? " g" + sc : "");
+    const far = PL.PALETTER.map(p => { const sc = fit(k.farge, p.id); return `<button class="valg${kl("farge", p.id, sc)}" data-act="ut:farge:${p.id}" ${v.farge != null ? "disabled" : ""}><span class="sw" style="background:${p.bg}"><i style="background:${p.acc}"></i></span><span>${esc(p.navn)}<small>sier: ${esc(p.sier)}</small></span></button>`; }).join("");
+    const fon = PL.FONTER.map(f => { const sc = fit(k.font, f.id); return `<button class="valg${kl("font", f.id, sc)}" data-act="ut:font:${f.id}" ${v.font != null ? "disabled" : ""}><span><span style="font-family:${f.ff};font-size:1.25rem;font-weight:700">${esc(f.navn)}</span><small>sier: ${esc(f.sier)}</small></span></button>`; }).join("");
+    const bil = J.order.bilde.map(i => { const [e, t, sc] = k.bilde[i]; return `<button class="valg${kl("bilde", i, sc)}" data-act="ut:bilde:${i}" ${v.bilde != null ? "disabled" : ""}><span class="ic">${e}</span><span>${esc(t)}</span></button>`; }).join("");
+    const mus = R.MUSIKK.map(m => { const sc = fit(k.musikk, m.id); return `<div class="mus"><button class="play" data-act="spill:${m.id}" aria-label="Hør ${esc(m.navn)}">▶</button><button class="valg${kl("musikk", m.id, sc)}" data-act="ut:musikk:${m.id}" ${v.musikk != null ? "disabled" : ""}><span class="ic">${m.ikon}</span><span>${esc(m.navn)}<small>sier: ${esc(m.sier)}</small></span></button></div>`; }).join("");
+    const alle = ["farge", "font", "bilde", "musikk"].every(f => v[f] != null);
+    return `<h2>🎨 Uttrykksformene</h2><p class="muted">Farger, skrift, bilde og musikk må passe til <b>${esc(k.avsender)}</b> og spille sammen (samspill).</p>
+      ${grp("farge", "Farger", "Hva skal fargene si?", far)}
+      ${grp("font", "Skrift", "Skriften sier også noe.", fon)}
+      ${grp("bilde", "Bilde", "Bildet skal fange blikket og passe produktet.", bil)}
+      ${grp("musikk", "Musikk (til videoversjonen)", "Trykk ▶ for å høre.", mus)}
+      ${nesteBtn(alle)}`;
+  }
+  if (["A", "I", "D", "AC"].includes(id)) {
+    const a = AIDA(id), valgt = v[id];
+    return `<h2>${a.ikon} ${esc(a.navn)} <span class="muted">– ${esc(a.no)}</span></h2><p>${esc(a.hva)}</p>
+    <div class="valgliste">${J.order[id].map(i => { const l = k[id][i], sc = l[1];
+      return `<button class="valg${valgt && (valgt === l || sc === 2) ? " g" + sc : ""}" data-act="linje:${id}:${i}" ${valgt ? "disabled" : ""}>«${esc(l[0])}»</button>`; }).join("")}</div>
+    ${J.fb[id] || ""}${nesteBtn(!!valgt)}`;
+  }
+  if (id === "slagord") return `
+    <h2>💬 Slagordet</h2><p>Kort, fengende og lett å huske. Det står nederst på plakaten.</p>
+    <div class="valgliste">${J.order.slagord.map(i => { const [t, sc] = k.slagord[i];
+      return `<button class="valg${v.slagord != null && (v.slagordI === i || sc === 2) ? " g" + sc : ""}" data-act="slag:${i}" ${v.slagord != null ? "disabled" : ""}>«${esc(t)}»</button>`; }).join("")}</div>
+    ${v.slagord == null ? `<form class="wform" id="slagform"><input id="slagin" maxlength="60" placeholder="… eller skriv ditt eget slagord" aria-label="Eget slagord"><button class="btn" type="submit">Bruk</button></form>` : ""}
+    ${J.fb.slagord || ""}${nesteBtn(v.slagord != null)}`;
+  if (id === "lov") return `
+    <h2>⚖️ Lovsjekk</h2><div class="bubble">${esc(k.lov.q)}</div>${lesBtn(k.lov.q)}
+    <div class="valgliste">${J.order.lov.map(i => { const [t, ok] = k.lov.o[i];
+      return `<button class="valg${v.lov != null && (v.lov === i || ok) ? (ok ? " g2" : " g0") : ""}" data-act="lov:${i}" ${v.lov != null ? "disabled" : ""}>${esc(t)}</button>`; }).join("")}</div>
+    ${J.fb.lov || ""}${nesteBtn(v.lov != null)}`;
+  if (id === "forklar") {
+    if (!J.quiz) lagQuiz();
+    const q = J.quiz[J.qi];
+    return `<h2>🗣️ Forklar reklamen din</h2><p class="muted">På presentasjonen (og prøven) må du forklare valgene. Spørsmål ${J.qi + 1} av ${J.quiz.length}.</p>
+    <div class="bubble">${esc(q.q)}</div>${lesBtn(q.q + " " + q.o.join(". "))}
+    <div class="valgliste">${q.o.map((t, i) => `<button class="valg${q.svar != null && (q.svar === i || t === q.a) ? (t === q.a ? " g2" : " g0") : ""}" data-act="fq:${i}" ${q.svar != null ? "disabled" : ""}>${esc(t)}</button>`).join("")}</div>
+    ${q.fb || ""}${q.svar != null ? `<button class="btn pri big" data-act="fqNeste">${J.qi + 1 < J.quiz.length ? "Neste spørsmål →" : "Lever reklamen →"}</button>` : ""}`;
+  }
+  return "";
+}
+
+/* valg */
+function velgMg(i) {
+  const [t, sc] = J.k.mg[i], best = J.k.mg.find(x => x[1] === 2)[0];
+  J.v.mg = i; J.p.mg = sc;
+  let why = sc === 2 ? "Det er de som har lyst på og råd til dette produktet." : sc === 1 ? `Kan gå, men det finnes en målgruppe som passer bedre: <b>${esc(best)}</b>.` : `Den målgruppa passer ikke til produktet. Bedre: <b>${esc(best)}</b>.`;
+  if (sc === 0 && /barn/i.test(t)) why += " Husk også: reklame skal ikke rettes direkte mot barn.";
+  notat("mg", sc, `Målgruppe: «${t}». ${why.replace(/<[^>]+>/g, "")}`);
+  J.fb.mg = reaksjon(sc, why); jRender();
+}
+function kanalToggle(id) {
+  const l = J.kanalTmp = J.kanalTmp || [];
+  const i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else if (l.length < 2) l.push(id); else { l.shift(); l.push(id); }
+  jRender();
+}
+function kanalOk() {
+  const k = J.k, l = J.kanalTmp; if (!l || l.length !== 2) return;
+  J.v.kanal = l.slice(); const sc = l.map(id => fit(k.kanal, id)), snitt = (sc[0] + sc[1]) / 2;
+  J.p.kanal = snitt;
+  const best = navnListe(k.kanal.best.map(id => KAN(id).navn));
+  const linjer = l.map((id, i) => `${KAN(id).ikon} <b>${esc(KAN(id).navn)}</b> (${esc(KAN(id).sier)}): ${sc[i] === 2 ? "treffer målgruppa ✓" : sc[i] === 1 ? "greit" : "treffer ikke målgruppa"}`).join("<br>");
+  const s = snitt === 2 ? 2 : snitt >= 1 ? 1 : 0;
+  notat("mg", s, `Kanal: ${l.map(id => KAN(id).navn).join(" og ")}. Best for ${k.avsender}: ${best}.`);
+  J.fb.kanal = reaksjon(s, linjer + (s < 2 ? `<br>Best her: ${esc(best)}.` : ""));
+  J.ny = "kanal"; jRender();
+}
+function velgUt(felt, id) {
+  const k = J.k, v = J.v;
+  if (v[felt] != null) return;
+  if (felt === "bilde") {
+    const i = +id, [, t, sc] = k.bilde[i]; v.bilde = i; J.p.bilde = sc;
+    const why = sc === 2 ? "Bildet fanger blikket og passer til produktet." : "Bildet har ingenting med produktet å gjøre. Da blir det ikke samspill mellom bilde og tekst.";
+    notat("ut", sc, `Bilde: «${t}». ${why}`); J.fb.bilde = reaksjon(sc, why); J.ny = "bilde";
+  } else {
+    const liste = felt === "farge" ? PL.PALETTER : felt === "font" ? PL.FONTER : R.MUSIKK, cfg = k[felt];
+    const o = liste.find(x => x.id === id), sc = fit(cfg, id); v[felt] = id; J.p[felt] = sc;
+    const best = navnListe(cfg.best.map(b => liste.find(x => x.id === b).navn));
+    const why = sc === 2 ? `«${esc(o.navn)}» sier ${esc(o.sier)} – det passer til ${esc(k.avsender)}.` : sc === 1 ? `«${esc(o.navn)}» sier ${esc(o.sier)}. Greit, men ${esc(best)} passer enda bedre.` : `«${esc(o.navn)}» sier ${esc(o.sier)}. Det passer dårlig til ${esc(k.avsender)}. Bedre: ${esc(best)}.`;
+    notat("ut", sc, why.replace(/&[^;]+;/g, ""));
+    J.fb[felt] = reaksjon(sc, why);
+    if (felt === "musikk") spill(id);
+  }
+  const y = window.scrollY; jRender(); window.scrollTo(0, y);
+}
+function velgLinje(del, i) {
+  const l = J.k[del][+i]; if (J.v[del]) return;
+  J.v[del] = l; J.p[del] = l[1];
+  const tags = `${l[2] ? `<span class="tag2">${VM(l[2]).ikon} ${esc(VM(l[2]).navn)}</span>` : ""}${l[3] ? `<span class="tag2">${AP(l[3]).ikon} ${esc(AP(l[3]).navn)}</span>` : ""}`;
+  notat("aida", l[1], `${AIDA(del).navn}: «${l[0]}». ${l[4]}`);
+  J.fb[del] = reaksjon(l[1], `${esc(l[4])}${tags ? `<div style="margin-top:4px">${tags}</div>` : ""}`);
+  J.ny = del === "A" ? "a" : del === "I" ? "i" : del === "D" ? "d" : "act";
+  jRender();
+}
+function velgSlag(i, egen) {
+  if (J.v.slagord != null) return;
+  let t, sc, why;
+  if (egen != null) { t = egen.trim().replace(/^[«"]|[»"]$/g, ""); if (!t) return; const ord = t.split(/\s+/).length; sc = ord <= 7 ? 2 : 1;
+    why = sc === 2 ? "Eget slagord – kort og lett å huske. Kunden liker at du var kreativ!" : "Eget slagord – kreativt! Men det er litt langt. Gode slagord har sjelden mer enn 6–7 ord."; }
+  else { [t, sc, why] = J.k.slagord[i]; J.v.slagordI = i; }
+  J.v.slagord = t; J.p.slagord = sc;
+  notat("ret", sc, `Slagord: «${t}». ${why}`);
+  J.fb.slagord = reaksjon(sc, esc(why)); J.ny = "slag"; jRender();
+}
+function velgLov(i) {
+  const [t, ok] = J.k.lov.o[i]; if (J.v.lov != null) return;
+  J.v.lov = i; J.p.lov = ok ? 1 : 0;
+  const nk = "byraa:lov:" + J.k.id;
+  if (ok) { G("tjen", 1); G("riktig", nk); }
+  else { G("feil", nk, { q: J.k.lov.q, a: J.k.lov.o.find(x => x[1])[0], alt: J.k.lov.o.filter(x => !x[1]).map(x => x[0]), forkl: J.k.lov.f, emne: "Reklame: markedsføringsloven" });
+    J.notes.push({ omr: "lov", txt: J.k.lov.f }); }
+  J.fb.lov = `<div class="fb ${ok ? "ok" : "wrong"} pop"><div class="head">${ok ? "✓ Riktig – kunden slipper bot!" : "✗ Au! Det kunne blitt bot fra Forbrukertilsynet."}</div><div>${esc(J.k.lov.f)}</div></div>`;
+  jRender();
+}
+
+/* tre spørsmål om sin egen reklame */
+function lagQuiz() {
+  const k = J.k, valgt = ["A", "I", "D", "AC"].map(d => J.v[d]).filter(Boolean);
+  const alleL = ["A", "I", "D", "AC"].flatMap(d => k[d]);
+  const medAp = valgt.filter(l => l[3]).concat(shuffle(alleL.filter(l => l[3] && l[1] > 0)));
+  const la = medAp[0];
+  const medV = valgt.filter(l => l[2] && l !== la).concat(shuffle(alleL.filter(l => l[2] && l !== la && l[1] > 0)));
+  const lv = medV[0];
+  const q = [];
+  if (la) { const a = AP(la[3]); q.push({ q: `Linja «${la[0]}» – hvilken appellform bruker den?`, a: `${a.ikon} ${a.navn}`, o: R.APPELL.map(x => `${x.ikon} ${x.navn}`), f: `${a.navn} = ${a.kort.toLowerCase()}. ${la[4]}`, n: "ap:" + la[0] }); }
+  if (lv) { const v = VM(lv[2]), andre = shuffle(R.VIRKEMIDLER.filter(x => x !== v)).slice(0, 3); q.push({ q: `Linja «${lv[0]}» – hvilket virkemiddel bruker den?`, a: `${v.ikon} ${v.navn}`, o: shuffle([v, ...andre]).map(x => `${x.ikon} ${x.navn}`), f: `${v.navn}: ${v.effekt}`, n: "vm:" + lv[0] }); }
+  const p = PL.P(J.v.farge), andreP = shuffle(PL.PALETTER.filter(x => x !== p)).slice(0, 3);
+  q.push({ q: `Du valgte fargene «${p.navn}». Hva sier de til mottakeren?`, a: p.sier, o: shuffle([p, ...andreP]).map(x => x.sier), f: `Farger er en uttrykksform. «${p.navn}» sier ${p.sier}. Uttrykksformene må passe til avsenderen.`, n: "farge:" + p.id });
+  J.quiz = q; J.qi = 0; J.qOk = 0;
+}
+function svarQ(i) {
+  const q = J.quiz[J.qi]; if (q.svar != null) return;
+  q.svar = i; const ok = q.o[i] === q.a, nk = "byraa:" + q.n;
+  if (ok) { J.qOk++; G("tjen", 1); G("riktig", nk); }
+  else { G("feil", nk, { q: q.q, a: q.a, alt: q.o.filter(x => x !== q.a), forkl: q.f, emne: "Reklame: forklar reklamen" }); J.notes.push({ omr: "ret", txt: `${q.q} Riktig: ${q.a}.` }); }
+  q.fb = `<div class="fb ${ok ? "ok" : "wrong"} pop"><div class="head">${ok ? "✓ Riktig!" : "Ikke helt – riktig er: " + esc(q.a)}</div><div>${esc(q.f)}</div></div>`;
+  jRender();
+}
+
+/* rapport */
+function rapport() {
+  const k = J.k, p = J.p, v = J.v;
+  const omr = [
+    ["mg", "🎯 Målgruppe og kanal", (p.mg + p.kanal) / 4],
+    ["ut", "🎨 Uttrykksformene passer avsenderen", (p.farge + p.font + p.bilde + p.musikk) / 8],
+    ["aida", "🪜 AIDA", (p.A + p.I + p.D + p.AC) / 8],
+    ["ret", "🏛️ Slagord, virkemidler og retorikk", (p.slagord / 2 + J.qOk / J.quiz.length) / 2],
+    ["lov", "⚖️ Markedsføringsloven", p.lov],
+  ];
+  /* Kvadrert per område: én bom koster litt, flere bom i samme område koster mye. Alt riktig = 5. */
+  const sum = omr.reduce((s, o) => s + o[2] * o[2], 0), stj = Math.max(0, Math.min(5, Math.floor(sum + .2)));
+  if (!J.levert) {
+    J.levert = true;
+    J.rek = { ny: stj > (S.best[k.id] || 0), stj };
+    if (J.rek.ny) { S.best[k.id] = stj; save(); }
+    G("bonus", stj, stj >= 4 ? "Kunden er fornøyd!" : "Reklamen er levert!");
+    sjekkMerke();
+  }
+  const kanal = v.kanal.map(id => KAN(id).navn).join(" og "), pal = PL.P(v.farge), fon = PL.F(v.font), mus = MUS(v.musikk);
+  const virk = [...new Set(["A", "I", "D", "AC"].map(d => v[d][2]).filter(Boolean))].map(id => VM(id).navn.toLowerCase());
+  const app = ["A", "I", "D", "AC"].map(d => v[d]).filter(l => l[3]).map(l => `${AP(l[3]).navn.toLowerCase()} («${l[0]}»)`);
+  const pres = [
+    `Vi har laget en reklame for ${k.produkt.toLowerCase()} fra ${k.avsender}.`,
+    `Målgruppa er ${k.mg[v.mg][0].toLowerCase()}, og vi viser reklamen på ${kanal}.`,
+    `Fargene er ${pal.navn.toLowerCase()}, som sier ${pal.sier}. Skriften er ${fon.navn.toLowerCase()} og sier ${fon.sier}. Bildet viser ${k.bilde[v.bilde][1].toLowerCase()}, og musikken er ${mus.navn.toLowerCase()}.${p.farge + p.font + p.bilde + p.musikk >= 7 ? " Alt sier det samme, så uttrykksformene har samspill." : ""}`,
+    `Vi bruker AIDA. Attention: «${v.A[0]}» Interest: «${v.I[0]}» Desire: «${v.D[0]}» Action: «${v.AC[0]}»`,
+    virk.length ? `Virkemidlene vi bruker er ${navnListe(virk)}.` : "",
+    app.length ? `Reklamen spiller på ${navnListe(app)}.` : "",
+    `Slagordet er «${v.slagord}».`,
+  ].filter(Boolean);
+  const neste = R.KUNDER[(R.KUNDER.indexOf(k) + 1) % R.KUNDER.length];
+  show(`
+  <section class="hero"><span class="kicker">Reklamen er levert</span><h1>${k.ikon} ${esc(k.avsender)} sier:</h1>
+    <div>${stjerner(stj, "bigstj")}</div>
+    <p class="muted">${stj === 5 ? "«Dette er den beste reklamen vi noen gang har fått!»" : stj === 4 ? "«Veldig bra! Vi er fornøyde.»" : stj === 3 ? "«Greit, men vi hadde håpet på litt mer.»" : "«Hmm … vi må nok prøve igjen.»"}
+      ${J.rek.ny ? " · Ny rekord hos denne kunden! 🏆" : ""}</p></section>
+  <div class="rapport">
+    <div>${PL.html(plakatData())}</div>
+    <div class="card omr">
+      ${omr.map(([id, navn, f]) => { const n = J.notes.filter(x => x.omr === id); return `<div class="r"><span class="s">${f >= .99 ? "✓" : Math.round(f * 100) + " %"}</span><div><b>${navn}</b>${n.length ? `<ul>${n.map(x => `<li>${esc(x.txt)}</li>`).join("")}</ul>` : ""}</div></div>`; }).join("")}
+    </div>
+  </div>
+  <section class="card pres">
+    <h3>🎤 Slik kan du presentere reklamen</h3>
+    ${pres.map(t => `<p>${esc(t)}</p>`).join("")}
+    ${lesBtn(pres.join(" "), "Les presentasjonen")}
+  </section>
+  <div class="row">
+    <button class="btn pri big" data-act="start:${k.id}">🔁 Prøv ${esc(k.avsender)} igjen</button>
+    <button class="btn big" data-act="start:${neste.id}">${neste.ikon} Neste kunde</button>
+    <button class="btn big" data-act="home">🏢 Til byrået</button>
+  </div>`);
+}
+
+/* ---------- din egen reklame ---------- */
+const EMO = ["👟", "⚡", "🏃‍♀️", "🏆", "🍦", "🍕", "🥐", "☕", "🍫", "🥤", "🍎", "🎮", "🚀", "👾", "📱", "🎧", "💄", "👕", "🧢", "🐶", "🐱", "🌍", "🌳", "♻️", "🚲", "⛑️", "🏠", "💡", "❤️", "⭐", "🔥", "🎉", "😂", "😍"];
+const E = () => S.egen;
+const tiltale = e => /\b(du|deg|din|ditt|dine|dere|dykk|dykkar|deres)\b/i.test([e.a, e.i, e.d, e.act, e.slagord].join(" "));
+function kravStatus(e) {
+  return {
+    aida: !!(e.a && e.i && e.d && e.act), slagord: !!e.slagord, bilde: !!(e.bilde && e.palett),
+    tiltale: tiltale(e), folelser: !!e.kryss.folelser, retorikk: !!e.kryss.retorikk, humor: !!e.kryss.humor,
+  };
+}
+function egenData() { const e = E(); return { palett: e.palett, font: e.font, bilde: e.bilde, logo: e.logo, a: e.a, i: e.i, d: e.d, act: e.act, slagord: e.slagord, kanal: (e.kanal || []).map(id => KAN(id).ikon + " " + KAN(id).navn).join(" · ") }; }
+function egen() {
+  J = null; const e = E();
+  const felt = (id, lbl, ph, hint) => `<div class="felt"><label for="f-${id}">${lbl}${hint ? ` <small>${hint}</small>` : ""}</label><input id="f-${id}" data-felt="${id}" value="${esc(e[id] || "")}" placeholder="${esc(ph)}" maxlength="90"></div>`;
+  show(`
+  <button class="back noprint" data-act="home">← Til byrået</button>
+  <section class="hero noprint"><span class="kicker">Skoleoppgaven</span><h1>Din egen reklame</h1>
+    <p class="muted">Velg et produkt og bygg plakaten. Sjekklista viser kravene fra oppgaven. Alt lagres på denne enheten.</p></section>
+  <div class="egenjobb">
+    <section class="card panel noprint">
+      <h3>1. Avsender og målgruppe</h3>
+      ${felt("produkt", "Produktet", "F.eks. «Superslim vannflaske»")}
+      ${felt("logo", "Avsender / logo", "F.eks. «💧 Drikk-Mer AS»", "(står øverst)")}
+      ${felt("mg", "Målgruppe", "F.eks. «ungdom 13–18 som trener»")}
+      <div class="felt"><label>Kanal <small>(velg én eller to)</small></label><div class="chips">${R.KANALER.map(c => `<button class="chip" data-act="ekanal:${c.id}" aria-pressed="${(e.kanal || []).includes(c.id)}">${c.ikon} ${esc(c.navn)}</button>`).join("")}</div></div>
+      <h3>2. Uttrykksformer</h3>
+      <div class="felt"><label>Farger</label><div class="chips">${PL.PALETTER.map(p => `<button class="chip" data-act="epal:${p.id}" aria-pressed="${e.palett === p.id}" title="sier: ${esc(p.sier)}"><span class="sw" style="width:20px;height:20px;border-radius:6px;background:${p.bg}"><i style="background:${p.acc}"></i></span>${esc(p.navn)}</button>`).join("")}</div></div>
+      <div class="felt"><label>Skrift</label><div class="chips">${PL.FONTER.map(f => `<button class="chip" data-act="efont:${f.id}" aria-pressed="${e.font === f.id}" style="font-family:${f.ff}">${esc(f.navn)}</button>`).join("")}</div></div>
+      <div class="felt"><label for="f-bilde">Bilde <small>(trykk på emojier eller skriv)</small></label><input id="f-bilde" data-felt="bilde" value="${esc(e.bilde || "")}" maxlength="12">
+        <div class="chips">${EMO.map(x => `<button class="emo" data-act="emo:${x}" aria-label="${x}">${x}</button>`).join("")}<button class="chip" data-act="emo:">Tøm</button></div></div>
+      <div class="felt"><label>Musikk <small>(hvis det blir video)</small></label><div class="chips">${R.MUSIKK.map(m => `<button class="chip" data-act="emus:${m.id}" aria-pressed="${e.musikk === m.id}">${m.ikon} ${esc(m.navn)}</button>`).join("")}</div></div>
+      <h3>3. AIDA og slagord</h3>
+      ${felt("a", "Attention – blikkfang", "Et spørsmål eller en overraskelse")}
+      ${felt("i", "Interest – gjør oss interessert", "Fakta: hva er det, hva kan det?")}
+      ${felt("d", "Desire – skap et ønske", "Hvorfor vil du ha det?")}
+      ${felt("act", "Action – hva skal vi gjøre?", "«Kjøp nå …», «Last ned …»")}
+      ${felt("slagord", "Slagord", "Kort og fengende")}
+      <h3>4. Sjekkliste fra oppgaven</h3>
+      <div class="krav" id="krav"></div>
+    </section>
+    <aside class="preview"><span class="lbl noprint">Plakaten din</span><div id="eplakat"></div>
+      <button class="btn noprint" data-act="eprint">🖨️ Skriv ut plakaten</button></aside>
+  </div>
+  <section class="card pres noprint" id="epres"></section>`);
+  egenOppdater();
+}
+function egenOppdater() {
+  const e = E(), st = kravStatus(e);
+  $("#eplakat").innerHTML = PL.html(egenData(), { tom: true });
+  const auto = { aida: "fylles ut automatisk", slagord: "fylles ut automatisk", bilde: "fylles ut automatisk", tiltale: "finner «du/dere» selv" };
+  const forkl = { folelser: "Hvilken linje eller hvilket bilde gir følelser?", retorikk: "Etos (troverdig), patos (følelser) eller logos (fakta)?", humor: "Noe morsomt eller en overdrivelse?" };
+  $("#krav").innerHTML = R.KRAV.map(([id, t]) => `<label><input type="checkbox" data-krav="${id}" ${st[id] ? "checked" : ""} ${auto[id] ? "disabled" : ""}><span>${esc(t)}${forkl[id] ? `<br><small class="muted" style="font-weight:400">${esc(forkl[id])}</small>` : ""}</span>${auto[id] ? `<span class="auto">${auto[id]}</span>` : ""}</label>`).join("");
+  const alle = R.KRAV.every(([id]) => st[id]);
+  if (alle && !e.bonus) { e.bonus = true; save(); G("bonus", 5, "Reklamen din oppfyller alle kravene!"); }
+  const pal = PL.P(e.palett), fon = PL.F(e.font), mus = MUS(e.musikk), kan = (e.kanal || []).map(id => KAN(id).navn);
+  const s = [
+    e.produkt && `Vi har laget en reklame for ${e.produkt}${e.logo ? ` fra ${e.logo.replace(/^\P{L}+/u, "")}` : ""}.`,
+    e.mg && `Målgruppa er ${e.mg}${kan.length ? `, derfor viser vi den på ${navnListe(kan)}` : ""}.`,
+    pal && `Fargene er ${pal.navn.toLowerCase()}, som sier ${pal.sier}.`,
+    fon && `Skriften er ${fon.navn.toLowerCase()} og sier ${fon.sier}.`,
+    mus && `Musikken er ${mus.navn.toLowerCase()} og gir ${mus.sier}.`,
+    (e.a || e.i || e.d || e.act) && `Vi bruker AIDA.${e.a ? ` Attention: «${e.a}»` : ""}${e.i ? ` Interest: «${e.i}»` : ""}${e.d ? ` Desire: «${e.d}»` : ""}${e.act ? ` Action: «${e.act}»` : ""}`,
+    e.slagord && `Slagordet er «${e.slagord}».`,
+  ].filter(Boolean);
+  $("#epres").innerHTML = `<h3>🎤 Utkast til presentasjonen</h3>${s.length ? s.map(t => `<p>${esc(t)}</p>`).join("") : `<p class="muted">Fyll inn feltene, så lager vi et utkast her.</p>`}
+    <p class="muted small">Legg til selv: Hvilke virkemidler bruker dere (humor, følelser, status …)? Spiller reklamen på etos, patos eller logos – og hvorfor?</p>
+    ${s.length ? lesBtn(s.join(" "), "Les utkastet") : ""}`;
+}
+const graf = s => (window.Intl && Intl.Segmenter) ? [...new Intl.Segmenter("nb", { granularity: "grapheme" }).segment(s)].map(x => x.segment) : Array.from(s);
+
+/* ---------- handlinger ---------- */
+const ACT = {
+  home: () => home(),
+  start: id => start(id),
+  neste() { if (!J) return; J.s++; jRender(); window.scrollTo(0, 0); },
+  mg: i => velgMg(+i),
+  kanal: id => kanalToggle(id),
+  kanalOk: () => kanalOk(),
+  ut(arg) { const [f, id] = arg.split(":"); velgUt(f, id); },
+  spill: id => spill(id),
+  linje(arg) { const [d, i] = arg.split(":"); velgLinje(d, i); },
+  slag: i => velgSlag(+i),
+  lov: i => velgLov(+i),
+  fq: i => svarQ(+i),
+  fqNeste() { if (J.qi + 1 < J.quiz.length) { J.qi++; jRender(); } else { J.s++; jRender(); window.scrollTo(0, 0); } },
+  les(_, b) { les(b.dataset.t); },
+  theme() { S.theme = erMork() ? "light" : "dark"; save(); applyTheme(); },
+  egen: () => egen(),
+  ekanal(id) { const l = E().kanal = E().kanal || []; const i = l.indexOf(id); if (i >= 0) l.splice(i, 1); else { l.push(id); if (l.length > 2) l.shift(); } save(); const y = window.scrollY; egen(); window.scrollTo(0, y); },
+  epal(id) { E().palett = E().palett === id ? "" : id; save(); const y = window.scrollY; egen(); window.scrollTo(0, y); },
+  efont(id) { E().font = E().font === id ? "" : id; save(); const y = window.scrollY; egen(); window.scrollTo(0, y); },
+  emus(id) { E().musikk = E().musikk === id ? "" : id; save(); if (E().musikk) spill(id); const y = window.scrollY; egen(); window.scrollTo(0, y); },
+  emo(x) { const e = E(); e.bilde = x ? graf((e.bilde || "") + x).slice(-3).join("") : ""; $("#f-bilde").value = e.bilde; save(); egenOppdater(); },
+  eprint() { document.body.classList.add("pp"); window.print(); setTimeout(() => document.body.classList.remove("pp"), 500); },
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
+  const [act, arg] = b.dataset.act.split(/:(.*)/s);
+  if (ACT[act]) ACT[act](arg, b, e);
+});
+document.addEventListener("submit", e => {
+  e.preventDefault();
+  if (e.target.id === "slagform") velgSlag(null, $("#slagin").value);
+});
+document.addEventListener("input", e => {
+  const f = e.target.dataset.felt; if (!f) return;
+  E()[f] = e.target.value; save(); egenOppdater();
+});
+document.addEventListener("change", e => {
+  const k = e.target.dataset.krav; if (!k) return;
+  E().kryss[k] = e.target.checked; save(); egenOppdater();
+});
+
+applyTheme();
+home();
+sjekkMerke();
+</script>
+</body>
+</html>
