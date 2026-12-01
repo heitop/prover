@@ -120,6 +120,24 @@ p{margin:0}
 .valg.g0{border-color:var(--coral);background:var(--coral-soft)}
 .valg[disabled]{cursor:default}
 .valg[disabled]:not(.g2):not(.g1):not(.g0){opacity:.55}
+/* Hard mode: ingen hjelpetekst og ingen reaksjon fra kunden før reklamen er levert */
+.bare-hard{display:none}
+.hard .bare-hard{display:block}
+.hard .hjelp,.hard .panel .fb,.hard .tag2{display:none!important}
+.hard .valg.g0,.hard .valg.g1,.hard .valg.g2{border-color:var(--line);background:var(--card)}
+.hard .valg.hv{border-color:var(--pri)!important;background:var(--pri-soft)!important}
+.hard .valg[disabled]:not(.hv){opacity:.55}
+.hardbryter{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;text-align:left;width:100%}
+.hardbryter[aria-pressed="true"]{border-color:#e65100;background:linear-gradient(135deg,color-mix(in srgb,#ff6d00 18%,var(--card)),var(--card) 70%)}
+.hardbryter .ic{font-size:2rem}
+.hardbryter b{font-family:var(--fd);font-weight:800;font-size:1.1rem;display:block}
+.bryter{margin-left:auto;flex:none;width:52px;height:30px;border-radius:999px;background:var(--line);position:relative;transition:background .15s}
+.bryter::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
+.hardbryter[aria-pressed="true"] .bryter{background:#e65100}
+.hardbryter[aria-pressed="true"] .bryter::after{left:25px}
+.hardstj{font-size:.85rem;color:#e65100;font-weight:700}
+.alle-kom{display:flex;flex-direction:column;gap:8px}
+.alle-kom h4{margin:6px 0 0;font-family:var(--fd);font-weight:800}
 .sw{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid rgba(0,0,0,.15);position:relative;overflow:hidden}
 .sw i{position:absolute;right:0;bottom:0;width:50%;height:50%}
 .gruppe{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
@@ -187,6 +205,7 @@ p{margin:0}
 <header class="top"><div class="topin">
   <button class="logo" data-act="home">🎬 Reklamebyrået</button>
   <div class="stats">
+    <span class="pill" id="pillHard" title="Hard mode er på" hidden>🔥 Hard</span>
     <span class="pill" id="pillStj" title="Stjerner fra kundene">⭐ 0/30</span>
     <button class="iconbtn" data-act="theme" id="themeBtn" aria-label="Bytt lys/mørk">☾</button>
   </div>
@@ -245,7 +264,7 @@ function spill(id) {
 
 /* ---------- lagring ---------- */
 const KEY = "reklamebyraa-v1";
-const fresh = () => ({ v: 1, theme: "auto", best: {}, egen: { kanal: [], kryss: {} } });
+const fresh = () => ({ v: 1, theme: "auto", best: {}, bestHard: {}, hard: false, egen: { kanal: [], kryss: {} } });
 function load() { try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.v === 1) return Object.assign(fresh(), x); } catch (e) {} return fresh(); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 let S = load();
@@ -253,7 +272,11 @@ let S = load();
 function applyTheme() { const r = document.documentElement; if (S.theme === "auto") r.removeAttribute("data-theme"); else r.setAttribute("data-theme", S.theme); updTop(); }
 function erMork() { const t = document.documentElement.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
 const totStj = () => R.KUNDER.reduce((s, k) => s + (S.best[k.id] || 0), 0);
-function updTop() { $("#themeBtn").textContent = erMork() ? "☀" : "☾"; $("#pillStj").textContent = `⭐ ${totStj()}/${R.KUNDER.length * 5}`; }
+function updTop() { $("#themeBtn").textContent = erMork() ? "☀" : "☾"; $("#pillStj").textContent = `⭐ ${totStj()}/${R.KUNDER.length * 5}`; $("#pillHard").hidden = !S.hard; }
+/* Hard mode: J.hard settes når jobben starter. Gull og feilsamler holdes tilbake til rapporten, så de ikke røper svaret. */
+const settHard = på => document.documentElement.classList.toggle("hard", !!på);
+const GJ = (...a) => { if (J && J.hard) J.utsatt.push(a); else G(...a); };
+const farg = (ferdig, valgt, sc) => !ferdig ? "" : (valgt ? " hv" : "") + (valgt || sc === 2 ? " g" + sc : "");
 const stjerner = (n, cls) => `<span class="${cls || "stj"}" aria-label="${n} av 5 stjerner">${"★".repeat(n)}<span class="av">${"★".repeat(5 - n)}</span></span>`;
 function sjekkMerke() { if (R.KUNDER.every(k => (S.best[k.id] || 0) >= 4)) G("merke", "reklamesjef"); }
 
@@ -262,7 +285,7 @@ function show(html) { tie(); app.innerHTML = html; updTop(); }
 
 /* ---------- byrået (forside) ---------- */
 function home() {
-  J = null;
+  J = null; settHard(false);
   show(`
   <section class="hero">
     <span class="kicker">Norsk · Reklame · Lag din egen</span>
@@ -278,7 +301,8 @@ function home() {
     </div>
   </section>
   <div class="kgrid">${R.KUNDER.map(k => `
-    <button class="kunde" data-act="start:${k.id}"><span class="ic">${k.ikon}</span><b>${esc(k.avsender)}</b><span class="small muted">${esc(k.produkt)}</span>${stjerner(S.best[k.id] || 0)}</button>`).join("")}</div>
+    <button class="kunde" data-act="start:${k.id}"><span class="ic">${k.ikon}</span><b>${esc(k.avsender)}</b><span class="small muted">${esc(k.produkt)}</span>${stjerner(S.best[k.id] || 0)}${S.bestHard[k.id] != null ? `<span class="hardstj">🔥 Hard: ${"★".repeat(S.bestHard[k.id])}${"☆".repeat(5 - S.bestHard[k.id])}</span>` : ""}</button>`).join("")}</div>
+  <button class="hardbryter" data-act="hard" aria-pressed="${!!S.hard}"><span class="ic">🔥</span><span><b>Hard mode ${S.hard ? "er på" : "er av"}</b><span class="small muted">Ingen hjelpetekst og ingen reaksjon fra kunden underveis. Du får vite hvor fornøyd kunden er når reklamen er levert – og dobbelt så mye gull for stjernene.</span></span><span class="bryter" aria-hidden="true"></span></button>
   <button class="egen" data-act="egen"><span class="ic">✏️</span><span><b>Din egen reklame</b><span class="small">Til skoleoppgaven: ditt eget produkt, med sjekkliste for kravene (AIDA, slagord, følelser, retorikk, humor, direkte tiltale) og plakat du kan skrive ut.</span></span></button>
   <div class="row"><a class="btn" href="reklame.html">📢 Øv til prøven</a></div>
   <p class="small muted">Stjernene lagres bare på denne enheten. Få minst 4 stjerner hos alle seks kundene for å bli Reklamesjef.</p>`);
@@ -289,7 +313,7 @@ const STEG = [["brief", "Kunden"], ["mg", "Målgruppe"], ["kanal", "Kanal"], ["u
 let J = null;
 function start(id) {
   const k = R.KUNDER.find(x => x.id === id);
-  J = { k, s: 0, v: {}, p: {}, fb: {}, notes: [], rek: {}, order: {
+  J = { k, s: 0, v: {}, p: {}, fb: {}, notes: [], rek: {}, hard: !!S.hard, utsatt: [], order: {
     mg: shuffle(k.mg.map((_, i) => i)), bilde: shuffle(k.bilde.map((_, i) => i)),
     A: shuffle([0, 1, 2]), I: shuffle([0, 1, 2]), D: shuffle([0, 1, 2]), AC: shuffle([0, 1, 2]), slagord: shuffle([0, 1, 2]), lov: shuffle(k.lov.o.map((_, i) => i)) } };
   jRender();
@@ -300,7 +324,7 @@ function reaksjon(s, why) {
   const [cls, head] = s === 2 ? ["ok", pick(["😃 Kunden: «Perfekt!»", "😃 Kunden: «Akkurat sånn!»", "😃 Kunden: «Elsker det!»"])] : s === 1 ? ["almost", "🙂 Kunden: «Greit, men …»"] : ["wrong", "😬 Kunden: «Hmm, det passer ikke helt.»"];
   return `<div class="fb ${cls} pop"><div class="head">${head}</div><div>${why}</div></div>`;
 }
-function notat(omr, s, txt) { if (s < 2) J.notes.push({ omr, txt }); if (s === 2) G("tjen", 1); }
+function notat(omr, s, txt) { if (s < 2) J.notes.push({ omr, txt }); if (s === 2) GJ("tjen", 1); }
 function plakatData() {
   const v = J.v, k = J.k;
   return { palett: v.farge, font: v.font, bilde: v.bilde != null ? k.bilde[v.bilde][0] : "", logo: k.logo,
@@ -309,11 +333,12 @@ function plakatData() {
 }
 function jRender() {
   const s = J.s, [id, navn] = STEG[s];
+  settHard(J.hard && id !== "rapport");
   if (id === "rapport") return rapport();
   const bar = STEG.map((_, i) => `<i class="${i < s ? "on" : i === s ? "na" : ""}"></i>`).join("");
   show(`
   <div class="qhead"><button class="iconbtn" data-act="home" aria-label="Avslutt">✕</button><div class="stegbar">${bar}</div></div>
-  <div class="stegnavn">${J.k.ikon} ${esc(J.k.avsender)} · Steg ${s + 1} av ${STEG.length}: ${esc(navn)}</div>
+  <div class="stegnavn">${J.hard ? "🔥 Hard mode · " : ""}${J.k.ikon} ${esc(J.k.avsender)} · Steg ${s + 1} av ${STEG.length}: ${esc(navn)}</div>
   <div class="jobb">
     <section class="card panel" id="panel">${panel(id)}</section>
     <aside class="preview"><span class="lbl">Plakaten din</span>${PL.html(plakatData(), { tom: true, ny: J.ny })}</aside>
@@ -327,30 +352,31 @@ function panel(id) {
     <div class="kundehode"><span class="ic">${k.ikon}</span><div><h2>${esc(k.avsender)}</h2><p class="muted">${esc(k.produkt)}</p></div></div>
     <div class="bubble">«${esc(k.brief)}»</div>
     ${lesBtn(k.brief)}
-    <div class="hint">📋 Oppdraget: Lag en reklameplakat. Tenk på <b>avsender</b>, <b>målgruppe</b>, <b>AIDA</b>, <b>virkemidler</b> og <b>retorikk</b>. Kunden sier hva hun synes om hvert valg.</div>
+    <div class="hint hjelp">📋 Oppdraget: Lag en reklameplakat. Tenk på <b>avsender</b>, <b>målgruppe</b>, <b>AIDA</b>, <b>virkemidler</b> og <b>retorikk</b>. Kunden sier hva hun synes om hvert valg.</div>
+    <div class="hint bare-hard">🔥 Hard mode: Lag en reklameplakat uten hjelp. Kunden sier ingenting før reklamen er levert – da får du stjernene og alle kommentarene.</div>
     ${nesteBtn(true, "Ta oppdraget →")}`;
   if (id === "mg") return `
-    <h2>🎯 Hvem er målgruppa?</h2><p class="muted">Hvem skal reklamen nå? Tenk alder og interesser.</p>
+    <h2>🎯 Hvem er målgruppa?</h2><p class="muted hjelp">Hvem skal reklamen nå? Tenk alder og interesser.</p>
     <div class="valgliste">${J.order.mg.map(i => { const [t, sc] = k.mg[i], valgt = v.mg === i;
-      return `<button class="valg${v.mg != null && (valgt || sc === 2) ? " g" + sc : ""}" data-act="mg:${i}" ${v.mg != null ? "disabled" : ""}>${esc(t)}</button>`; }).join("")}</div>
+      return `<button class="valg${farg(v.mg != null, valgt, sc)}" data-act="mg:${i}" ${v.mg != null ? "disabled" : ""}>${esc(t)}</button>`; }).join("")}</div>
     ${J.fb.mg || ""}${nesteBtn(v.mg != null)}`;
   if (id === "kanal") {
     const valgt = J.kanalTmp || [], ferdig = !!v.kanal;
-    return `<h2>📺 Hvor skal reklamen vises?</h2><p class="muted">Velg <b>to</b> kanaler der målgruppa di faktisk er.</p>
+    return `<h2>📺 Hvor skal reklamen vises?</h2><p class="muted">Velg <b>to</b> kanaler<span class="hjelp"> der målgruppa di faktisk er</span>.</p>
     <div class="valgliste to">${R.KANALER.map(c => { const sc = fit(k.kanal, c.id), på = ferdig ? v.kanal.includes(c.id) : valgt.includes(c.id);
-      return `<button class="valg${ferdig && på ? " g" + sc : ""}" data-act="kanal:${c.id}" aria-pressed="${på}" ${ferdig ? "disabled" : ""}><span class="ic">${c.ikon}</span><span>${esc(c.navn)}<small>${esc(c.sier)}</small></span></button>`; }).join("")}</div>
+      return `<button class="valg${ferdig && på ? " hv g" + sc : ""}" data-act="kanal:${c.id}" aria-pressed="${på}" ${ferdig ? "disabled" : ""}><span class="ic">${c.ikon}</span><span>${esc(c.navn)}<small class="hjelp">${esc(c.sier)}</small></span></button>`; }).join("")}</div>
     ${ferdig ? J.fb.kanal : `<button class="btn" data-act="kanalOk" ${valgt.length === 2 ? "" : "disabled"}>Bestem kanalene (${valgt.length}/2)</button>`}
     ${nesteBtn(ferdig)}`;
   }
   if (id === "uttrykk") {
-    const grp = (felt, tittel, hint, liste) => `<div class="gruppe"><h3>${tittel}</h3><p class="small muted">${hint}</p><div class="valgliste to">${liste}</div>${J.fb[felt] || ""}</div>`;
-    const kl = (felt, oid, sc) => v[felt] == null ? "" : (v[felt] === oid || sc === 2 ? " g" + sc : "");
-    const far = PL.PALETTER.map(p => { const sc = fit(k.farge, p.id); return `<button class="valg${kl("farge", p.id, sc)}" data-act="ut:farge:${p.id}" ${v.farge != null ? "disabled" : ""}><span class="sw" style="background:${p.bg}"><i style="background:${p.acc}"></i></span><span>${esc(p.navn)}<small>sier: ${esc(p.sier)}</small></span></button>`; }).join("");
-    const fon = PL.FONTER.map(f => { const sc = fit(k.font, f.id); return `<button class="valg${kl("font", f.id, sc)}" data-act="ut:font:${f.id}" ${v.font != null ? "disabled" : ""}><span><span style="font-family:${f.ff};font-size:1.25rem;font-weight:700">${esc(f.navn)}</span><small>sier: ${esc(f.sier)}</small></span></button>`; }).join("");
+    const grp = (felt, tittel, hint, liste) => `<div class="gruppe"><h3>${tittel}</h3><p class="small muted hjelp">${hint}</p><div class="valgliste to">${liste}</div>${J.fb[felt] || ""}</div>`;
+    const kl = (felt, oid, sc) => farg(v[felt] != null, v[felt] === oid, sc);
+    const far = PL.PALETTER.map(p => { const sc = fit(k.farge, p.id); return `<button class="valg${kl("farge", p.id, sc)}" data-act="ut:farge:${p.id}" ${v.farge != null ? "disabled" : ""}><span class="sw" style="background:${p.bg}"><i style="background:${p.acc}"></i></span><span>${esc(p.navn)}<small class="hjelp">sier: ${esc(p.sier)}</small></span></button>`; }).join("");
+    const fon = PL.FONTER.map(f => { const sc = fit(k.font, f.id); return `<button class="valg${kl("font", f.id, sc)}" data-act="ut:font:${f.id}" ${v.font != null ? "disabled" : ""}><span><span style="font-family:${f.ff};font-size:1.25rem;font-weight:700">${esc(f.navn)}</span><small class="hjelp">sier: ${esc(f.sier)}</small></span></button>`; }).join("");
     const bil = J.order.bilde.map(i => { const [e, t, sc] = k.bilde[i]; return `<button class="valg${kl("bilde", i, sc)}" data-act="ut:bilde:${i}" ${v.bilde != null ? "disabled" : ""}><span class="ic">${e}</span><span>${esc(t)}</span></button>`; }).join("");
-    const mus = R.MUSIKK.map(m => { const sc = fit(k.musikk, m.id); return `<div class="mus"><button class="play" data-act="spill:${m.id}" aria-label="Hør ${esc(m.navn)}">▶</button><button class="valg${kl("musikk", m.id, sc)}" data-act="ut:musikk:${m.id}" ${v.musikk != null ? "disabled" : ""}><span class="ic">${m.ikon}</span><span>${esc(m.navn)}<small>sier: ${esc(m.sier)}</small></span></button></div>`; }).join("");
+    const mus = R.MUSIKK.map(m => { const sc = fit(k.musikk, m.id); return `<div class="mus"><button class="play" data-act="spill:${m.id}" aria-label="Hør ${esc(m.navn)}">▶</button><button class="valg${kl("musikk", m.id, sc)}" data-act="ut:musikk:${m.id}" ${v.musikk != null ? "disabled" : ""}><span class="ic">${m.ikon}</span><span>${esc(m.navn)}<small class="hjelp">sier: ${esc(m.sier)}</small></span></button></div>`; }).join("");
     const alle = ["farge", "font", "bilde", "musikk"].every(f => v[f] != null);
-    return `<h2>🎨 Uttrykksformene</h2><p class="muted">Farger, skrift, bilde og musikk må passe til <b>${esc(k.avsender)}</b> og spille sammen (samspill).</p>
+    return `<h2>🎨 Uttrykksformene</h2><p class="muted hjelp">Farger, skrift, bilde og musikk må passe til <b>${esc(k.avsender)}</b> og spille sammen (samspill).</p>
       ${grp("farge", "Farger", "Hva skal fargene si?", far)}
       ${grp("font", "Skrift", "Skriften sier også noe.", fon)}
       ${grp("bilde", "Bilde", "Bildet skal fange blikket og passe produktet.", bil)}
@@ -359,28 +385,28 @@ function panel(id) {
   }
   if (["A", "I", "D", "AC"].includes(id)) {
     const a = AIDA(id), valgt = v[id];
-    return `<h2>${a.ikon} ${esc(a.navn)} <span class="muted">– ${esc(a.no)}</span></h2><p>${esc(a.hva)}</p>
+    return `<h2>${a.ikon} ${esc(a.navn)} <span class="muted">– ${esc(a.no)}</span></h2><p class="hjelp">${esc(a.hva)}</p>
     <div class="valgliste">${J.order[id].map(i => { const l = k[id][i], sc = l[1];
-      return `<button class="valg${valgt && (valgt === l || sc === 2) ? " g" + sc : ""}" data-act="linje:${id}:${i}" ${valgt ? "disabled" : ""}>«${esc(l[0])}»</button>`; }).join("")}</div>
+      return `<button class="valg${farg(!!valgt, valgt === l, sc)}" data-act="linje:${id}:${i}" ${valgt ? "disabled" : ""}>«${esc(l[0])}»</button>`; }).join("")}</div>
     ${J.fb[id] || ""}${nesteBtn(!!valgt)}`;
   }
   if (id === "slagord") return `
-    <h2>💬 Slagordet</h2><p>Kort, fengende og lett å huske. Det står nederst på plakaten.</p>
+    <h2>💬 Slagordet</h2><p>Det står nederst på plakaten.<span class="hjelp"> Kort, fengende og lett å huske.</span></p>
     <div class="valgliste">${J.order.slagord.map(i => { const [t, sc] = k.slagord[i];
-      return `<button class="valg${v.slagord != null && (v.slagordI === i || sc === 2) ? " g" + sc : ""}" data-act="slag:${i}" ${v.slagord != null ? "disabled" : ""}>«${esc(t)}»</button>`; }).join("")}</div>
+      return `<button class="valg${farg(v.slagord != null, v.slagordI === i, sc)}" data-act="slag:${i}" ${v.slagord != null ? "disabled" : ""}>«${esc(t)}»</button>`; }).join("")}</div>
     ${v.slagord == null ? `<form class="wform" id="slagform"><input id="slagin" maxlength="60" placeholder="… eller skriv ditt eget slagord" aria-label="Eget slagord"><button class="btn" type="submit">Bruk</button></form>` : ""}
     ${J.fb.slagord || ""}${nesteBtn(v.slagord != null)}`;
   if (id === "lov") return `
     <h2>⚖️ Lovsjekk</h2><div class="bubble">${esc(k.lov.q)}</div>${lesBtn(k.lov.q)}
     <div class="valgliste">${J.order.lov.map(i => { const [t, ok] = k.lov.o[i];
-      return `<button class="valg${v.lov != null && (v.lov === i || ok) ? (ok ? " g2" : " g0") : ""}" data-act="lov:${i}" ${v.lov != null ? "disabled" : ""}>${esc(t)}</button>`; }).join("")}</div>
+      return `<button class="valg${farg(v.lov != null, v.lov === i, ok ? 2 : 0)}" data-act="lov:${i}" ${v.lov != null ? "disabled" : ""}>${esc(t)}</button>`; }).join("")}</div>
     ${J.fb.lov || ""}${nesteBtn(v.lov != null)}`;
   if (id === "forklar") {
     if (!J.quiz) lagQuiz();
     const q = J.quiz[J.qi];
-    return `<h2>🗣️ Forklar reklamen din</h2><p class="muted">På presentasjonen (og prøven) må du forklare valgene. Spørsmål ${J.qi + 1} av ${J.quiz.length}.</p>
+    return `<h2>🗣️ Forklar reklamen din</h2><p class="muted"><span class="hjelp">På presentasjonen (og prøven) må du forklare valgene. </span> Spørsmål ${J.qi + 1} av ${J.quiz.length}.</p>
     <div class="bubble">${esc(q.q)}</div>${lesBtn(q.q + " " + q.o.join(". "))}
-    <div class="valgliste">${q.o.map((t, i) => `<button class="valg${q.svar != null && (q.svar === i || t === q.a) ? (t === q.a ? " g2" : " g0") : ""}" data-act="fq:${i}" ${q.svar != null ? "disabled" : ""}>${esc(t)}</button>`).join("")}</div>
+    <div class="valgliste">${q.o.map((t, i) => `<button class="valg${farg(q.svar != null, q.svar === i, t === q.a ? 2 : 0)}" data-act="fq:${i}" ${q.svar != null ? "disabled" : ""}>${esc(t)}</button>`).join("")}</div>
     ${q.fb || ""}${q.svar != null ? `<button class="btn pri big" data-act="fqNeste">${J.qi + 1 < J.quiz.length ? "Neste spørsmål →" : "Lever reklamen →"}</button>` : ""}`;
   }
   return "";
@@ -452,8 +478,8 @@ function velgLov(i) {
   const [t, ok] = J.k.lov.o[i]; if (J.v.lov != null) return;
   J.v.lov = i; J.p.lov = ok ? 1 : 0;
   const nk = "byraa:lov:" + J.k.id;
-  if (ok) { G("tjen", 1); G("riktig", nk); }
-  else { G("feil", nk, { q: J.k.lov.q, a: J.k.lov.o.find(x => x[1])[0], alt: J.k.lov.o.filter(x => !x[1]).map(x => x[0]), forkl: J.k.lov.f, emne: "Reklame: markedsføringsloven" });
+  if (ok) { GJ("tjen", 1); GJ("riktig", nk); }
+  else { GJ("feil", nk, { q: J.k.lov.q, a: J.k.lov.o.find(x => x[1])[0], alt: J.k.lov.o.filter(x => !x[1]).map(x => x[0]), forkl: J.k.lov.f, emne: "Reklame: markedsføringsloven" });
     J.notes.push({ omr: "lov", txt: J.k.lov.f }); }
   J.fb.lov = `<div class="fb ${ok ? "ok" : "wrong"} pop"><div class="head">${ok ? "✓ Riktig – kunden slipper bot!" : "✗ Au! Det kunne blitt bot fra Forbrukertilsynet."}</div><div>${esc(J.k.lov.f)}</div></div>`;
   jRender();
@@ -477,8 +503,8 @@ function lagQuiz() {
 function svarQ(i) {
   const q = J.quiz[J.qi]; if (q.svar != null) return;
   q.svar = i; const ok = q.o[i] === q.a, nk = "byraa:" + q.n;
-  if (ok) { J.qOk++; G("tjen", 1); G("riktig", nk); }
-  else { G("feil", nk, { q: q.q, a: q.a, alt: q.o.filter(x => x !== q.a), forkl: q.f, emne: "Reklame: forklar reklamen" }); J.notes.push({ omr: "ret", txt: `${q.q} Riktig: ${q.a}.` }); }
+  if (ok) { J.qOk++; GJ("tjen", 1); GJ("riktig", nk); }
+  else { GJ("feil", nk, { q: q.q, a: q.a, alt: q.o.filter(x => x !== q.a), forkl: q.f, emne: "Reklame: forklar reklamen" }); J.notes.push({ omr: "ret", txt: `${q.q} Riktig: ${q.a}.` }); }
   q.fb = `<div class="fb ${ok ? "ok" : "wrong"} pop"><div class="head">${ok ? "✓ Riktig!" : "Ikke helt – riktig er: " + esc(q.a)}</div><div>${esc(q.f)}</div></div>`;
   jRender();
 }
@@ -497,9 +523,12 @@ function rapport() {
   const sum = omr.reduce((s, o) => s + o[2] * o[2], 0), stj = Math.max(0, Math.min(5, Math.floor(sum + .2)));
   if (!J.levert) {
     J.levert = true;
-    J.rek = { ny: stj > (S.best[k.id] || 0), stj };
-    if (J.rek.ny) { S.best[k.id] = stj; save(); }
-    G("bonus", stj, stj >= 4 ? "Kunden er fornøyd!" : "Reklamen er levert!");
+    J.utsatt.forEach(a => G(...a)); J.utsatt = [];
+    J.rek = { ny: stj > (S.best[k.id] || 0), stj, nyHard: J.hard && stj > (S.bestHard[k.id] ?? -1) };
+    if (J.rek.ny) S.best[k.id] = stj;
+    if (J.rek.nyHard) S.bestHard[k.id] = stj;
+    save();
+    G("bonus", J.hard ? stj * 2 : stj, J.hard ? "Hard mode – dobbel bonus!" : stj >= 4 ? "Kunden er fornøyd!" : "Reklamen er levert!");
     sjekkMerke();
   }
   const kanal = v.kanal.map(id => KAN(id).navn).join(" og "), pal = PL.P(v.farge), fon = PL.F(v.font), mus = MUS(v.musikk);
@@ -516,16 +545,17 @@ function rapport() {
   ].filter(Boolean);
   const neste = R.KUNDER[(R.KUNDER.indexOf(k) + 1) % R.KUNDER.length];
   show(`
-  <section class="hero"><span class="kicker">Reklamen er levert</span><h1>${k.ikon} ${esc(k.avsender)} sier:</h1>
+  <section class="hero"><span class="kicker">${J.hard ? "🔥 Hard mode · " : ""}Reklamen er levert</span><h1>${k.ikon} ${esc(k.avsender)} sier:</h1>
     <div>${stjerner(stj, "bigstj")}</div>
     <p class="muted">${stj === 5 ? "«Dette er den beste reklamen vi noen gang har fått!»" : stj === 4 ? "«Veldig bra! Vi er fornøyde.»" : stj === 3 ? "«Greit, men vi hadde håpet på litt mer.»" : "«Hmm … vi må nok prøve igjen.»"}
-      ${J.rek.ny ? " · Ny rekord hos denne kunden! 🏆" : ""}</p></section>
+      ${J.rek.ny ? " · Ny rekord hos denne kunden! 🏆" : J.rek.nyHard ? " · Ny hard mode-rekord! 🔥" : ""}</p></section>
   <div class="rapport">
     <div>${PL.html(plakatData())}</div>
     <div class="card omr">
       ${omr.map(([id, navn, f]) => { const n = J.notes.filter(x => x.omr === id); return `<div class="r"><span class="s">${f >= .99 ? "✓" : Math.round(f * 100) + " %"}</span><div><b>${navn}</b>${n.length ? `<ul>${n.map(x => `<li>${esc(x.txt)}</li>`).join("")}</ul>` : ""}</div></div>`; }).join("")}
     </div>
   </div>
+  ${J.hard ? alleKommentarer() : ""}
   <section class="card pres">
     <h3>🎤 Slik kan du presentere reklamen</h3>
     ${pres.map(t => `<p>${esc(t)}</p>`).join("")}
@@ -536,6 +566,22 @@ function rapport() {
     <button class="btn big" data-act="start:${neste.id}">${neste.ikon} Neste kunde</button>
     <button class="btn big" data-act="home">🏢 Til byrået</button>
   </div>`);
+}
+
+/* Hard mode: alt kunden ville sagt underveis, samlet etter at reklamen er levert */
+function alleKommentarer() {
+  const v = J.v, k = J.k, fb = J.fb;
+  const linje = d => v[d] ? `«${esc(v[d][0])}»` : "";
+  const deler = [
+    ["🎯 Målgruppe", esc(k.mg[v.mg][0]), fb.mg], ["📺 Kanal", v.kanal.map(id => esc(KAN(id).navn)).join(" og "), fb.kanal],
+    ["🎨 Farger", esc(PL.P(v.farge).navn), fb.farge], ["🔤 Skrift", esc(PL.F(v.font).navn), fb.font],
+    ["🖼️ Bilde", esc(k.bilde[v.bilde][1]), fb.bilde], ["🎵 Musikk", esc(MUS(v.musikk).navn), fb.musikk],
+    ...["A", "I", "D", "AC"].map(d => [`${AIDA(d).ikon} ${AIDA(d).navn}`, linje(d), fb[d]]),
+    ["💬 Slagord", `«${esc(v.slagord)}»`, fb.slagord], ["⚖️ Lovsjekk", esc(k.lov.o[v.lov][0]), fb.lov],
+    ...J.quiz.map((q, i) => [`🗣️ Forklar ${i + 1}`, esc(q.q), q.fb]),
+  ];
+  return `<section class="card alle-kom"><h3>💬 Dette sa kunden om hvert valg</h3>
+    ${deler.map(([t, valg, f]) => `<h4>${t}: <span class="muted" style="font-weight:600">${valg}</span></h4>${f || ""}`).join("")}</section>`;
 }
 
 /* ---------- din egen reklame ---------- */
@@ -550,7 +596,7 @@ function kravStatus(e) {
 }
 function egenData() { const e = E(); return { palett: e.palett, font: e.font, bilde: e.bilde, logo: e.logo, a: e.a, i: e.i, d: e.d, act: e.act, slagord: e.slagord, kanal: (e.kanal || []).map(id => KAN(id).ikon + " " + KAN(id).navn).join(" · ") }; }
 function egen() {
-  J = null; const e = E();
+  J = null; settHard(false); const e = E();
   const felt = (id, lbl, ph, hint) => `<div class="felt"><label for="f-${id}">${lbl}${hint ? ` <small>${hint}</small>` : ""}</label><input id="f-${id}" data-felt="${id}" value="${esc(e[id] || "")}" placeholder="${esc(ph)}" maxlength="90"></div>`;
   show(`
   <button class="back noprint" data-act="home">← Til byrået</button>
@@ -612,6 +658,7 @@ const graf = s => (window.Intl && Intl.Segmenter) ? [...new Intl.Segmenter("nb",
 const ACT = {
   home: () => home(),
   start: id => start(id),
+  hard() { S.hard = !S.hard; save(); const y = window.scrollY; home(); window.scrollTo(0, y); },
   neste() { if (!J) return; J.s++; jRender(); window.scrollTo(0, 0); },
   mg: i => velgMg(+i),
   kanal: id => kanalToggle(id),
