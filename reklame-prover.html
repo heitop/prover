@@ -242,8 +242,15 @@ document.getElementById('ut-fasit').onclick = () => skrivUt('fasit');
 // Ctrl+P uten knapp: bare prøven, aldri fasiten
 window.addEventListener('beforeprint', () => { if (!document.querySelector('.ut')) document.getElementById('fasit').classList.add('ikke-ut'); });
 window.addEventListener('afterprint', rydd);
-const fra = location.hash.slice(1); if (['1', '2'].includes(fra)) valgt = fra;
+// #1 / #2 = prøven, #1-fasit / #2-fasit = bare fasiten (også ved utskrift)
+const [fra, del] = location.hash.slice(1).split('-'); if (['1', '2'].includes(fra)) valgt = fra;
 tegn();
+if (del === 'fasit') {
+  document.documentElement.classList.add('vis-fasit');
+  document.getElementById('ark').classList.add('ikke-ut');
+  document.getElementById('fasit').classList.add('ut');
+  window.removeEventListener('afterprint', rydd);
+}
 </script>
 </body>
 </html>
